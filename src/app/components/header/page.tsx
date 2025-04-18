@@ -7,29 +7,29 @@ export default function Header() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <button className={styles.content}>
+        <nav className={styles.content}>
           <div>
             <p>Sobre</p>
           </div>
-          <div className={styles.pontoAzul}></div>
+          <div className={styles.bluePoint}></div>
           <div>
             <p>Projetos</p>
           </div>
 
           <div className={styles.containerLogo}>
-            <Image src={logoSaintAngels} alt="imagem-logo" priority />
+            <Image src={logoSaintAngels} alt="image-logo" priority />
 
-            <p> Saint Angels</p>
+            <p className={styles.saintAngels}> Saint Angels</p>
           </div>
 
           <div>
             <p> Tecnologias</p>
           </div>
-          <div className={styles.pontoAzul}></div>
+          <div className={styles.bluePoint}></div>
           <div>
             <p>Contato</p>
           </div>
-        </button>
+        </nav>
       </div>
     </div>
   );
