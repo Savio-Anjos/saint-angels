@@ -1,0 +1,41 @@
+import styles from "./styles.module.css";
+
+import logoSaintAngels from "@/../public/logo-saintangels.svg";
+import Image from "next/image";
+
+export default function Header() {
+  return (
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <nav className={styles.content}>
+          <div>
+            <p>Sobre</p>
+          </div>
+          <div className={styles.bluePoint}></div>
+          <div>
+            <p>Projetos</p>
+          </div>
+
+          <div className={styles.containerLogo}>
+            <Image
+              className={styles.logo}
+              src={logoSaintAngels}
+              alt="image-logo"
+              priority
+            />
+
+            <p className={styles.saintAngels}> SAINT ANGELS</p>
+          </div>
+
+          <div>
+            <p> Tecnologias</p>
+          </div>
+          <div className={styles.bluePoint}></div>
+          <div>
+            <p>Contato</p>
+          </div>
+        </nav>
+      </div>
+    </div>
+  );
+}

@@ -1,9 +1,10 @@
 import styles from "./page.module.css";
+import Header from "@/components/header";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <h1>Hello World</h1>
+    <div className={styles.container}>
+      <Header />
     </div>
   );
 }

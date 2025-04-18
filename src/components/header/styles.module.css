@@ -1,0 +1,44 @@
+.header {
+  display: flex;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  font-size: var(--font-size-xs);
+  background: none;
+  color: var(--color-white);
+  width: 100%;
+  max-width: 75rem;
+  min-width: 50rem;
+  padding-inline: 2rem;
+  margin: 2.5rem auto 0;
+  box-sizing: border-box;
+}
+
+.logo {
+  height: 8.125rem;
+  width: 8.125rem;
+  transform: translate(0rem, -2.5rem);
+}
+
+.bluePoint {
+  height: 0.4375rem;
+  width: 0.4375rem;
+  border-radius: 100px;
+  background-color: var(--color-blue-500);
+  transform: translate(0rem, 0.5625rem);
+}
+
+.containerLogo {
+  white-space: nowrap;
+}
+
+.saintAngels {
+  transform: translate(-0.625rem, -4.375rem);
+  font-family: var(--font-montserrat);
+}
