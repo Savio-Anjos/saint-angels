@@ -11,29 +11,27 @@
   flex-wrap: nowrap;
   font-size: var(--font-size-xs);
   background: none;
-
   color: var(--color-white);
-
   width: 100%;
-  max-width: 1200px;
-  min-width: 800px;
+  max-width: 75rem;
+  min-width: 50rem;
   padding-inline: 2rem;
-  margin: 40px auto 0;
+  margin: 2.5rem auto 0;
   box-sizing: border-box;
 }
 
 .logo {
-  height: 130px;
-  width: 130px;
-  transform: translate(0px, -40px);
+  height: 8.125rem;
+  width: 8.125rem;
+  transform: translate(0rem, -2.5rem);
 }
+
 .bluePoint {
-  height: 7px;
-  width: 7px;
+  height: 0.4375rem;
+  width: 0.4375rem;
   border-radius: 100px;
   background-color: var(--color-blue-500);
-
-  transform: translate(0px, 9px);
+  transform: translate(0rem, 0.5625rem);
 }
 
 .containerLogo {
@@ -41,6 +39,6 @@
 }
 
 .saintAngels {
-  transform: translate(-10px, -70px);
+  transform: translate(-0.625rem, -4.375rem);
   font-family: var(--font-montserrat);
 }
