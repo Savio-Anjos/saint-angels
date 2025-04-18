@@ -17,9 +17,14 @@ export default function Header() {
           </div>
 
           <div className={styles.containerLogo}>
-            <Image src={logoSaintAngels} alt="image-logo" priority />
+            <Image
+              className={styles.logo}
+              src={logoSaintAngels}
+              alt="image-logo"
+              priority
+            />
 
-            <p className={styles.saintAngels}> Saint Angels</p>
+            <p className={styles.saintAngels}> SAINT ANGELS</p>
           </div>
 
           <div>
