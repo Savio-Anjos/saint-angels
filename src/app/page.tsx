@@ -3,9 +3,8 @@ import Header from "@/components/header";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
+    <div className={styles.container}>
       <Header />
-      <h1>Hello World</h1>
     </div>
   );
 }
