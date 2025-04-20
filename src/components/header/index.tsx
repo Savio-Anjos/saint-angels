@@ -3,7 +3,7 @@ import styles from "./styles.module.css";
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
 import Image from "next/image";
 
-export default function Header() {
+export function Header() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>

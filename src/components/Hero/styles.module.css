@@ -1,0 +1,57 @@
+.container {
+  background-image: url("../../../public/background-image.svg");
+  height: 100vh;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  margin-left: 5rem;
+  margin-bottom: 1000rem;
+}
+
+.subMessage {
+  color: var(--color-white);
+  font-family: var(--font-krona-one);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.125rem;
+}
+
+.future {
+  color: var(--color-blue-200);
+}
+
+.subTitle {
+  margin: 1.25rem 0 0.3125rem 0;
+}
+
+.mainMessage {
+  font-family: var(--font-inter);
+  margin-left: 0.5625rem;
+}
+
+.feature {
+  width: 0.09375rem;
+  height: 1.875rem;
+  background-color: var(--color-blue-200);
+  transform: translate(0.1875rem, 1.8125rem);
+}
+
+.button {
+  width: 9.375rem;
+  height: 2.25rem;
+  background-color: var(--color-blue-600);
+  color: var(--color-blue-800);
+  font-size: var(--font-size-xxs);
+  font-weight: bold;
+  border: 1px;
+  border-radius: 0.5rem;
+  margin-left: 5.125rem;
+}
