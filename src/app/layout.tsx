@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Montserrat } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Montserrat,
+  Krona_One,
+  Inter,
+} from "next/font/google"; // Importando a fonte Inter
 import "./globals.css";
 import "../styles/theme.css";
 
@@ -18,6 +24,18 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+const kronaOne = Krona_One({
+  variable: "--font-krona-one",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  weight: "700",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -71,7 +89,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable}`}
+        className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} ${kronaOne.variable} ${inter.variable}`} // Incluindo a variável da fonte Inter
       >
         {children}
       </body>
