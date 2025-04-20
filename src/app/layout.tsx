@@ -34,7 +34,7 @@ const kronaOne = Krona_One({
 
 const inter = Inter({
   variable: "--font-inter",
-  weight: "700",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
 

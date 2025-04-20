@@ -1,6 +1,6 @@
 .container {
   background-image: url("../../public/background-image.svg");
-  height: 100vh;
+
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -13,12 +13,12 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  height: 100vh;
   margin-left: 5rem;
-  margin-top: -13.75rem;
+  margin-bottom: 1000rem;
 }
 
 .subMessage {
+  color: var(--color-white);
   font-family: var(--font-krona-one);
   font-size: var(--font-size-xs);
   letter-spacing: 0.125rem;
@@ -53,6 +53,5 @@
   font-weight: bold;
   border: 1px;
   border-radius: 0.5rem;
-  margin-top: -11.25rem;
   margin-left: 5.125rem;
 }

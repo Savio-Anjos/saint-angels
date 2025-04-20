@@ -16,8 +16,8 @@ export default function Home() {
           </h2>
           <h2>CADA LINHA</h2>
         </div>
+        <button className={styles.button}>Fale conosco</button>
       </section>
-      <button className={styles.button}>Fale conosco</button>
     </div>
   );
 }
