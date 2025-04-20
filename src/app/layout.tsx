@@ -5,7 +5,7 @@ import {
   Montserrat,
   Krona_One,
   Inter,
-} from "next/font/google"; // Importando a fonte Inter
+} from "next/font/google";
 import "./globals.css";
 import "../styles/theme.css";
 

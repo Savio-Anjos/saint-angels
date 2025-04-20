@@ -14,14 +14,14 @@
   justify-content: center;
   align-items: flex-start;
   margin-left: 5rem;
-  margin-bottom: 1000rem;
+  margin-top: 40px;
 }
 
 .subMessage {
   color: var(--color-white);
   font-family: var(--font-krona-one);
-  font-size: var(--font-size-xs);
-  letter-spacing: 0.125rem;
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.175rem;
 }
 
 .future {
@@ -45,13 +45,20 @@
 }
 
 .button {
-  width: 9.375rem;
-  height: 2.25rem;
+  width: 13rem;
+  height: 3.2rem;
   background-color: var(--color-blue-600);
   color: var(--color-blue-800);
-  font-size: var(--font-size-xxs);
+  font-size: var(--font-size-xs);
   font-weight: bold;
   border: 1px;
   border-radius: 0.5rem;
-  margin-left: 5.125rem;
+  margin-left: 0.2rem;
+  margin-top: 7rem;
+}
+
+@media (min-width: 1536px) {
+  .subMessage {
+    font-size: var(--font-size-md);
+  }
 }
