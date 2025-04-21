@@ -1,8 +1,6 @@
 import styles from "./styles.module.css";
 
-import logoSaintAngels from "@/../public/logo-saintangels.svg";
-import Image from "next/image";
-import { Header } from "../header";
+import { Header } from "../Header";
 
 export function Hero() {
   return (
