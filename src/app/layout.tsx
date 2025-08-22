@@ -1,9 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Montserrat } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Montserrat,
+  Krona_One,
+  Inter,
+  Instrument_Sans,
+} from "next/font/google";
 import "./globals.css";
 import "../styles/theme.css";
 
-// Fontes
+const InstrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
+  subsets: ["latin"],
+  weight: "500",
+});
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -18,6 +30,18 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+const kronaOne = Krona_One({
+  variable: "--font-krona-one",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -71,7 +95,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable}`}
+        className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} ${kronaOne.variable} ${inter.variable} ${InstrumentSans.variable}`}
       >
         {children}
       </body>

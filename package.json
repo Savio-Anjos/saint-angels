@@ -12,7 +12,9 @@
     "next": "15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "saint-angels": "file:"
+    "react-feather": "^2.0.10",
+    "saint-angels": "file:",
+    "swiper": "^11.2.10"
   },
   "devDependencies": {
     "@types/node": "^20",
