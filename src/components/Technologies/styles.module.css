@@ -1,4 +1,5 @@
 .container {
+  background-color: var(--color-blue-900);
   position: relative;
   width: 100%;
   height: 100vh;
@@ -7,58 +8,76 @@
   align-items: center;
 }
 
+/* Estiliza o logo central, que fica no meio da tela */
 .central {
   position: absolute;
-  z-index: 2;
+  z-index: 2; /* Garante que o logo central fique acima das setas */
 }
 
+/* Estilo base para cada item (logo de tecnologia) */
 .item {
   position: absolute;
 }
 
-/* Distribuindo em “asa” */
+/* Tamanho do logo central */
+.logo {
+  width: 20rem;
+  height: 20rem;
+}
+
+/* Posicionamento dos itens da asa esquerda - ajustado para mais espaçamento e proximidade */
 .left:nth-child(2) {
-  top: 15%;
-  left: 20%;
-} /* JS */
+  top: 7%; /* Ajuste a posição vertical do JavaScript */
+  left: 11%; /* Aumenta a distância do centro para espaçar as setas */
+} /* JavaScript */
 .left:nth-child(3) {
-  top: 35%;
-  left: 10%;
-} /* VS */
+  top: 35%; /* Ajuste a posição vertical do Visual Studio */
+  left: 6%; /* Mais afastado para dar espaço entre as setas */
+} /* Visual Studio */
 .left:nth-child(4) {
-  top: 55%;
-  left: 15%;
+  top: 69%; /* Ajuste a posição vertical do Fasthfy */
+  left: 14%; /* Mantém a simetria da asa */
 } /* Fasthfy */
 .left:nth-child(5) {
-  bottom: 15%;
-  left: 25%;
-} /* Next */
+  bottom: 1%; /* Ajuste a posição vertical do Next.js */
+  left: 24%; /* Aproxima um pouco mais do centro */
+} /* Next.js */
 
+/* Posicionamento do TypeScript na base */
 #ts {
   bottom: 10%;
   left: 50%;
   transform: translateX(-50%);
+  /* Ajustado para ficar mais próximo do logo central */
+  /* Centraliza horizontalmente */
 }
 
+.ts {
+  bottom: -10%;
+  left: 50%;
+}
+
+/* Posicionamento dos itens da asa direita - ajustado para mais espaçamento e proximidade */
 .right:nth-child(7) {
-  top: 15%;
-  right: 20%;
+  top: 10%; /* Ajuste a posição vertical do CSS */
+  right: 15%; /* Aumenta a distância do centro para espaçar as setas */
 } /* CSS */
 .right:nth-child(8) {
-  top: 35%;
-  right: 10%;
+  top: 35%; /* Ajuste a posição vertical do HTML */
+  right: 10%; /* Mais afastado para dar espaço entre as setas */
 } /* HTML */
 .right:nth-child(9) {
-  top: 55%;
-  right: 15%;
+  top: 60%; /* Ajuste a posição vertical do React */
+  right: 15%; /* Mantém a simetria da asa */
 } /* React */
 .right:nth-child(10) {
-  bottom: 15%;
-  right: 25%;
-} /* Node */
+  bottom: 15%; /* Ajuste a posição vertical do Node.js */
+  right: 20%; /* Aproxima um pouco mais do centro */
+} /* Node.js */
 
+/* Estilo para o item na base (TypeScript) */
 .bottom {
-  bottom: 10%;
+  bottom: 2%; /* Ajustado para ficar mais próximo do logo central */
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%); /* Centraliza horizontalmente */
 }
