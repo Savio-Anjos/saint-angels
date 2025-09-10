@@ -63,7 +63,7 @@ export function Technologies() {
       </div>
 
       {/* Setas conectando o logo central às tecnologias */}
-      {/* Cada Xarrow define uma conexão com propriedades como cor, âncora e espessura */}
+
       <Xarrow
         color="#19a4b7"
         start="central"
