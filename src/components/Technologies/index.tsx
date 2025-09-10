@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Xarrow from "react-xarrows";
 import styles from "./styles.module.css";
+import { useState } from "react";
 
-// Importação das imagens dos logos
 import logoCentral from "@/../public/logo-saintangels.svg";
 import logoJs from "@/../public/logo-javascript.svg";
 import logoVs from "@/../public/visual-studio.svg";
@@ -16,145 +16,117 @@ import logoReact from "@/../public/logo-react.svg";
 import logoHtml from "@/../public/logo-html.svg";
 import logoCss from "@/../public/logo.css.svg";
 
+const techDescriptions = {
+  js: "JavaScript: Linguagem para interatividade em páginas web, usada em animações e apps dinâmicos.",
+  vs: "Visual Studio: IDE para codificação em várias linguagens, com ferramentas de depuração e Git.",
+  fasthfy:
+    "Fasthfy: Framework Node.js para APIs rápidas, com arquitetura modular e eficiente.",
+  next: "Next.js: Framework React para apps web com renderização no servidor e geração estática.",
+  ts: "TypeScript: JavaScript com tipagem estática, ideal para projetos grandes e robustos.",
+  css: "CSS: Define estilos e layouts de páginas web, criando designs responsivos e atraentes.",
+  html: "HTML: Estrutura páginas web, definindo elementos como textos, links e imagens.",
+  react:
+    "React: Biblioteca para interfaces de usuário dinâmicas, baseada em componentes reutilizáveis.",
+  node: "Node.js: Ambiente para apps backend rápidas, ideal para APIs e microserviços.",
+};
+
 export function Technologies() {
+  const [hoveredTech, setHoveredTech] = useState<string | null>(null);
+
+  const techs = [
+    { id: "js", logo: logoJs, style: styles.javascript },
+    { id: "vs", logo: logoVs, style: styles.vs },
+    { id: "fasthfy", logo: logoFasthfy, style: styles.fasthfy },
+    { id: "next", logo: logoNext, style: styles.next },
+    { id: "ts", logo: logoTs, style: styles.ts, extra: styles.bottom },
+    { id: "css", logo: logoCss, style: styles.css, extra: styles.right },
+    { id: "html", logo: logoHtml, style: styles.html, extra: styles.right },
+    { id: "react", logo: logoReact, style: styles.react, extra: styles.right },
+    { id: "node", logo: logoNode, style: styles.node, extra: styles.right },
+  ];
+
   return (
-    <div className={styles.container}>
-      {/* Logo central - ponto de origem das setas */}
-      <div id="central" className={styles.central}>
-        <Image
-          className={styles.logo}
-          src={logoCentral}
-          alt="Logo Central"
-          priority
-        />
-      </div>
+    <div className={styles.page}>
+      <h1 className={styles.title}>Tecnologias que utilizamos</h1>
+      <div className={styles.container}>
+        <div id="central" className={styles.central}>
+          <Image
+            className={styles.logo}
+            src={logoCentral}
+            alt="Logo Central"
+            priority
+          />
+        </div>
 
-      {/* Tecnologias da asa esquerda */}
-      <div id="js" className={`${styles.item} ${styles.left}`}>
-        <Image src={logoJs} alt="JavaScript" />
-      </div>
-      <div id="vs" className={`${styles.item} ${styles.left}`}>
-        <Image src={logoVs} alt="Visual Studio" />
-      </div>
-      <div id="fasthfy" className={`${styles.item} ${styles.left}`}>
-        <Image src={logoFasthfy} alt="Fasthfy" />
-      </div>
-      <div id="next" className={`${styles.item} ${styles.left}`}>
-        <Image src={logoNext} alt="Next.js" />
-      </div>
+        {techs.map(({ id, logo, style, extra }) => (
+          <div
+            key={id}
+            id={id}
+            className={`${styles.item} ${extra ?? styles.left}`}
+            onMouseEnter={() => setHoveredTech(id)}
+            onMouseLeave={() => setHoveredTech(null)}
+          >
+            <Image
+              className={`${styles.techImage} ${style} ${
+                hoveredTech === id ? styles.hovered : ""
+              }`}
+              src={logo}
+              alt={id}
+            />
+            {hoveredTech === id && (
+              <div
+                className={`${styles.tooltip} bg-gray-800 text-white p-2 rounded absolute z-10`}
+              >
+                {techDescriptions[id as keyof typeof techDescriptions]}
+              </div>
+            )}
+          </div>
+        ))}
 
-      {/* Tecnologia na base (TypeScript) - centralizada abaixo do logo */}
-      <div id="ts" className={`${styles.item} ${styles.bottom} ${styles.ts}`}>
-        <Image src={logoTs} alt="TypeScript" />
+        {techs.map(({ id }) => (
+          <Xarrow
+            key={id}
+            color="#19a4b7"
+            start="central"
+            end={id}
+            path="straight"
+            startAnchor={
+              ["js", "vs", "fasthfy", "next"].includes(id)
+                ? [
+                    "left",
+                    id === "next"
+                      ? "middle"
+                      : id === "fasthfy"
+                      ? "bottom"
+                      : "top",
+                  ]
+                : id === "ts"
+                ? "bottom"
+                : [
+                    "right",
+                    id === "react"
+                      ? "bottom"
+                      : id === "node"
+                      ? "bottom"
+                      : id === "html"
+                      ? "top"
+                      : "top",
+                  ]
+            }
+            endAnchor={
+              ["js", "vs", "fasthfy"].includes(id)
+                ? "right"
+                : id === "next"
+                ? ["left", "middle"]
+                : id === "ts"
+                ? "top"
+                : "left"
+            }
+            strokeWidth={3}
+            headSize={8}
+          />
+        ))}
       </div>
-
-      {/* Tecnologias da asa direita */}
-      <div id="css" className={`${styles.item} ${styles.right}`}>
-        <Image src={logoCss} alt="CSS" />
-      </div>
-      <div id="html" className={`${styles.item} ${styles.right}`}>
-        <Image src={logoHtml} alt="HTML" />
-      </div>
-      <div id="react" className={`${styles.item} ${styles.right}`}>
-        <Image src={logoReact} alt="React" />
-      </div>
-      <div id="node" className={`${styles.item} ${styles.right}`}>
-        <Image src={logoNode} alt="Node.js" />
-      </div>
-
-      {/* Setas conectando o logo central às tecnologias */}
-
-      <Xarrow
-        color="#19a4b7"
-        start="central"
-        end="js"
-        path="straight"
-        startAnchor={["left", "top"]}
-        endAnchor="right"
-        strokeWidth={3}
-        headSize={8}
-      />
-      <Xarrow
-        color="#19a4b7"
-        start="central"
-        end="vs"
-        path="straight"
-        startAnchor="left"
-        endAnchor={["right", "top"]}
-        strokeWidth={3}
-        headSize={8}
-      />
-      <Xarrow
-        color="#19a4b7"
-        start="central"
-        end="fasthfy"
-        path="straight"
-        startAnchor={["left", "bottom"]}
-        endAnchor="right"
-        strokeWidth={3}
-        headSize={8}
-      />
-      <Xarrow
-        color="#19a4b7"
-        start="central"
-        end="next"
-        path="straight"
-        startAnchor="left"
-        endAnchor={["right", "bottom"]}
-        strokeWidth={3}
-        headSize={8}
-      />
-      {/* Seta do TypeScript com tamanho aumentado */}
-      <Xarrow
-        color="#19a4b7"
-        start="central"
-        end="ts"
-        path="straight"
-        startAnchor="bottom"
-        endAnchor="top"
-        strokeWidth={5} // Aumenta a espessura da seta
-        headSize={5} // Aumenta o tamanho da ponta da seta
-      />
-      <Xarrow
-        color="#19a4b7"
-        start="central"
-        end="css"
-        path="straight"
-        startAnchor={["right", "top"]}
-        endAnchor="left"
-        strokeWidth={3}
-        headSize={8}
-      />
-      <Xarrow
-        color="#19a4b7"
-        start="central"
-        end="html"
-        path="straight"
-        startAnchor="right"
-        endAnchor={["left", "top"]}
-        strokeWidth={3}
-        headSize={8}
-      />
-      <Xarrow
-        color="#19a4b7"
-        start="central"
-        end="react"
-        path="straight"
-        startAnchor={["right", "bottom"]}
-        endAnchor="left"
-        strokeWidth={3}
-        headSize={8}
-      />
-      <Xarrow
-        color="#19a4b7"
-        start="central"
-        end="node"
-        path="straight"
-        startAnchor="right"
-        endAnchor={["left", "bottom"]}
-        strokeWidth={3}
-        headSize={8}
-      />
     </div>
   );
 }
