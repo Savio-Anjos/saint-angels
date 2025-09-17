@@ -3,6 +3,7 @@ import styles from "./page.module.css";
 import { Header } from "@/components/Header";
 import { WhoAre } from "@/components/WhoAre";
 import { OurProjects } from "@/components/OurProjects";
+import { Contact } from "@/components/Contact";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <Hero />
       <WhoAre />
       <OurProjects />
+      <Contact />
     </main>
   );
 }
