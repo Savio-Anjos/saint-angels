@@ -1,5 +1,4 @@
 import styles from "./styles.module.css";
-
 import Image from "next/image";
 
 import globo from "@/../public/globo.svg";
@@ -12,10 +11,18 @@ export function Contact() {
       </div>
 
       <div className={styles.content}>
-        <section>
-          <div>
-            <Image className={styles.globo} src={globo} alt="globo" priority />
-          </div>
+        <section className={styles.globo}>
+          <Image
+            className={styles.imageGlobo}
+            src={globo}
+            alt="globo"
+            priority
+            fill
+            unoptimized
+            style={{
+              objectFit: "cover",
+            }}
+          />
         </section>
 
         <section className={styles.contact}>
