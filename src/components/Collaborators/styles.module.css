@@ -20,6 +20,10 @@
   font-weight: 400;
 }
 
+.text {
+  padding-right: 8rem;
+}
+
 .content {
   display: flex;
   flex-direction: column;

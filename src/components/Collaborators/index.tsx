@@ -52,7 +52,7 @@ export function Collaborators() {
         <section className={styles.card}>
           <div className={styles.circle}></div>
           <div className={styles["card-content"]}>
-            <h2>Eduardo Anjos</h2>
+            <h2 className={styles.h2}>Eduardo Anjos</h2>
             <h3 className={styles.subTitle}>Desenvolvedor Front-end</h3>
             <div className={styles.containerText}>
               <p className={styles.text}>
