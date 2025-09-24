@@ -2,6 +2,8 @@
   background-color: var(--color-blue-900);
 
   width: 100%;
+
+  font-family: "Instrument Sans", sans-serif;
 }
 
 .subContainer {
@@ -26,6 +28,11 @@
   margin-bottom: 6rem;
 }
 
+.pageTitle {
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+}
+
 .content {
   background-color: var(--color-blue-700);
 
@@ -47,6 +54,8 @@
 
   z-index: 10;
   position: relative;
+
+  margin-bottom: 9rem;
 }
 
 .carouselContainer {
