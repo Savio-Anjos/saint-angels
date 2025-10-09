@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { WhoAre } from "@/components/WhoAre";
 import { OurProjects } from "@/components/OurProjects";
 import { OurServices } from "@/components/OurServices";
+import Because from "@/components/Because";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <WhoAre />
       <OurServices />
       <OurProjects />
+      <Because />
     </main>
   );
 }
