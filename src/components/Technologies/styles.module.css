@@ -1,0 +1,151 @@
+.container {
+  background-color: var(--color-blue-900);
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.central {
+  position: absolute;
+  z-index: 2;
+}
+
+.item {
+  position: absolute;
+}
+
+.logo {
+  width: 20rem;
+  height: 20rem;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  background-color: var(--color-blue-900);
+}
+
+.title {
+  margin: 4rem 0 20px 0;
+  font-size: 2.5rem;
+  font-family: var(--font-instrument-sans), sans-serif;
+  font-weight: 300;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.left:nth-child(2) {
+  top: 10%;
+  left: 15%;
+}
+.left:nth-child(3) {
+  top: 35%;
+  left: 10%;
+}
+.left:nth-child(4) {
+  top: 60%;
+  left: 15%;
+}
+.left:nth-child(5) {
+  bottom: 15%;
+  left: 20%;
+}
+
+#ts {
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.right:nth-child(7) {
+  top: 10%;
+  right: 15%;
+}
+.right:nth-child(8) {
+  top: 35%;
+  right: 10%;
+}
+.right:nth-child(9) {
+  top: 60%;
+  right: 15%;
+}
+.right:nth-child(10) {
+  bottom: 15%;
+  right: 20%;
+}
+
+.bottom {
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.techImage {
+  width: 100px;
+  height: 100px;
+  transition: transform 1s ease;
+}
+
+.next {
+  width: 10rem !important;
+  height: 10rem !important;
+  margin-bottom: -4rem;
+  margin-left: -3rem;
+}
+
+.javascript,
+.vs,
+.ts,
+.html,
+.css {
+  padding: 8px;
+}
+.fasthfy {
+  margin-bottom: -4rem;
+  padding: 8px;
+}
+.react {
+  padding: 8px;
+  margin-top: 1rem;
+}
+.node {
+  padding: 8px;
+  margin-bottom: -1rem;
+}
+
+.item:hover .techImage {
+  transform: translateY(-10px);
+}
+
+.tooltip {
+  width: 250px;
+  font-size: 1rem;
+  line-height: 1.1;
+  background-color: #7072a2;
+  color: white;
+  padding: 8px;
+  border-radius: 4px;
+  text-align: center;
+  position: absolute;
+  z-index: 10;
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+  transition: opacity 1s ease;
+}
+
+.left .tooltip,
+.right .tooltip,
+.bottom .tooltip {
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+}
+
+.item:hover .tooltip {
+  opacity: 1;
+}

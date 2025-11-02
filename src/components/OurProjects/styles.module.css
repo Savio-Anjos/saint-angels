@@ -1,76 +1,115 @@
 .container {
   background-color: var(--color-blue-900);
+
   width: 100%;
+
+  font-family: "Instrument Sans", sans-serif;
 }
 
 .subContainer {
   width: 100%;
-  max-width: 80rem;
-  margin: 0 auto;
+  max-width: 94rem;
+
   display: flex;
   text-align: center;
   justify-content: center;
   align-items: center;
+
+  margin: 0 auto;
 }
 
 .containerTitle {
   display: flex;
   text-align: center;
   justify-content: center;
+
+  font-size: var(--font-size-sm);
+
   margin-bottom: 6rem;
 }
 
+.pageTitle {
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+}
+
 .content {
-  margin: 0;
   background-color: var(--color-blue-700);
+
   display: flex;
+  text-align: left;
   align-items: center;
   justify-content: center;
-  text-align: left;
-  width: 60rem;
-  height: 29.9rem;
+
   border-radius: 12px;
   overflow: hidden;
+
+  width: 140rem;
+  height: 40rem;
+
   padding: 1rem;
+
+  margin: 0;
   margin: 0 auto;
+
   z-index: 10;
   position: relative;
+
+  margin-bottom: 9rem;
 }
 
 .carouselContainer {
   display: flex;
   justify-content: flex-start;
   align-items: flex-start;
-  margin-top: -2.5rem;
-  margin-left: 0.3rem;
+  margin-top: -2rem;
+  margin-left: -1rem;
 }
 
 .carousel {
   background-color: var(--color-blue-800);
   border: 2.5px solid var(--color-blue-600);
-  border-radius: 8px;
+
   display: flex;
   text-align: center;
   align-items: center;
   justify-content: center;
-  width: 44rem;
-  height: 27.4rem;
+
+  width: 70rem;
+  height: 38rem;
+
+  border-radius: 8px;
 }
 
 .subTitle {
   color: var(--color-blue-600);
+
   font-family: "Instrument Sans", sans-serif;
+  font-size: var(--font-size-xs);
+
+  margin-right: 16rem;
   margin-bottom: 2rem;
 }
 
 .text {
-  color: white;
+  color: var(--color-white);
+
   display: flex;
   flex-direction: column;
   justify-content: center;
+
   margin-top: 2.5rem;
+  margin-right: 2rem;
+
   padding: 2rem;
+
   flex: 1;
+}
+
+.description {
+  width: 16rem;
+
+  margin-bottom: 4rem;
 }
 
 .button {
@@ -80,39 +119,51 @@
     var(--color-blue-700)
   );
   color: var(--color-blue-800);
-  width: 12rem;
-  height: 2rem;
-  margin-top: 3rem;
+
   border-radius: 6px;
   border: none;
   box-shadow: var(--color-gray-600) 4px 2px 4px 0px;
+
+  width: 12rem;
+  height: 2rem;
+
+  margin-bottom: 4rem;
 }
 
 .playCircle {
   color: var(--color-blue-600);
-  stroke-width: 0.4;
+
   width: 7rem;
   height: 7rem;
+
+  stroke-width: 0.4;
 }
 
 .footerContainer {
   width: 100%;
-  position: absolute;
+
   bottom: 0.5rem;
   left: 10rem;
+
+  position: absolute;
 }
 
 .footer {
   display: flex;
+
   gap: 15px;
 }
 
 .point {
   background-color: var(--color-blue-600);
+
   width: 6px;
   height: 6px;
+
   border-radius: 50%;
+
   margin: 0rem 0.3rem 0 0.9rem;
+
   display: inline-block;
 }
 
