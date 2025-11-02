@@ -30,7 +30,7 @@ export function OurProjects() {
     {
       title: "BeatMaker Pro",
       description:
-        "Ferramenta de criação de batidas com loops, samples e efeitos prontos para uso.",
+        " Ideal para quem deseja produzir rapidamente sem abrir mão da criatividade Ferramenta de criação de batidas com loops, samples e efeitos prontos para uso, permitindo explorar diferentes estilos musicais. Ideal para quem deseja produzir rapidamente sem abrir mão da criatividade Ferramenta de criação de batidas com loops, samples e efeitos prontos para uso, permitindo explorar diferentes estilos musicais. Ideal para quem deseja produzir rapidamente sem abrir mão da criatividade.",
       techs: ["Javascript", "WebAudio API", "React", "Redux"],
     },
   ];
@@ -77,7 +77,7 @@ export function OurProjects() {
                   <div className={styles.subTitle}>
                     <h2>{card.title}</h2>
                   </div>
-                  <p>{card.description}</p>
+                  <p className={styles.description}>{card.description}</p>
 
                   <div className={styles.containerButton}>
                     <button className={styles.button}>
