@@ -1,13 +1,10 @@
 .container {
   background-color: var(--color-blue-900);
-
   width: 100%;
-
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-
   flex-direction: column;
 }
 
@@ -27,49 +24,47 @@
 .content {
   display: flex;
   flex-direction: column;
-
   margin-top: 5rem;
-
   gap: 60px;
 }
 
 .card {
   background-color: var(--color-blue-700);
-
   width: 70rem;
   height: 14rem;
-
   display: flex;
   align-items: center;
-
   border: 1px solid var(--color-blue-600);
   border-radius: 12px;
-
   padding: 1rem;
 }
 
-.circle {
-  background-color: var(--color-gray-300);
+.iconUser {
+  width: 8rem;
+  height: 8rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-bottom: 1rem;
+}
+
+.userIcon {
+  color: var(--color-blue-500);
 
   width: 8rem;
   height: 8rem;
 
-  border-radius: 50%;
-
-  flex-shrink: 0;
-  margin-bottom: 1rem;
+  stroke-width: 1;
 }
 
 .card-content {
   display: flex;
   justify-content: center;
-
   text-align: left;
-
   flex-direction: column;
-
   margin-left: 4rem;
-
   flex-grow: 1;
 }
 
@@ -78,7 +73,6 @@
 .card-content p,
 .card-content a {
   margin: 0.5rem 0;
-
   font-family: "Inter", sans-serif;
   font-weight: 400;
 }
@@ -88,12 +82,11 @@
 }
 
 .text {
-  line-height: 2.5;
+  line-height: 2;
 }
 
 .containerAdd {
   text-align: right;
-
   cursor: pointer;
 }
 
@@ -104,12 +97,9 @@
 
 .containerDoubt {
   width: 70rem;
-
   display: flex;
   align-items: flex-start;
-
   flex-direction: column;
-
   margin: 2rem auto 0;
 }
 
@@ -120,24 +110,53 @@
 
 .doubt {
   font-size: var(--font-size-md);
-
   font-family: "Inter", sans-serif;
   font-weight: 400;
 }
 
-.doubtInput {
-  background-color: var(--color-white);
+.buttonContainer {
+  background-color: var(--color-blue-500);
+  color: var(--color-blue-900);
 
-  width: 22.4rem;
-  height: 2.2rem;
+  width: 19rem;
+  height: 2.7rem;
 
   border: none;
-  border-radius: 1px;
+  border-radius: 5px;
 
-  margin-top: 2rem;
+  margin-top: 4rem;
   margin-bottom: 10rem;
 
-  padding: 0.5rem;
-
   cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  white-space: nowrap;
+}
+
+.buttonContainer:hover {
+  background-color: var(--color-blue-600);
+}
+
+.button {
+  color: var(--color-blue-900);
+  font-weight: bold;
+  font-size: var(--font-size-xs);
+
+  background: transparent;
+  margin-left: 2.5rem;
+}
+
+.FiArrowRight {
+  width: 1.2rem;
+  height: 1.2rem;
+
+  margin-top: 0.5rem;
+  margin-right: 3.5rem;
+}
+
+.differential {
+  color: var(--color-blue-500);
 }
