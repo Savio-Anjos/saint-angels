@@ -56,8 +56,8 @@
     var(--color-green-200)
   );
 
-  width: 8rem;
-  height: 8rem;
+  width: 6rem;
+  height: 6rem;
 
   display: flex;
   justify-content: center;
@@ -70,8 +70,8 @@
 }
 
 .iconContainer:hover {
-  width: 9rem;
-  height: 9rem;
+  width: 7rem;
+  height: 7rem;
 
   transform: scale(1.1);
 }
