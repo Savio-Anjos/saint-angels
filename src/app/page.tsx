@@ -11,9 +11,7 @@ import Because from "@/components/Because";
 import { Collaborators } from "@/components/Collaborators";
 import { Contact } from "@/components/Contact";
 
-
 import { Technologies } from "@/components/Technologies";
-
 
 export default function Home() {
   return (
@@ -23,15 +21,13 @@ export default function Home() {
       <OurServices />
       <OurProjects />
 
-      <Footer />
-
       <Because />
       <Technologies />
-
 
       <Collaborators />
       <Contact />
 
+      <Footer />
     </main>
   );
 }
