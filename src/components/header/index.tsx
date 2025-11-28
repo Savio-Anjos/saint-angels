@@ -1,6 +1,7 @@
 import styles from "./styles.module.css";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
+
 import Image from "next/image";
 
 export function Header() {

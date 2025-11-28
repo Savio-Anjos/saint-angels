@@ -1,6 +1,5 @@
-import styles from "./styles.module.css";
-
 import { Header } from "../Header";
+import styles from "./styles.module.css";
 
 export function Hero() {
   return (

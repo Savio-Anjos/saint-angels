@@ -9,10 +9,13 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@xyflow/react": "^12.8.4",
     "next": "15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-feather": "^2.0.10",
+    "react-icons": "^5.5.0",
+    "react-xarrows": "^2.0.2",
     "saint-angels": "file:",
     "swiper": "^11.2.10"
   },
