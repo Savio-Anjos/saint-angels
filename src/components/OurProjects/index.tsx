@@ -49,7 +49,7 @@ export function OurProjects() {
           className={styles.projectsSwiper}
         >
           {cards.map((card, idx) => (
-            <SwiperSlide key={idx}>
+            <SwiperSlide key={idx} className={styles.swiperSlide}>
               <section className={styles.content}>
                 <div className={styles.carouselContainer}>
                   <div className={styles.carousel}>
