@@ -3,6 +3,7 @@ import styles from "./page.module.css";
 
 import { WhoAre } from "@/components/WhoAre";
 import { OurProjects } from "@/components/OurProjects";
+import { Footer } from "@/components/Footer";
 
 import { OurServices } from "@/components/OurServices";
 import Because from "@/components/Because";
@@ -21,6 +22,9 @@ export default function Home() {
       <WhoAre />
       <OurServices />
       <OurProjects />
+
+      <Footer />
+
       <Because />
       <Technologies />
 
