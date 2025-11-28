@@ -3,7 +3,9 @@ import styles from "./page.module.css";
 
 import { WhoAre } from "@/components/WhoAre";
 import { OurProjects } from "@/components/OurProjects";
+import { Contact } from "@/components/Contact";
 import { Technologies } from "@/components/Technologies";
+
 
 export default function Home() {
   return (
@@ -12,6 +14,9 @@ export default function Home() {
       <WhoAre />
       <OurProjects />
       <Technologies />
+      <Contact />
+
+
     </main>
   );
 }
