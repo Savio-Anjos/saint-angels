@@ -96,7 +96,6 @@
 }
 
 .containerDoubt {
-  width: 70rem;
   display: flex;
   align-items: flex-start;
   flex-direction: column;
@@ -112,13 +111,14 @@
   font-size: var(--font-size-md);
   font-family: "Inter", sans-serif;
   font-weight: 400;
+  margin-left: 2rem;
 }
 
 .buttonContainer {
   background-color: var(--color-blue-500);
   color: var(--color-blue-900);
 
-  width: 19rem;
+  width: 25rem;
   height: 2.7rem;
 
   border: none;
@@ -131,7 +131,9 @@
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  text-align: center;
+  justify-content: center;
+
   padding: 0 1rem;
   white-space: nowrap;
 }
@@ -147,6 +149,11 @@
 
   background: transparent;
   margin-left: 2.5rem;
+}
+
+.space {
+  height: 0.2rem;
+  width: 1rem;
 }
 
 .FiArrowRight {

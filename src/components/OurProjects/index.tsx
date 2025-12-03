@@ -41,19 +41,24 @@ export function OurProjects() {
         <h1 className={styles.pageTitle}>Nossos projetos</h1>
       </div>
       <div className={styles.subContainer}>
+        {/* SWIPER EXTERNO (setas vão funcionar AQUI) */}
         <Swiper
           modules={[Navigation]}
           navigation={true}
           loop={false}
           slidesPerView={1}
-          className={styles.projectsSwiper}
+          className={styles.projectsSwiper} // ★ IMPORTANTE ★
         >
           {cards.map((card, idx) => (
             <SwiperSlide key={idx} className={styles.swiperSlide}>
               <section className={styles.content}>
+                {/* SWIPER INTERNO (NÃO RECEBE NADA DE SETA) */}
                 <div className={styles.carouselContainer}>
                   <div className={styles.carousel}>
-                    <Swiper slidesPerView={1} className={styles.swiper}>
+                    <Swiper
+                      slidesPerView={1}
+                      className={styles.innerSwiper} // ★ ADICIONEI → evita conflito
+                    >
                       <SwiperSlide className={styles.slide}>
                         <PlayCircle className={styles.playCircle} />
                       </SwiperSlide>

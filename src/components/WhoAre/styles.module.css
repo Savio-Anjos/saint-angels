@@ -3,17 +3,19 @@
   text-align: center;
   justify-content: center;
   background-color: var(--color-blue-900);
-  height: 100vh;
+  height: 100%;
 }
 
 .box {
   max-height: 35rem;
   position: relative;
-  padding: 6.25rem 16.875rem;
+  padding: 8rem 18rem;
   margin: 6.25rem auto;
   border-radius: 0.625rem;
   width: 95rem;
   margin: 2.5rem 1.25rem;
+
+  margin-bottom: 3rem;
 }
 
 .box h2 {

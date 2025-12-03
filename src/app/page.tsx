@@ -21,11 +21,11 @@ export default function Home() {
       <OurServices />
       <OurProjects />
 
-      <Because />
       <Technologies />
+      <Because />
 
-      <Collaborators />
       <Contact />
+      <Collaborators />
 
       <Footer />
     </main>

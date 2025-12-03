@@ -5,7 +5,7 @@ export function Collaborators() {
   return (
     <div className={styles.container}>
       <div className={styles.containerTitle}>
-        <h1 className={styles.title}>Principais Colaboradores</h1>
+        <h1 className={styles.title}>Colaboradores</h1>
       </div>
 
       <div className={styles.content}>
@@ -84,9 +84,9 @@ export function Collaborators() {
 
         <div className={styles.buttonContainer}>
           <div>
-            <span className={styles.button}>Começar agora</span>
+            <span className={styles.button}>Começar agora </span>
           </div>
-
+          <div className={styles.space}> </div>
           <div>
             <FiArrowRight className={styles.FiArrowRight} />
           </div>
