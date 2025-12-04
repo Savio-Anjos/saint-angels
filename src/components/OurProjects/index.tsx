@@ -6,6 +6,7 @@ import { PlayCircle } from "react-feather";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
+import Image from "next/image";
 
 export function OurProjects() {
   const cards = [
@@ -60,19 +61,26 @@ export function OurProjects() {
                       className={styles.innerSwiper} // ★ ADICIONEI → evita conflito
                     >
                       <SwiperSlide className={styles.slide}>
-                        <PlayCircle className={styles.playCircle} />
+                        {/* <PlayCircle className={styles.playCircle} /> */}
+                        <Image
+                          className={styles.projectImage}
+                          src="/banner-composisound.png"
+                          alt="Project Image"
+                          width={1600}
+                          height={1200}
+                        />
                       </SwiperSlide>
                       <SwiperSlide className={styles.slide}>
-                        <PlayCircle className={styles.playCircle} />
+                        {/* <PlayCircle className={styles.playCircle} /> */}
                       </SwiperSlide>
                       <SwiperSlide className={styles.slide}>
-                        <PlayCircle className={styles.playCircle} />
+                        {/* <PlayCircle className={styles.playCircle} /> */}
                       </SwiperSlide>
                       <SwiperSlide className={styles.slide}>
-                        <PlayCircle className={styles.playCircle} />
+                        {/* <PlayCircle className={styles.playCircle} /> */}
                       </SwiperSlide>
                       <SwiperSlide className={styles.slide}>
-                        <PlayCircle className={styles.playCircle} />
+                        {/* <PlayCircle className={styles.playCircle} /> */}
                       </SwiperSlide>
                     </Swiper>
                   </div>
