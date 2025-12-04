@@ -22,16 +22,18 @@ export function OurServices() {
               />
             </div>
 
-            <Airplay className={styles.airplay} />
-            <div className={styles.subTitle}>
-              <h2>Aplicações web</h2>
-            </div>
+            <div className={styles.mainContent}>
+              <Airplay className={styles.airplay} />
+              <div className={styles.subTitle}>
+                <h2>Aplicações web</h2>
+              </div>
 
-            <div className={styles.textContainer}>
-              <p className={styles.text}>
-                Aplicações web modernas e escaláveis. Experiência do usuário
-                excepcional em todos os dispositivos.
-              </p>
+              <div className={styles.textContainer}>
+                <p className={`${styles.text} ${styles.emphasis}`}>
+                  Aplicações web modernas e escaláveis. Experiência do usuário
+                  excepcional em todos os dispositivos.
+                </p>
+              </div>
             </div>
 
             <div className={styles.ability}>
@@ -118,7 +120,7 @@ export function OurServices() {
             </div>
 
             <div className={styles.textContainer}>
-              <p className={styles.text}>
+              <p className={`${styles.text} ${styles.emphasis}`}>
                 Sempre atualizadas com as últimas tendências tecnológicas,
                 garantindo soluções modernas, eficientes e competitivas.
               </p>

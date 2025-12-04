@@ -38,10 +38,10 @@
 }
 
 .feature {
-  width: 0.09375rem;
+  width: 0.1775rem;
   height: 1.875rem;
   background-color: var(--color-blue-200);
-  transform: translate(0.1875rem, 1.8125rem);
+  transform: translate(0.1875rem, 2.1rem);
 }
 
 .button {

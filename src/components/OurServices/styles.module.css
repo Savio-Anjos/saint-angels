@@ -25,11 +25,15 @@
 }
 
 .card {
-  background-color: var(--color-blue-800);
-  width: 39rem;
-  height: 22.4rem;
-  border-radius: 6px;
-  padding-top: 1rem;
+  /* background-color: var(--color-blue-800); */
+  background: #1e546e21;
+  max-width: 39rem;
+  padding-bottom: 1.8rem;
+  border-radius: 5px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .containerBar {
@@ -68,8 +72,9 @@
   justify-content: flex-start;
   align-items: flex-start;
   margin-left: 5.4rem;
-  margin-top: -2.5rem;
+  margin-top: -2.8rem;
   padding-bottom: 1rem;
+  font-size: 1.4rem;
 }
 
 .textContainer {
@@ -115,6 +120,6 @@
 }
 
 .emphasis {
-  line-height: 2.4;
+  line-height: 2.2;
   letter-spacing: 0.5px;
 }
