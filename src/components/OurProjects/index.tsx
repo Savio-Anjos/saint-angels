@@ -4,6 +4,7 @@ import styles from "./styles.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { PlayCircle } from "react-feather";
 import { Navigation } from "swiper/modules";
+import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import Image from "next/image";
@@ -57,35 +58,100 @@ export function OurProjects() {
                 <div className={styles.carouselContainer}>
                   <div className={styles.carousel}>
                     <Swiper
+                      modules={[Autoplay, EffectFade]}
                       slidesPerView={1}
-                      className={styles.innerSwiper} // ★ ADICIONEI → evita conflito
+                      loop={true}
+                      effect="fade"
+                      speed={1500}
+                      fadeEffect={{
+                        crossFade: true,
+                      }}
+                      autoplay={{
+                        delay: 3000,
+                        disableOnInteraction: true,
+                      }}
+                      className={styles.innerSwiper}
                     >
                       <SwiperSlide className={styles.slide}>
                         {/* <PlayCircle className={styles.playCircle} /> */}
-                        <Image
-                          className={styles.projectImage}
-                          src="/banner-composisound.png"
-                          alt="Project Image"
-                          width={1600}
-                          height={1200}
-                        />
+                        <section className={styles.containerImage}>
+                          <Image
+                            className={styles.projectImage}
+                            src="/banner-composisound.png"
+                            alt="Project Image"
+                            width={1600}
+                            height={1200}
+                          />
+
+                          <div className={styles.footerContainer}>
+                            <div className={styles.footer}>
+                              {card.techs.map((t, i) => (
+                                <span key={i}>
+                                  {t}
+                                  {i < card.techs.length - 1 && (
+                                    <div className={styles.point}></div>
+                                  )}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </section>
                       </SwiperSlide>
+
                       <SwiperSlide className={styles.slide}>
                         {/* <PlayCircle className={styles.playCircle} /> */}
+                        <section className={styles.containerImage}>
+                          <Image
+                            className={styles.projectImage}
+                            src="/banner-composisound-compositions.png"
+                            alt="Project Image"
+                            width={1600}
+                            height={1200}
+                          />
+
+                          <div className={styles.footerContainer}>
+                            <div className={styles.footer}>
+                              {card.techs.map((t, i) => (
+                                <span key={i}>
+                                  {t}
+                                  {i < card.techs.length - 1 && (
+                                    <div className={styles.point}></div>
+                                  )}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </section>
                       </SwiperSlide>
+
                       <SwiperSlide className={styles.slide}>
                         {/* <PlayCircle className={styles.playCircle} /> */}
-                      </SwiperSlide>
-                      <SwiperSlide className={styles.slide}>
-                        {/* <PlayCircle className={styles.playCircle} /> */}
-                      </SwiperSlide>
-                      <SwiperSlide className={styles.slide}>
-                        {/* <PlayCircle className={styles.playCircle} /> */}
+                        <section className={styles.containerImage}>
+                          <Image
+                            className={styles.projectImage}
+                            src="/banner-composisound-contact.png"
+                            alt="Project Image"
+                            width={1600}
+                            height={1200}
+                          />
+
+                          <div className={styles.footerContainer}>
+                            <div className={styles.footer}>
+                              {card.techs.map((t, i) => (
+                                <span key={i}>
+                                  {t}
+                                  {i < card.techs.length - 1 && (
+                                    <div className={styles.point}></div>
+                                  )}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </section>
                       </SwiperSlide>
                     </Swiper>
                   </div>
                 </div>
-
                 <div className={styles.text}>
                   <div className={styles.subTitle}>
                     <h2>{card.title}</h2>
@@ -96,19 +162,6 @@ export function OurProjects() {
                     <button className={styles.button}>
                       Ver mais do projeto
                     </button>
-                  </div>
-                </div>
-
-                <div className={styles.footerContainer}>
-                  <div className={styles.footer}>
-                    {card.techs.map((t, i) => (
-                      <span key={i}>
-                        {t}
-                        {i < card.techs.length - 1 && (
-                          <div className={styles.point}></div>
-                        )}
-                      </span>
-                    ))}
                   </div>
                 </div>
               </section>
