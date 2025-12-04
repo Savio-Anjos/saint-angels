@@ -12,6 +12,7 @@ import { Collaborators } from "@/components/Collaborators";
 import { Contact } from "@/components/Contact";
 
 import { Technologies } from "@/components/Technologies";
+import { WorkWithUs } from "@/components/WorkWithUs";
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
       <Collaborators />
       <Contact />
 
+      <WorkWithUs />
       <Footer />
     </main>
   );

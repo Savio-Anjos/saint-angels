@@ -1,0 +1,87 @@
+.container {
+  background-color: var(--color-blue-800);
+
+  display: flex;
+  text-align: center;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+}
+
+.cardOption,
+.cardList {
+  width: 50rem;
+  height: 52rem;
+}
+
+.cardOption {
+  background-color: var(--color-blue-700);
+}
+
+.cardList {
+  background-color: var(--color-blue-600);
+}
+
+.containerOpition {
+  display: flex;
+
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+
+  flex-direction: column;
+  gap: 40;
+
+  margin-top: 5rem;
+}
+
+.opition {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+
+  border: 2px solid red;
+  width: 40rem;
+  height: 4.2rem;
+}
+.containerDesign {
+  background: linear-gradient(
+    to right,
+    var(--color-purple-200),
+    var(--color-purple-300),
+    var(--color-purple-400)
+  );
+
+  border: 1px solid var(--color-green-100);
+}
+.containerFront {
+  background: linear-gradient(
+    to right,
+    var(--color-green-200),
+    var(--color-green-400)
+  );
+  border: 1px solid var(--color-green-100);
+}
+.containerBack {
+  background: linear-gradient(
+    to right,
+    var(--color-green-100),
+    var(--color-green-300)
+  );
+
+  border: 1px solid var(--color-green-100);
+}
+
+.design,
+.front,
+.back,
+.chevron {
+  margin: 1rem 2rem 0 1rem;
+}
+
+.chevron {
+  width: 2.5rem;
+  height: 2.5rem;
+}
