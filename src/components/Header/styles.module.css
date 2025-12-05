@@ -20,10 +20,24 @@
   box-sizing: border-box;
 }
 
+.containerLogo {
+  transition: color 0.2s ease;
+}
+
+.containerLogo:hover {
+  color: var(--color-blue-500);
+}
+
 .logo {
   height: 8.125rem;
   width: 8.125rem;
   transform: translate(0rem, -2.5rem);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: translate(0rem, -2.5rem) scale(1.1);
 }
 
 .bluePoint {

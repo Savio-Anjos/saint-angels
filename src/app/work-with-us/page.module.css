@@ -57,16 +57,13 @@
   font-size: var(--font-size-xl);
 }
 
+/* ===== CORES DOS CARDS (só aqui!) ===== */
 .containerDesign,
 .containerFront,
 .containerBack {
   border: 1px solid var(--color-green-100);
-
   text-shadow: 4px 2px 4px rgba(0, 0, 0, 0.5);
-
   box-shadow: 0 3px 10px var(--color-black-400);
-
-  cursor: pointer;
 }
 
 .containerDesign {
@@ -77,6 +74,7 @@
     var(--color-purple-400)
   );
 }
+
 .containerFront {
   background: linear-gradient(
     to right,
@@ -84,6 +82,7 @@
     var(--color-green-400)
   );
 }
+
 .containerBack {
   background: linear-gradient(
     to right,
@@ -94,12 +93,12 @@
 
 .design,
 .front,
-.back,
-.chevron {
-  margin: 1rem 2rem 0 1rem;
-
+.back {
   font-family: var(--font-roboto);
   font-weight: 400;
+  color: white;
+
+  margin-left: 1rem;
 }
 
 .chevron {
