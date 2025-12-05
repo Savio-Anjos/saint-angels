@@ -74,6 +74,7 @@
   font-family: "Instrument Sans", sans-serif;
   font-size: var(--font-size-xs);
 
+  margin-top: 2rem;
   margin-bottom: 2rem;
 }
 
@@ -97,16 +98,15 @@
 .button {
   background: linear-gradient(
     90deg,
-    var(--color-blue-600),
-    var(--color-blue-700)
+    var(--color-blue-500),
+    var(--color-blue-600)
   );
   color: var(--color-blue-800);
   border-radius: 6px;
   border: none;
   box-shadow: var(--color-gray-600) 4px 2px 4px 0px;
-  width: 12rem;
-  height: 2rem;
-  margin-bottom: 4rem;
+  width: 14rem;
+  height: 2.3rem;
 }
 .playCircle {
   color: var(--color-blue-600);
