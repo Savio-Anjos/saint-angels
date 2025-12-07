@@ -17,13 +17,25 @@ export default function Home() {
   return (
     <main className={styles.container}>
       <Hero />
-      <WhoAre />
-      <OurServices />
-      <OurProjects />
-      <Technologies />
+      <section id="sobre">
+        <WhoAre />
+      </section>
+      <section id="servicos">
+        <OurServices />
+      </section>
+      <section id="projetos">
+        <OurProjects />
+      </section>
+      <section id="tecnologias">
+        <Technologies />
+      </section>
       <Because />
-      <Contact />
-      <Collaborators />
+      <section id="contato">
+        <Contact />
+      </section>
+      <section id="colaboradores">
+        <Collaborators />
+      </section>
       <Footer />
     </main>
   );
