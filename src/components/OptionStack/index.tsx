@@ -14,28 +14,23 @@ interface Stack {
 }
 
 interface OptionStackProps {
-  stacks: Stack[];
-  title?: string;
+  stacks?: Stack[];
+  only?: "design" | "frontend" | "backend";
 }
 
-export function OptionStack({
-  stacks,
-  title = "Nossas stacks",
-}: OptionStackProps) {
+export function OptionStack({ stacks = [], only }: OptionStackProps) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   const toggle = (id: string) => {
-    setOpenId(openId === id ? null : id);
+    setOpenId((prev) => (prev === id ? null : id));
   };
+
+  const stacksToRender = only ? stacks.filter((s) => s.id === only) : stacks;
 
   return (
     <div className={localStyles.wrapper}>
-      <div className={localStyles.containerTitleOpition}>
-        <h1 className={localStyles.titleOpition}>{title}</h1>
-      </div>
-
       <div className={localStyles.containerOpition}>
-        {stacks.map((stack) => (
+        {stacksToRender.map((stack) => (
           <div key={stack.id} className={localStyles.stackItem}>
             <div
               className={`${localStyles.header} ${stack.headerClass}`}
@@ -46,6 +41,7 @@ export function OptionStack({
               onKeyDown={(e) => e.key === "Enter" && toggle(stack.id)}
             >
               <h2 className={stack.textClass}>{stack.title}</h2>
+
               <ChevronDown
                 className={localStyles.chevron}
                 style={{
@@ -55,14 +51,14 @@ export function OptionStack({
               />
             </div>
 
-            {openId === stack.id && (
-              <div
-                className={localStyles.description}
-                style={{ backgroundColor: stack.descriptionBg }}
-              >
-                <p>{stack.description}</p>
-              </div>
-            )}
+            <div
+              className={`${localStyles.description} ${
+                openId === stack.id ? localStyles.descriptionOpen : ""
+              }`}
+              style={{ backgroundColor: stack.descriptionBg }}
+            >
+              <p>{stack.description}</p>
+            </div>
           </div>
         ))}
       </div>

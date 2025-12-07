@@ -4,19 +4,27 @@
 }
 
 .content {
+  color: var(--color-white);
+
   display: flex;
   flex-direction: row;
   align-items: flex-start;
   justify-content: space-between;
+
   flex-wrap: nowrap;
+
   font-size: var(--font-size-xs);
-  background: none;
-  color: var(--color-white);
+
   width: 100%;
   max-width: 75rem;
   min-width: 50rem;
+  height: 5rem;
+
   padding-inline: 2rem;
+
   margin: 2.5rem auto 0;
+  margin-bottom: 3rem;
+
   box-sizing: border-box;
 }
 

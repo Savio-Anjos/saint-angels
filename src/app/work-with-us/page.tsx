@@ -15,16 +15,16 @@ const stacksData = [
   },
   {
     id: "frontend",
-    title: "Front-end",
+    title: "Front - end",
     description:
-      "Construímos interfaces modernas, ultrarrápidas e totalmente responsivas com as tecnologias mais avançadas do mercado. Dominamos React.js, Next.js (App Router, SSR, Server Actions), TypeScript, Tailwind CSS, Framer Motion, Zustand e Redux. Cuidamos de cada detalhe: acessibilidade total, SEO otimizado, performance impecável (Core Web Vitals), animações fluidas e código limpo, escalável e bem documentado.",
+      "Construímos interfaces modernas, ultrarrápidas e totalmente responsivas com as tecnologias mais avançadas do mercado. Dominamos React.js, Next.js (App Router, SSR, Server Actions), TypeScript, Tailwind CSS, Framer Motion, Zustand e Redux. Cuidamos de cada detalhe: acessibilidade total, SEO otimizado, performance impecável (Core Web Vitals), animações fluídas e código limpo, escalável e bem documentado.",
     headerClass: styles.containerFront,
     textClass: styles.front,
     descriptionBg: "var(--color-green-400)",
   },
   {
     id: "backend",
-    title: "Back-end",
+    title: "Back - end",
     description:
       "Desenvolvemos o cérebro por trás das aplicações: APIs robustas, seguras e prontas para escala. Trabalhamos com Node.js, NestJS, TypeScript, Prisma, PostgreSQL, MongoDB, Redis e serviços de nuvem (AWS, Vercel, Supabase, Railway). Implementamos autenticação e autorização avançadas (JWT, OAuth, NextAuth), filas, webhooks, cache, testes automatizados e arquiteturas limpas (Clean Architecture e DDD), garantindo sistemas confiáveis, de alta performance e preparados para crescer junto com o seu negócio.",
     headerClass: styles.containerBack,
@@ -36,52 +36,64 @@ const stacksData = [
 export default function WorkWithUs() {
   return (
     <>
-      <Header />
-      <main className={styles.container} id="workwithus">
-        <section className={styles.content}>
-          <section className={styles.cardOption}>
-            <OptionStack stacks={stacksData} />
+      <main className={styles.containerHeader}>
+        <Header />
+
+        <main className={styles.container} id="workwithus">
+          <section className={styles.content}>
+            <section className={styles.cardOption}>
+              <div className={styles.containerTitleOpition}>
+                <h1 className={styles.titleOpition}>Nossas Stacks</h1>
+              </div>
+
+              <OptionStack stacks={stacksData} />
+            </section>
+
+            <section className={styles.cardList}>
+              <div className={styles.containerTitleList}>
+                <h1 className={styles.titleList}>Trabalhe conosco</h1>
+              </div>
+
+              <div className={styles.containerList}>
+                <input type="text" className={styles.list} placeholder="Nome" />
+                <input
+                  type="email"
+                  className={styles.list}
+                  placeholder="Email"
+                />
+                <input
+                  type="text"
+                  className={styles.list}
+                  placeholder="Cargo desejado"
+                />
+                <input
+                  type="text"
+                  className={styles.list}
+                  placeholder="Linkedin"
+                />
+                <input
+                  type="url"
+                  className={styles.list}
+                  placeholder="Link do portfólio/Github"
+                />
+                <input
+                  type="text"
+                  className={styles.list}
+                  placeholder="Currículo"
+                />
+                <input
+                  type="text"
+                  className={`${styles.list} ${styles.inputText}`}
+                  placeholder="Resumo das qualificações"
+                />
+              </div>
+
+              <button className={styles.button}>Enviar</button>
+            </section>
           </section>
-
-          <section className={styles.cardList}>
-            <div className={styles.containerTitleList}>
-              <h1 className={styles.titleList}>Trabalhe conosco</h1>
-            </div>
-
-            <div className={styles.containerList}>
-              <input type="text" className={styles.list} placeholder="Nome" />
-              <input type="email" className={styles.list} placeholder="Email" />
-              <input
-                type="text"
-                className={styles.list}
-                placeholder="Cargo desejado"
-              />
-              <input
-                type="text"
-                className={styles.list}
-                placeholder="Linkedin"
-              />
-              <input
-                type="url"
-                className={styles.list}
-                placeholder="Link do portfólio/Github"
-              />
-              <input
-                type="text"
-                className={styles.list}
-                placeholder="Currículo"
-              />
-              <input
-                type="text"
-                className={`${styles.list} ${styles.inputText}`}
-                placeholder="Resumo das qualificações"
-              />
-            </div>
-
-            <button className={styles.button}>Enviar</button>
-          </section>
-        </section>
+        </main>
       </main>
+
       <Footer />
     </>
   );
