@@ -1,11 +1,12 @@
-import { FiUser } from "react-icons/fi";
 import styles from "./styles.module.css";
+import Image from "next/image";
 
 interface CollaboratorCardProps {
   name: string;
   role: string;
   description: string;
   link: string;
+  profileImage: string;
 }
 
 export function CollaboratorCard({
@@ -13,11 +14,18 @@ export function CollaboratorCard({
   role,
   description,
   link,
+  profileImage,
 }: CollaboratorCardProps) {
   return (
     <section className={styles.card} role="article">
       <div className={styles.iconUser}>
-        <FiUser className={styles.userIcon} aria-hidden="true" />
+        <Image
+          src={profileImage}
+          alt={`Foto de perfil de ${name}`}
+          width={400}
+          height={400}
+          className={styles.userIcon}
+        />
       </div>
       <div className={styles["card-content"]}>
         <h2>{name}</h2>

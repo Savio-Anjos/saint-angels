@@ -1,4 +1,5 @@
 import { FiArrowRight } from "react-icons/fi";
+import Image from "next/image";
 import styles from "./styles.module.css";
 import { CollaboratorCard } from "../ColaboratorCard";
 
@@ -7,6 +8,7 @@ interface Collaborator {
   role: string;
   description: string;
   link: string;
+  profileImage: string;
 }
 
 export function Collaborators() {
@@ -17,6 +19,7 @@ export function Collaborators() {
       description:
         "Olá, sou Sávio, Desenvolvedor Full Stack apaixonado por tecnologia e inovação. A programação é mais do que um trabalho para mim — é a forma como transformo ideias em realidade, linha por linha.",
       link: "#",
+      profileImage: "/ProfileImages/savio-anjos.jpeg",
     },
     {
       name: "Mônica Anjos",
@@ -24,6 +27,7 @@ export function Collaborators() {
       description:
         "Olá, sou Mônica, Designer UI/UX apaixonada por criar experiências digitais intuitivas e impactantes! Transformo ideias complexas em soluções visuais simples e funcionais.",
       link: "#",
+      profileImage: "/ProfileImages/monica-anjos.jpeg",
     },
     {
       name: "Eduardo Anjos",
@@ -31,6 +35,7 @@ export function Collaborators() {
       description:
         "Olá, sou Eduardo, Desenvolvedor Front-end apaixonado por criar interfaces digitais incríveis e responsivas. Para mim, o front-end é onde a tecnologia ganha vida.",
       link: "#",
+      profileImage: "/ProfileImages/eduardo-anjos.jpeg",
     },
   ];
 
