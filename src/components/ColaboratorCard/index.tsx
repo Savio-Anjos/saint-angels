@@ -1,8 +1,12 @@
+"use client";
+
+import { useRouter } from "next/navigation";
 import styles from "./styles.module.css";
 import Image from "next/image";
 
 interface CollaboratorCardProps {
   name: string;
+  username: string;
   role: string;
   description: string;
   link: string;
@@ -11,13 +15,20 @@ interface CollaboratorCardProps {
 
 export function CollaboratorCard({
   name,
+  username,
   role,
   description,
   link,
   profileImage,
 }: CollaboratorCardProps) {
+  const router = useRouter();
+
   return (
-    <section className={styles.card} role="article">
+    <section
+      onClick={() => router.push(`/portfolios/${username}`)}
+      className={styles.card}
+      role="article"
+    >
       <div className={styles.iconUser}>
         <Image
           src={profileImage}

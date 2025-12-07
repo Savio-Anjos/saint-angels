@@ -1,13 +1,14 @@
 .card {
   background-color: var(--color-blue-700);
   width: 70rem;
-  height: 14rem;
+  min-height: 14rem;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   border: 1px solid var(--color-blue-600);
   border-radius: 12px;
   padding: 1rem;
   transition: transform 0.2s ease;
+  cursor: pointer;
 }
 
 .card:hover {
@@ -15,13 +16,12 @@
 }
 
 .iconUser {
-  width: 8rem;
-  height: 8rem;
+  width: 10rem;
+  height: 10rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-bottom: 1rem;
 }
 
 .userIcon {
@@ -39,6 +39,7 @@
   flex-direction: column;
   margin-left: 4rem;
   flex-grow: 1;
+  padding-top: 0.5rem;
 }
 
 .card-content h2,
@@ -65,6 +66,7 @@
 
 .containerText {
   flex-grow: 1;
+  font-size: 1.2rem;
 }
 
 .text {
@@ -87,7 +89,7 @@
 }
 
 .add:hover {
-  color: var(--color-blue-500);
+  color: var(--color-blue-600);
 }
 
 @media (max-width: 768px) {
@@ -99,6 +101,7 @@
     flex-direction: column;
     text-align: center;
     padding: 1.5rem;
+    align-items: center;
   }
 
   .iconUser {

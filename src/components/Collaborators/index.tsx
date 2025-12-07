@@ -5,6 +5,7 @@ import { CollaboratorCard } from "../ColaboratorCard";
 
 interface Collaborator {
   name: string;
+  username: string;
   role: string;
   description: string;
   link: string;
@@ -15,25 +16,28 @@ export function Collaborators() {
   const collaborators: Collaborator[] = [
     {
       name: "Sávio Anjos",
+      username: "savioanjos",
       role: "Desenvolvedor full-stack",
       description:
-        "Olá, sou Sávio, Desenvolvedor Full Stack apaixonado por tecnologia e inovação. A programação é mais do que um trabalho para mim — é a forma como transformo ideias em realidade, linha por linha.",
+        "Sávio Anjos é um Desenvolvedor Full Stack altamente dedicado, com uma paixão inabalável pela tecnologia e inovação. Ele transforma ideias complexas em soluções robustas e escaláveis, linha por linha, sempre priorizando a eficiência e a criatividade em cada projeto que assume.",
       link: "#",
       profileImage: "/ProfileImages/savio-anjos.jpeg",
     },
     {
       name: "Mônica Anjos",
+      username: "monicaanjos",
       role: "UI/UX Designer",
       description:
-        "Olá, sou Mônica, Designer UI/UX apaixonada por criar experiências digitais intuitivas e impactantes! Transformo ideias complexas em soluções visuais simples e funcionais.",
+        "Mônica Anjos é uma Designer UI/UX talentosa e visionária, especializada em criar experiências digitais intuitivas, envolventes e impactantes. Com um olhar aguçado para detalhes, ela converte conceitos abstratos em interfaces visuais elegantes, simples e altamente funcionais, elevando a interação do usuário a um novo patamar.",
       link: "#",
       profileImage: "/ProfileImages/monica-anjos.jpeg",
     },
     {
       name: "Eduardo Anjos",
+      username: "eduardoanjos",
       role: "Desenvolvedor Front-end",
       description:
-        "Olá, sou Eduardo, Desenvolvedor Front-end apaixonado por criar interfaces digitais incríveis e responsivas. Para mim, o front-end é onde a tecnologia ganha vida.",
+        "Eduardo Anjos é um Desenvolvedor Front-end criativo e meticuloso, com expertise em construir interfaces digitais impressionantes, responsivas e acessíveis. Para ele, o front-end representa o ponto de encontro perfeito entre tecnologia e design, onde ele dá vida a conceitos inovadores que cativam e facilitam a navegação dos usuários.",
       link: "#",
       profileImage: "/ProfileImages/eduardo-anjos.jpeg",
     },
