@@ -25,33 +25,39 @@ export function Contact() {
           />
         </section>
 
-        <section className={styles.contact}>
-          <div>
-            <label htmlFor="Email"></label>
-            <input
-              type="email"
-              name="Email"
-              placeholder="Email"
-              className={styles.email}
-            />
-          </div>
+        <section className={styles.contactContainer}>
+          <div className={styles.contact}>
+            <div>
+              <label htmlFor="Email"></label>
+              <input
+                type="email"
+                name="Email"
+                placeholder="Email"
+                className={styles.email}
+              />
+            </div>
 
-          <div>
-            <label htmlFor="fone"></label>
-            <input
-              type="tel"
-              name="fone"
-              id="fone"
-              placeholder="Fone"
-              className={styles.fone}
-              pattern="\(\d{2}\)\s\d{5}-\d{4}"
-              required
-            />
-          </div>
+            <div>
+              <label htmlFor="fone"></label>
+              <input
+                type="tel"
+                name="fone"
+                id="fone"
+                placeholder="Fone"
+                className={styles.fone}
+                pattern="\(\d{2}\)\s\d{5}-\d{4}"
+                required
+              />
+            </div>
 
-          <div>
-            <label htmlFor="text"></label>
-            <input type="text" placeholder="Mensagem" className={styles.text} />
+            <div>
+              <label htmlFor="text"></label>
+              <input
+                type="text"
+                placeholder="Mensagem"
+                className={styles.text}
+              />
+            </div>
           </div>
 
           <div className={styles.containerButton}>

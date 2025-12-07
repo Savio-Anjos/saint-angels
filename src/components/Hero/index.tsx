@@ -5,6 +5,7 @@ export function Hero() {
   return (
     <div className={styles.container}>
       <Header />
+
       <section className={styles.content}>
         <div className={styles.feature}></div>
         <div className={styles.mainMessage}>
