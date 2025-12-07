@@ -1,4 +1,6 @@
 :root {
+  --color-blue-1000: #07111b;
+  --color-blue-950: #00142c59;
   --color-blue-900: #061322;
   --color-blue-850: #05111d;
   --color-blue-800: #1b334d;
@@ -9,9 +11,11 @@
   --color-blue-300: #7072a2;
   --color-blue-200: #27e7ec;
 
+  --color-purple-500: #7b7daa;
   --color-purple-400: #1b1f37;
   --color-purple-300: #343b6a;
   --color-purple-200: #4d579d;
+  --color-purple-100: #7072a280;
 
   --color-green-400: #0b4951;
   --color-green-300: #2e5469;
@@ -32,6 +36,7 @@
   --color-gray-500: #b7b4b4;
   --color-gray-400: #d2d2d2;
   --color-gray-300: #d9d9d9;
+  --color-gray-200: #828894;
 
   --color-white: #ffffff;
 
