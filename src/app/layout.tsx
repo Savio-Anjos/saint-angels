@@ -10,6 +10,10 @@ import {
 import "./globals.css";
 import "../styles/theme.css";
 
+import "swiper/css";
+import "swiper/css/effect-fade";
+import "swiper/css/autoplay";
+
 const InstrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   subsets: ["latin"],

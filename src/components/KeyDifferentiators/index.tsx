@@ -1,7 +1,7 @@
 import styles from "./styles.module.css";
 import { Zap, DollarSign, Edit } from "react-feather";
 
-export default function Because() {
+export default function KeyDifferentiators() {
   return (
     <main className={styles.container}>
       <h1 className={styles.title}>

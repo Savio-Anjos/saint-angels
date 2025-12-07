@@ -1,20 +1,51 @@
+"use client";
+
 import styles from "./styles.module.css";
+import { useCallback } from "react";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
 
 import Image from "next/image";
 
 export function Header() {
+  const scrollToSection = useCallback(
+    (sectionId: string, offset: number = -120) => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const topPos =
+          element.getBoundingClientRect().top + window.pageYOffset + offset;
+        window.scrollTo({
+          top: topPos,
+          behavior: "smooth",
+        });
+      }
+    },
+    []
+  );
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
         <nav className={styles.content}>
-          <div>
+          <div
+            className={styles.navItem}
+            onClick={() => scrollToSection("sobre")}
+          >
             <p>Sobre</p>
           </div>
           <div className={styles.bluePoint}></div>
-          <div>
+          <div
+            className={styles.navItem}
+            onClick={() => scrollToSection("projetos")}
+          >
             <p>Projetos</p>
+          </div>
+          <div className={styles.bluePoint}></div>
+          <div
+            className={styles.navItem}
+            onClick={() => scrollToSection("servicos")}
+          >
+            <p>Serviços</p>
           </div>
 
           <div className={styles.containerLogo}>
@@ -25,15 +56,28 @@ export function Header() {
               priority
             />
 
-            <p className={styles.saintAngels}> SAINT ANGELS</p>
+            <p className={styles.saintAngels}>SAINT ANGELS</p>
           </div>
 
-          <div>
-            <p> Tecnologias</p>
+          <div
+            className={styles.navItem}
+            onClick={() => scrollToSection("tecnologias")}
+          >
+            <p>Tecnologias</p>
           </div>
           <div className={styles.bluePoint}></div>
-          <div>
+          <div
+            className={styles.navItem}
+            onClick={() => scrollToSection("contato")}
+          >
             <p>Contato</p>
+          </div>
+          <div className={styles.bluePoint}></div>
+          <div
+            className={styles.navItem}
+            onClick={() => scrollToSection("colaboradores")}
+          >
+            <p>Colaboradores</p>
           </div>
         </nav>
       </div>
