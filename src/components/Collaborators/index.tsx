@@ -3,22 +3,20 @@ import Image from "next/image";
 import styles from "./styles.module.css";
 
 import { useRouter } from "next/navigation";
+import { CollaboratorCard } from "../ColaboratorCard";
 
 export function Collaborators() {
   const router = useRouter();
-    
-import { CollaboratorCard } from "../ColaboratorCard";
 
-interface Collaborator {
-  name: string;
-  username: string;
-  role: string;
-  description: string;
-  link: string;
-  profileImage: string;
-}
+  interface Collaborator {
+    name: string;
+    username: string;
+    role: string;
+    description: string;
+    link: string;
+    profileImage: string;
+  }
 
-export function Collaborators() {
   const collaborators: Collaborator[] = [
     {
       name: "Sávio Anjos",
@@ -29,6 +27,7 @@ export function Collaborators() {
       link: "#",
       profileImage: "/ProfileImages/savio-anjos.jpeg",
     },
+
     {
       name: "Mônica Anjos",
       username: "monicaanjos",
@@ -48,7 +47,6 @@ export function Collaborators() {
       profileImage: "/ProfileImages/eduardo-anjos.jpeg",
     },
   ];
-
 
   return (
     <div className={styles.container}>

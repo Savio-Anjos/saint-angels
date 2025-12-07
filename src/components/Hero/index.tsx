@@ -1,7 +1,23 @@
+import { useCallback } from "react";
 import { Header } from "../Header";
+
 import styles from "./styles.module.css";
 
 export function Hero() {
+  const scrollToSection = useCallback(
+    (sectionId: string, offset: number = -120) => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const topPos =
+          element.getBoundingClientRect().top + window.pageYOffset + offset;
+        window.scrollTo({
+          top: topPos,
+          behavior: "smooth",
+        });
+      }
+    },
+    []
+  );
   return (
     <div className={styles.container}>
       <Header />
@@ -17,7 +33,12 @@ export function Hero() {
           </h2>
           <h2>CADA LINHA</h2>
         </div>
-        <button className={styles.button}>Fale conosco</button>
+        <button
+          className={styles.button}
+          onClick={() => scrollToSection("contato")}
+        >
+          Fale conosco
+        </button>
       </section>
     </div>
   );
