@@ -31,7 +31,6 @@
   display: grid;
 
   grid-template-columns: repeat(3, 1fr);
-
   gap: 2rem;
   text-align: center;
 }
@@ -40,7 +39,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-
   gap: 1rem;
 }
 
@@ -59,16 +57,13 @@
   align-items: center;
   border-radius: 20px;
 
-  transition: transform 0.8s ease;
+  transition: transform 2s ease;
 
   cursor: pointer;
 }
 
-.iconContainer:hover {
-  width: 7rem;
-  height: 7rem;
-
-  transform: scale(1.1);
+.feature:hover .iconContainer {
+  transform: rotate(360deg);
 }
 
 .icon {
@@ -78,29 +73,28 @@
 
 .subTitle {
   font-size: var(--font-size-lg);
-
   font-family: "Instrument Sans", sans-serif;
-
   font-weight: 500;
-
   cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.feature:hover .subTitle {
+  color: var(--color-blue-500);
 }
 
 .description {
   width: 32rem;
-
   display: flex;
   justify-content: center;
   align-items: flex-start;
-
   font-family: "Instrument Sans", sans-serif;
-
   font-weight: 500;
   font-size: var(--font-size-sm);
-
+  transition: 1s;
   cursor: pointer;
 }
 
-.description :hover {
-  font-size: var(--font-size-md);
+.description:hover {
+  color: var(--color-blue-500);
 }
