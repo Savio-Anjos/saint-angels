@@ -1,0 +1,123 @@
+.card {
+  background-color: var(--color-blue-700);
+  width: 70rem;
+  height: 14rem;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-blue-600);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.iconUser {
+  width: 8rem;
+  height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-bottom: 1rem;
+}
+
+.userIcon {
+  color: var(--color-blue-500);
+  width: 8rem;
+  height: 8rem;
+  stroke-width: 1;
+}
+
+.card-content {
+  display: flex;
+  justify-content: center;
+  text-align: left;
+  flex-direction: column;
+  margin-left: 4rem;
+  flex-grow: 1;
+}
+
+.card-content h2,
+.card-content h3,
+.card-content p,
+.card-content a {
+  margin: 0.5rem 0;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+}
+
+.card-content h2 {
+  font-size: 1.8rem;
+  color: var(--color-white);
+}
+
+.card-content h3 {
+  font-size: 1.2rem;
+}
+
+.subTitle {
+  color: var(--color-gray-400);
+}
+
+.containerText {
+  flex-grow: 1;
+}
+
+.text {
+  line-height: 2;
+  padding-right: 8rem;
+  color: var(--color-gray-200);
+}
+
+.containerAdd {
+  text-align: right;
+  cursor: pointer;
+}
+
+.add {
+  display: inline-block;
+  color: var(--color-blue-200);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  font-size: 1rem;
+}
+
+.add:hover {
+  color: var(--color-blue-500);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+    max-width: 35rem;
+    height: auto;
+    min-height: 14rem;
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .iconUser {
+    margin-bottom: 1rem;
+    margin-right: 0;
+  }
+
+  .card-content {
+    margin-left: 0;
+    align-items: center;
+  }
+
+  .text {
+    padding-right: 0;
+    padding: 0 1rem;
+  }
+
+  .containerAdd {
+    text-align: center;
+    margin-top: 1rem;
+  }
+}

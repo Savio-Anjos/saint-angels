@@ -1,7 +1,39 @@
-import { FiUser, FiArrowRight } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 import styles from "./styles.module.css";
+import { CollaboratorCard } from "../ColaboratorCard";
+
+interface Collaborator {
+  name: string;
+  role: string;
+  description: string;
+  link: string;
+}
 
 export function Collaborators() {
+  const collaborators: Collaborator[] = [
+    {
+      name: "Sávio Anjos",
+      role: "Desenvolvedor full-stack",
+      description:
+        "Olá, sou Sávio, Desenvolvedor Full Stack apaixonado por tecnologia e inovação. A programação é mais do que um trabalho para mim — é a forma como transformo ideias em realidade, linha por linha.",
+      link: "#",
+    },
+    {
+      name: "Mônica Anjos",
+      role: "UI/UX Designer",
+      description:
+        "Olá, sou Mônica, Designer UI/UX apaixonada por criar experiências digitais intuitivas e impactantes! Transformo ideias complexas em soluções visuais simples e funcionais.",
+      link: "#",
+    },
+    {
+      name: "Eduardo Anjos",
+      role: "Desenvolvedor Front-end",
+      description:
+        "Olá, sou Eduardo, Desenvolvedor Front-end apaixonado por criar interfaces digitais incríveis e responsivas. Para mim, o front-end é onde a tecnologia ganha vida.",
+      link: "#",
+    },
+  ];
+
   return (
     <div className={styles.container}>
       <div className={styles.containerTitle}>
@@ -9,72 +41,9 @@ export function Collaborators() {
       </div>
 
       <div className={styles.content}>
-        <section className={styles.card}>
-          <div className={styles.iconUser}>
-            <FiUser className={styles.userIcon} />
-          </div>
-          <div className={styles["card-content"]}>
-            <h2>Sávio Anjos</h2>
-            <h3 className={styles.subTitle}>Desenvolvedor full-stack</h3>
-            <div className={styles.containerText}>
-              <p className={styles.text}>
-                Olá, sou Sávio, Desenvolvedor Full Stack apaixonado por
-                tecnologia e inovação. A programação é mais do que um trabalho
-                para mim — é a forma como transformo ideias em realidade, linha
-                por linha.
-              </p>
-            </div>
-            <div className={styles.containerAdd}>
-              <a href="#" className={styles.add}>
-                Saiba mais
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.card}>
-          <div className={styles.iconUser}>
-            <FiUser className={styles.userIcon} />
-          </div>
-          <div className={styles["card-content"]}>
-            <h2>Mônica Anjos</h2>
-            <h3 className={styles.subTitle}>UI/UX Designer</h3>
-            <div className={styles.containerText}>
-              <p className={styles.text}>
-                Olá, sou Mônica, Designer UI/UX apaixonada por criar
-                experiências digitais intuitivas e impactantes! Transformo
-                ideias complexas em soluções visuais simples e funcionais.
-              </p>
-            </div>
-            <div className={styles.containerAdd}>
-              <a href="#" className={styles.add}>
-                Saiba mais
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.card}>
-          <div className={styles.iconUser}>
-            <FiUser className={styles.userIcon} />
-          </div>
-          <div className={styles["card-content"]}>
-            <h2>Eduardo Anjos</h2>
-            <h3 className={styles.subTitle}>Desenvolvedor Front-end</h3>
-            <div className={styles.containerText}>
-              <p className={styles.text}>
-                Olá, sou Eduardo Cauã, Desenvolvedor Front-end apaixonado por
-                criar interfaces digitais incríveis e responsivas. Para mim, o
-                front-end é onde a tecnologia ganha vida.
-              </p>
-            </div>
-            <div className={styles.containerAdd}>
-              <a href="#" className={styles.add}>
-                Saiba mais
-              </a>
-            </div>
-          </div>
-        </section>
+        {collaborators.map((collaborator, index) => (
+          <CollaboratorCard key={index} {...collaborator} />
+        ))}
       </div>
 
       <div className={styles.containerDoubt}>

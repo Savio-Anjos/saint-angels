@@ -22,10 +22,8 @@ export default function Home() {
       <OurProjects />
       <Technologies />
       <Because />
-
       <Contact />
       <Collaborators />
-
       <Footer />
     </main>
   );
