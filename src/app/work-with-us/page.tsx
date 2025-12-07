@@ -76,11 +76,16 @@ export default function WorkWithUs() {
                   className={styles.list}
                   placeholder="Link do portfólio/Github"
                 />
-                <input
-                  type="text"
-                  className={styles.list}
-                  placeholder="Currículo"
-                />
+                <div className={styles.fakeFileInput}>
+                  <span id="fileText">Currículo</span>
+                  <input
+                    type="file"
+                    className={styles.realFileInput}
+                    id="curriculo"
+                    accept=".pdf,.doc,.docx"
+                  />
+                </div>
+
                 <input
                   type="text"
                   className={`${styles.list} ${styles.inputText}`}

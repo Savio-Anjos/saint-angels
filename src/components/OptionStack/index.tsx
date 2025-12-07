@@ -32,8 +32,13 @@ export function OptionStack({ stacks = [], only }: OptionStackProps) {
       <div className={localStyles.containerOpition}>
         {stacksToRender.map((stack) => (
           <div key={stack.id} className={localStyles.stackItem}>
+            {/* HEADER */}
             <div
-              className={`${localStyles.header} ${stack.headerClass}`}
+              className={`
+                ${localStyles.header}
+                ${stack.headerClass}
+                ${openId === stack.id ? localStyles.headerOpen : ""}
+              `}
               onClick={() => toggle(stack.id)}
               role="button"
               tabIndex={0}
@@ -51,10 +56,12 @@ export function OptionStack({ stacks = [], only }: OptionStackProps) {
               />
             </div>
 
+            {/* DESCRIÇÃO */}
             <div
-              className={`${localStyles.description} ${
-                openId === stack.id ? localStyles.descriptionOpen : ""
-              }`}
+              className={`
+                ${localStyles.description}
+                ${openId === stack.id ? localStyles.descriptionOpen : ""}
+              `}
               style={{ backgroundColor: stack.descriptionBg }}
             >
               <p>{stack.description}</p>
