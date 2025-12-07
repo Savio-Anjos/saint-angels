@@ -6,12 +6,12 @@ import { OurProjects } from "@/components/OurProjects";
 import { Footer } from "@/components/Footer";
 
 import { OurServices } from "@/components/OurServices";
-import Because from "@/components/Because";
 
 import { Collaborators } from "@/components/Collaborators";
 import { Contact } from "@/components/Contact";
 
 import { Technologies } from "@/components/Technologies";
+import KeyDifferentiators from "@/components/KeyDifferentiators";
 
 export default function Home() {
   return (
@@ -29,7 +29,7 @@ export default function Home() {
       <section id="tecnologias">
         <Technologies />
       </section>
-      <Because />
+      <KeyDifferentiators />
       <section id="contato">
         <Contact />
       </section>
