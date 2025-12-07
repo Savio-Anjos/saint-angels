@@ -1,8 +1,8 @@
+import { ReactNode } from "react";
 import styles from "./styles.module.css";
 import Image from "next/image";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
-
 import fotoSavio from "@/../public/ProfileImages/savio-anjos.jpeg";
 
 import {
@@ -18,87 +18,104 @@ import {
   CheckSquare,
 } from "react-feather";
 
-export default function SideBar() {
+interface SideBarProps {
+  children: ReactNode;
+}
+
+export default function SideBar({ children }: SideBarProps) {
   return (
-    <main className={styles.container}>
-      <section className={styles.content}>
-        <section className={styles.component}>
-          <div className={styles.containerPerfil}>
-            <div className={styles.perfil}>
-              <Image
-                src={fotoSavio}
-                alt="Sávio Anjos"
-                className={styles.perfilImagem} // você cria essa classe no CSS
-                priority
-              />
-            </div>
-          </div>
-
-          <div className={styles.containerTitle}>
-            <h2 className={styles.title}>Sávio Anjos</h2>
-          </div>
-
-          <div className={styles.containerSocialMedia}>
-            <div className={styles.socialMedia}>
-              <Instagram className={styles.social} />
+    <div style={{ display: "flex" }}>
+      {/* SIDEBAR FIXA */}
+      <main className={styles.container}>
+        <section className={styles.content}>
+          <section className={styles.component}>
+            <div className={styles.containerPerfil}>
+              <div className={styles.perfil}>
+                <Image
+                  src={fotoSavio}
+                  alt="Sávio Anjos"
+                  className={styles.perfilImagem}
+                  priority
+                />
+              </div>
             </div>
 
-            <div className={styles.socialMedia}>
-              <Linkedin className={styles.social} />
+            <div className={styles.containerTitle}>
+              <h2 className={styles.title}>Sávio Anjos</h2>
             </div>
 
-            <div className={styles.socialMedia}>
-              <GitHub className={styles.social} />
-            </div>
-          </div>
+            <div className={styles.containerSocialMedia}>
+              <div className={styles.socialMedia}>
+                <Instagram className={styles.social} />
+              </div>
 
-          <div className={styles.containerOptions}>
-            <div>
-              <Home className={styles.icon} />
-              <p className={styles.description}>Sobre mim</p>
-            </div>
+              <div className={styles.socialMedia}>
+                <Linkedin className={styles.social} />
+              </div>
 
-            <div>
-              <Code className={styles.icon} />
-              <p className={styles.description}>Skills</p>
+              <div className={styles.socialMedia}>
+                <GitHub className={styles.social} />
+              </div>
             </div>
 
-            <div>
-              <FileText className={styles.icon} />
-              <p className={styles.description}>Experiências</p>
-            </div>
+            <div className={styles.containerOptions}>
+              <div>
+                <Home className={styles.icon} />
+                <p className={styles.description}>Sobre mim</p>
+              </div>
 
-            <div>
-              <Map className={styles.icon} />
-              <p className={styles.description}>Projetos realizados</p>
-            </div>
+              <div>
+                <Code className={styles.icon} />
+                <p className={styles.description}>Skills</p>
+              </div>
 
-            <div>
-              <BookOpen className={styles.icon} />
-              <p className={styles.description}>Formações</p>
-            </div>
+              <div>
+                <FileText className={styles.icon} />
+                <p className={styles.description}>Experiências</p>
+              </div>
 
-            <div>
-              <CheckSquare className={styles.icon} />
-              <p className={styles.description}> Certificados</p>
-            </div>
+              <div>
+                <Map className={styles.icon} />
+                <p className={styles.description}>Projetos realizados</p>
+              </div>
 
-            <div>
-              <User className={styles.icon} />
-              <p className={styles.description}> Contato</p>
-            </div>
+              <div>
+                <BookOpen className={styles.icon} />
+                <p className={styles.description}>Formações</p>
+              </div>
 
-            <div className={styles.logo}>
-              <Image
-                className={styles.logo}
-                src={logoSaintAngels}
-                alt="image-logo"
-                priority
-              />
+              <div>
+                <CheckSquare className={styles.icon} />
+                <p className={styles.description}>Certificados</p>
+              </div>
+
+              <div>
+                <User className={styles.icon} />
+                <p className={styles.description}>Contato</p>
+              </div>
+
+              <div className={styles.logo}>
+                <Image
+                  className={styles.logo}
+                  src={logoSaintAngels}
+                  alt="image-logo"
+                  priority
+                />
+              </div>
             </div>
-          </div>
+          </section>
         </section>
-      </section>
-    </main>
+      </main>
+
+      {/* CONTEÚDO À DIREITA */}
+      <div
+        style={{
+          marginLeft: "25rem", // mesma largura da sidebar
+          width: "100%",
+        }}
+      >
+        {children}
+      </div>
+    </div>
   );
 }
