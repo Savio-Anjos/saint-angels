@@ -1,15 +1,10 @@
 .container {
   background-color: var(--color-blue-900);
-
-  height: 44rem;
-
+  height: 45rem;
   display: flex;
   align-items: center;
-
   flex-direction: column;
-
   justify-content: flex-start;
-
   padding-top: 2rem;
 }
 

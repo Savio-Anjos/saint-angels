@@ -4,6 +4,7 @@
   justify-content: center;
   background-color: var(--color-blue-900);
   height: 100%;
+  padding-block: 2rem;
 }
 
 .box {

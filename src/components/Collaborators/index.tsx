@@ -84,7 +84,7 @@ export function Collaborators() {
 
         <div className={styles.buttonContainer}>
           <div>
-            <span className={styles.button}>Começar agora </span>
+            <span className={styles.button}>Começar agora</span>
           </div>
           <div className={styles.space}> </div>
           <div>

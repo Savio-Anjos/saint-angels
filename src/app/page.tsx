@@ -20,7 +20,6 @@ export default function Home() {
       <WhoAre />
       <OurServices />
       <OurProjects />
-
       <Technologies />
       <Because />
 
