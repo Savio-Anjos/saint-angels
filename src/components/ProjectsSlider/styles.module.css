@@ -76,12 +76,20 @@
     var(--color-blue-600)
   );
   color: var(--color-blue-800);
+  font-size: 1.2rem;
   border-radius: 6px;
   border: none;
   box-shadow: var(--color-gray-600) 4px 2px 4px 0px;
   width: 14rem;
   height: 2.3rem;
+  padding: 0.5rem;
+  cursor: pointer;
 }
+
+.button:hover {
+  background: var(--color-blue-600);
+}
+
 .playCircle {
   color: var(--color-blue-600);
   width: 7rem;

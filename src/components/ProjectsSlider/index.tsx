@@ -79,7 +79,6 @@ export function ProjectsSlider({ cards }: ProjectsSliderProps) {
               </div>
             </div>
 
-            {/* Conteúdo de texto */}
             <div className={styles.text}>
               <div className={styles.subTitle}>
                 <h2>{card.title}</h2>
