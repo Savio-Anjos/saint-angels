@@ -1,0 +1,249 @@
+.container {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  margin-bottom: 2rem;
+}
+
+.containerHeader {
+  background-color: var(--color-blue-800);
+}
+
+.cardOption,
+.cardList {
+  width: 50rem;
+  height: 52rem;
+}
+
+.cardOption {
+  background-color: var(--color-blue-700);
+
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.cardList {
+  background-color: var(--color-blue-600);
+
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.containerOpition {
+  display: flex;
+
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+
+  flex-direction: column;
+  gap: 40;
+
+  margin-top: 3.5rem;
+}
+
+.opition {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+
+  width: 40rem;
+  height: 4.2rem;
+}
+
+.containerTitleOpition {
+  display: flex;
+
+  margin-top: 2rem;
+  margin-left: 5.3rem;
+
+  text-shadow: 0 1px 1px var(--color-black-400);
+}
+
+.titleOpition {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: var(--font-size-xl);
+  color: white;
+}
+
+.containerDesign {
+  background: linear-gradient(
+    to right,
+    var(--color-purple-200),
+    var(--color-purple-300),
+    var(--color-purple-400)
+  );
+}
+
+.containerFront {
+  background: linear-gradient(
+    to right,
+    var(--color-green-200),
+    var(--color-green-400)
+  );
+}
+
+.containerBack {
+  background: linear-gradient(
+    to right,
+    var(--color-green-100),
+    var(--color-green-300)
+  );
+}
+
+.design,
+.front,
+.back {
+  color: white;
+
+  font-family: var(--font-roboto);
+  font-weight: 400;
+  font-size: var(--font-size-sm);
+
+  margin-left: 1rem;
+}
+
+.chevron {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.containerList {
+  display: flex;
+
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+
+  flex-direction: column;
+  gap: 20;
+  margin-top: 1.5rem;
+}
+
+.containerTitleList {
+  display: flex;
+
+  margin-top: 2rem;
+  margin-left: 6.4rem;
+
+  text-shadow: 0 1px 1px var(--color-black-400);
+}
+
+.titleList {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: var(--font-size-xl);
+}
+
+.list {
+  background-color: var(--color-blue-700);
+
+  border-radius: 5px;
+  border: 1px solid var(--color-blue-400);
+
+  width: 40rem;
+  height: 3rem;
+
+  padding-left: 1rem;
+
+  font-family: var(--font-roboto);
+  font-weight: 400;
+
+  cursor: pointer;
+
+  font-size: var(--font-size-xxs);
+
+  transition: transform 0.25s ease;
+}
+
+.list:hover {
+  transform: scale(1.03);
+}
+
+.list:focus {
+  outline: 2px solid var(--color-blue-500);
+}
+
+input::placeholder {
+  color: var(--color-white);
+}
+
+.inputText {
+  height: 8rem;
+
+  padding-bottom: 5rem;
+}
+
+.button {
+  background-color: var(--color-blue-500);
+  color: var(--color-black-500);
+
+  font-size: var(--font-size-xs);
+  font-family: var(--font-roboto);
+  font-weight: 400;
+
+  width: 30rem;
+  height: 3rem;
+
+  border: 1px solid var(--color-blue-400);
+  border-radius: 6px;
+
+  box-shadow: 2px 3px 15px -4px var(--color-black-500);
+
+  margin-top: 4rem;
+
+  cursor: pointer;
+
+  transition: transform 0.25s ease;
+}
+
+.button:hover {
+  background-color: var(--color-blue-600);
+
+  transform: scale(1.05);
+}
+
+.fakeFileInput {
+  background-color: var(--color-blue-700);
+  color: var(--color-white);
+
+  border-radius: 5px;
+  border: 1px solid var(--color-blue-400);
+
+  width: 40rem;
+  height: 3rem;
+
+  padding-left: 1rem;
+
+  font-family: var(--font-roboto);
+  font-weight: 400;
+  font-size: var(--font-size-xxs);
+
+  display: flex;
+  align-items: center;
+
+  position: relative;
+  cursor: pointer;
+
+  transition: transform 0.25s ease;
+}
+
+.fakeFileInput:hover {
+  transform: scale(1.03);
+}
+
+.realFileInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fakeFileInput:focus-within {
+  outline: 2px solid var(--color-blue-500);
+}

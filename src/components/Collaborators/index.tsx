@@ -1,6 +1,12 @@
 import { FiArrowRight } from "react-icons/fi";
 import Image from "next/image";
 import styles from "./styles.module.css";
+
+import { useRouter } from "next/navigation";
+
+export function Collaborators() {
+  const router = useRouter();
+    
 import { CollaboratorCard } from "../ColaboratorCard";
 
 interface Collaborator {
@@ -43,6 +49,7 @@ export function Collaborators() {
     },
   ];
 
+
   return (
     <div className={styles.container}>
       <div className={styles.containerTitle}>
@@ -61,7 +68,7 @@ export function Collaborators() {
         </h3>
 
         <div className={styles.buttonContainer}>
-          <div>
+          <div onClick={() => router.push("/work-with-us")}>
             <span className={styles.button}>Começar agora</span>
           </div>
           <div className={styles.space}> </div>

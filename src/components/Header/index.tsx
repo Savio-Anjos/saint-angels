@@ -6,8 +6,12 @@ import { useCallback } from "react";
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export function Header() {
+
+  const router = useRouter();
+
   const scrollToSection = useCallback(
     (sectionId: string, offset: number = -120) => {
       const element = document.getElementById(sectionId);
@@ -22,6 +26,7 @@ export function Header() {
     },
     []
   );
+
 
   return (
     <div className={styles.container}>
@@ -48,7 +53,10 @@ export function Header() {
             <p>Serviços</p>
           </div>
 
-          <div className={styles.containerLogo}>
+          <div
+            className={styles.containerLogo}
+            onClick={() => router.push("/")}
+          >
             <Image
               className={styles.logo}
               src={logoSaintAngels}
