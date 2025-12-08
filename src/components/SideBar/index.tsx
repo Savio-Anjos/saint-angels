@@ -93,7 +93,7 @@ export default function SideBar({ children }: SideBarProps) {
                 <p className={styles.description}>Contato</p>
               </div>
 
-              <div className={styles.logo}>
+              <div className={styles.logoContainer}>
                 <Image
                   className={styles.logo}
                   src={logoSaintAngels}
