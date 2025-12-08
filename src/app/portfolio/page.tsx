@@ -1,11 +1,17 @@
-import SideBar from "@/components/SideBar";
 import styles from "./page.module.css";
+
+import SideBar from "@/components/SideBar";
+
+import Description from "@/components/Description";
+
+import AboutMe from "@/components/AboutMe";
 
 export default function Portfolio() {
   return (
     <main className={styles.container}>
       <SideBar>
-        <h1 className={styles.h1}>Portfolio Page</h1>
+        <Description />
+        <AboutMe />
       </SideBar>
     </main>
   );

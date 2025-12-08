@@ -1,4 +1,6 @@
 :root {
+  --color-blue-1100: #021a35;
+  --color-blue-1050: #0f1a27;
   --color-blue-1000: #07111b;
   --color-blue-950: #00142c59;
   --color-blue-900: #061322;
@@ -6,6 +8,7 @@
   --color-blue-800: #1b334d;
   --color-blue-700: #1e546e;
   --color-blue-600: #19a4b7;
+  --color-blue-550: #25dfe6;
   --color-blue-500: #27e7ec;
   --color-blue-400: #5aa5cf;
   --color-blue-300: #7072a2;
@@ -17,10 +20,14 @@
   --color-purple-200: #4d579d;
   --color-purple-100: #7072a280;
 
+  --color-green-500: #1683864d;
   --color-green-400: #0b4951;
   --color-green-300: #2e5469;
   --color-green-200: #168386;
   --color-green-100: #5aa5cf;
+
+  --color-yellow-400: #d4b45c4d;
+  --color-yellow-300: #d4b45c;
 
   --color-black-500: #11121c;
   --color-black-400: #242532;
@@ -44,11 +51,7 @@
   --font-size-mdd: 10px;
   --font-size-ssm: 12px;
   --font-size-xxxs: 14px;
-
   --font-size-xss: 16px;
-
-  --font-size-xss: 16px;
-
   --font-size-xxs: 17px;
   --font-size-xs: 20px;
   --font-size-sm: 25px;
@@ -56,5 +59,6 @@
   --font-size-lg: 39px;
   --font-size-xl: 40px;
   --font-size-xxl: 50px;
+  --font-size-lxx: 60px;
   --font-size-xxxl: 80px;
 }

@@ -25,7 +25,6 @@ interface SideBarProps {
 export default function SideBar({ children }: SideBarProps) {
   return (
     <div style={{ display: "flex" }}>
-      {/* SIDEBAR FIXA */}
       <main className={styles.container}>
         <section className={styles.content}>
           <section className={styles.component}>
@@ -107,10 +106,9 @@ export default function SideBar({ children }: SideBarProps) {
         </section>
       </main>
 
-      {/* CONTEÚDO À DIREITA */}
       <div
         style={{
-          marginLeft: "25rem", // mesma largura da sidebar
+          marginLeft: "25rem",
           width: "100%",
         }}
       >
