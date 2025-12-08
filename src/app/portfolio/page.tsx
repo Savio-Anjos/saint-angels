@@ -4,7 +4,9 @@ import styles from "./page.module.css";
 export default function Portfolio() {
   return (
     <main className={styles.container}>
-      <SideBar></SideBar>
+      <SideBar>
+        <h1 className={styles.h1}>Portfolio Page</h1>
+      </SideBar>
     </main>
   );
 }
