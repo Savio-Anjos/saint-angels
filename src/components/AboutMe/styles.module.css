@@ -54,9 +54,11 @@
   border-radius: 20px;
 }
 
-.perfilImagem {
+.perfilImage {
   width: 35rem;
   height: 25rem;
+
+  object-fit: cover;
 
   border-radius: 20px;
 }

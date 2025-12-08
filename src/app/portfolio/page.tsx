@@ -6,6 +6,7 @@ import Description from "@/components/Description";
 
 import AboutMe from "@/components/AboutMe";
 import MySkills from "@/components/MySkills";
+import Experiences from "@/components/Experiences";
 
 export default function Portfolio() {
   return (
@@ -14,6 +15,7 @@ export default function Portfolio() {
         <Description />
         <AboutMe />
         <MySkills />
+        <Experiences />
       </SideBar>
     </main>
   );

@@ -24,7 +24,7 @@ export default function AboutMe() {
                 <Image
                   src={fotoSavio}
                   alt="Sávio Anjos"
-                  className={styles.perfilImagem}
+                  className={styles.perfilImage}
                   priority
                 />
               </div>

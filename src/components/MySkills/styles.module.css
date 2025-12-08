@@ -20,8 +20,6 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 27px;
-
-  margin-bottom: 4rem;
 }
 
 .image {
