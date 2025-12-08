@@ -1,0 +1,38 @@
+.container {
+  background-color: var(--color-blue-850);
+}
+
+.containerTitle {
+  font-size: var(--font-size-sm);
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+
+  margin: 0 0 1.5rem 4rem;
+}
+
+.component {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 27px;
+
+  margin-bottom: 4rem;
+}
+
+.image {
+  width: 20rem;
+  height: 20rem;
+
+  cursor: pointer;
+
+  transition: transform 0.25s ease;
+}
+
+.image:hover {
+  transform: scale(1.1);
+}

@@ -52,12 +52,6 @@
   margin: 0 0 0 4rem;
 }
 
-.containerButtonProjects {
-}
-
-.containerButtondownload {
-}
-
 .buttonProjects {
   background: linear-gradient(
     to right,
@@ -73,12 +67,19 @@
   font-family: var(--font-inter), sans-serif;
   font-weight: 700;
 
-  border: 1px solid var(--color-blue-600);
+  border: 1px solid var(--color-blue-800);
   border-radius: 10px;
 
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
 
   cursor: pointer;
+
+  transition: transform 0.25s ease;
+}
+
+.buttonProjects:hover {
+  transform: scale(1.1);
+  background: var(--color-blue-1100);
 }
 
 .buttonDownload {
@@ -96,4 +97,15 @@
   border-radius: 10px;
 
   cursor: pointer;
+
+  transition: transform 0.25s ease;
+}
+
+.buttonDownload:hover {
+  transform: scale(1.1);
+  background: linear-gradient(
+    to right,
+    var(--color-blue-500),
+    var(--color-blue-600)
+  );
 }
