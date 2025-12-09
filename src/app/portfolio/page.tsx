@@ -12,6 +12,8 @@ import Experiences from "@/components/Experiences";
 
 import { PortfolioSlider } from "@/components/PortfolioSlider";
 
+import { Training } from "@/components/Training";
+
 export default function Portfolio() {
   return (
     <main className={styles.container}>
@@ -21,6 +23,7 @@ export default function Portfolio() {
         <MySkills />
         <Experiences />
         <PortfolioSlider />
+        <Training />
       </SideBar>
     </main>
   );

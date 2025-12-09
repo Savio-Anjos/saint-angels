@@ -23,9 +23,9 @@
 
   width: 100%;
 
-  gap: 1.5rem;
+  gap: 3rem;
 
-  padding: 5rem 0 7rem 0;
+  padding: 5rem 2rem 7rem 0;
 }
 
 .sliderWrapper {
@@ -35,17 +35,15 @@
 }
 
 .fullSwiper {
-  width: 70rem;
+  width: 81rem;
   height: 45rem;
 }
 
 .card {
   display: flex;
 
-  width: 70rem;
+  width: 81rem;
   height: 45rem;
-
-  border-radius: 1rem;
 
   overflow: hidden;
 }

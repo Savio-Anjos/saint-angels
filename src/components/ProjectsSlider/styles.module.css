@@ -5,6 +5,7 @@
 .projectImage {
   width: 100%;
   height: 100%;
+  min-height: 41.5rem;
   object-fit: cover;
   border-radius: 8px 0;
 }
@@ -15,7 +16,7 @@
 
   border-radius: 12px;
   width: 140rem;
-  height: 38rem;
+  height: 45rem;
   margin-bottom: 9rem;
 }
 
@@ -24,7 +25,7 @@
   justify-content: flex-start;
   align-items: flex-start; */
 
-  max-height: 34rem;
+  max-height: 46rem;
 }
 
 .innerSwiper {
@@ -40,7 +41,7 @@
   align-items: center;
   justify-content: center;
   width: 70rem;
-  height: 38rem;
+  height: 45rem;
   border-radius: 8px;
 }
 .subTitle {
@@ -100,7 +101,7 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: end;
   padding-block: 0.5rem;
 }
 .footer {
