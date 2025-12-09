@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import styles from "./styles.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
@@ -21,24 +21,25 @@ const images = [
 const titles = ["ComposiSound", "MusicAI", "SoundShare"];
 
 const texts = [
-  "O ComposiSound é um projeto criado para apresentar o universo musical do compositor Eliel Anjos.\n\nAqui você encontra suas obras, influências, história criativa e a forma única com que ele transforma emoções em música. O site reúne composições, conceitos e experimentações sonoras, permitindo que o público conheça mais profundamente a identidade artística do compositor.\n\nCada página foi desenvolvida para transmitir a essência musical e visual que representa o estilo de Eliel, resultando em uma experiência completa para quem deseja explorar sua arte.",
+  "Site oficial que apresenta o universo musical do compositor Eliel Anjos. Reúne suas principais obras, influências, processo criativo e experimentações sonoras em uma experiência visual imersiva, moderna e totalmente responsiva.",
 
-  "A missão do ComposiSound é levar a música de Eliel Anjos ao mundo.\n\nO projeto nasceu da necessidade de criar um espaço que valorizasse suas composições, conectando pessoas à sua voz artística e à beleza das melodias que ele cria. Aqui, cada obra é apresentada com cuidado, mostrando não apenas o resultado final, mas também inspirações, sentimentos e histórias por trás das músicas.\n\nO ComposiSound funciona como uma vitrine digital, levando suas criações a novos públicos, ampliando seu alcance e fortalecendo a presença da música autoral na internet.",
+  "Plataforma de inteligência artificial para composição musical. Gera trilhas sonoras originais em segundos com base em estilo, emoção e duração desejada. Ideal para vídeos, jogos e produções audiovisuais.",
 
-  "No ComposiSound você pode explorar composições, projetos, colaborações e conteúdos exclusivos criados por Eliel Anjos.\n\nO site reúne desde trilhas, arranjos e produções completas até pequenos experimentos musicais que revelam seu processo criativo.\n\nCada detalhe foi pensado para aproximar você do compositor, oferecendo uma experiência imersiva que combina som, imagem e narrativa. Seja para descobrir novos trabalhos, acompanhar projetos futuros ou simplesmente apreciar boa música, o ComposiSound é o lugar ideal para conhecer profundamente a arte de Eliel Anjos.",
+  "Rede colaborativa para músicos, produtores e compositores. Permite compartilhar projetos em andamento, trocar feedback em tempo real, colaborar remotamente e descobrir novos talentos ao redor do mundo.",
 ];
 
 export function PortfolioSlider() {
   const swiperRef = useRef<any>(null);
+  const [textIndex, setTextIndex] = useState(0);
 
   const handleNext = () => {
     swiperRef.current?.slideNext();
-    swiperRef.current?.autoplay.start();
+    setTextIndex((prev) => (prev + 1) % images.length);
   };
 
   const handlePrev = () => {
     swiperRef.current?.slidePrev();
-    swiperRef.current?.autoplay.start();
+    setTextIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
   return (
@@ -52,55 +53,54 @@ export function PortfolioSlider() {
           <ChevronLeft size={48} color="#27e7ec" strokeWidth={1.5} />
         </button>
 
-        <Swiper
-          modules={[Autoplay]}
-          loop={true}
-          slidesPerView={1}
-          autoplay={{ delay: 4500, disableOnInteraction: false }}
-          onSwiper={(swiper) => (swiperRef.current = swiper)}
-          className={styles.swiperWrapper}
-        >
-          {images.map((img, i) => (
-            <SwiperSlide key={i}>
-              <div className={styles.card}>
-                <div className={styles.mainImage}>
+        <div className={styles.cardWrapper}>
+          <Swiper
+            modules={[Autoplay]}
+            loop={true}
+            slidesPerView={1}
+            autoplay={{ delay: 4500, disableOnInteraction: false }}
+            speed={800}
+            onSwiper={(s) => (swiperRef.current = s)}
+            className={styles.swiper}
+          >
+            {images.map((img, i) => (
+              <SwiperSlide key={i}>
+                <div className={styles.imageContainer}>
                   <Image
                     src={img}
-                    alt={`Banner ${i + 1}`}
-                    className={styles.imageInside}
-                    priority={i === 0}
+                    alt={titles[i]}
                     fill
+                    className={styles.image}
+                    priority={i === 0}
                   />
                 </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
 
-                {/* --- FOOTER DENTRO DO CARD --- */}
-                <footer className={styles.cardFooter}>
-                  <div className={styles.cardFooterText}>
-                    <span>TypeScript</span>
-                    <span className={styles.cardFooterDot}></span>
-                    <span>JavaScript</span>
-                    <span className={styles.cardFooterDot}></span>
-                    <span>NodeJS</span>
-                    <span className={styles.cardFooterDot}></span>
-                    <span>React</span>
-                  </div>
-                </footer>
+          <div className={styles.overlay}>
+            <div className={styles.sideBanner}>
+              <h2 className={styles.dynamicTitle}>{titles[textIndex]}</h2>
+              <p className={styles.bannerText}>{texts[textIndex]}</p>
 
-                <div className={styles.sideBanner}>
-                  <h2 className={styles.dynamicTitle}>{titles[i]}</h2>
-
-                  <p>{texts[i]}</p>
-
-                  <div className={styles.containerButton}>
-                    <button className={styles.button}>
-                      Ver mais do projeto
-                    </button>
-                  </div>
-                </div>
+              <div className={styles.buttonContainer}>
+                <button className={styles.button}>Ver mais do projeto</button>
               </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+            </div>
+
+            <footer className={styles.cardFooter}>
+              <div className={styles.cardFooterText}>
+                <span>TypeScript</span>
+                <span className={styles.cardFooterDot}></span>
+                <span>JavaScript</span>
+                <span className={styles.cardFooterDot}></span>
+                <span>NodeJS</span>
+                <span className={styles.cardFooterDot}></span>
+                <span>React</span>
+              </div>
+            </footer>
+          </div>
+        </div>
 
         <button className={styles.arrowBtn} onClick={handleNext}>
           <ChevronRight size={48} color="#27e7ec" strokeWidth={1.5} />
