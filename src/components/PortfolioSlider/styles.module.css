@@ -1,78 +1,124 @@
 .container {
   background-color: var(--color-blue-850);
+  min-height: 100vh;
 }
 
 .containerTitle {
   font-size: var(--font-size-sm);
-
   padding-top: 4rem;
+  display: flex;
+  text-align: center;
 
-  margin: 0 0 0rem 12.6rem;
+  margin-left: 10rem;
 }
 
 .title {
   font-family: var(--font-inter), sans-serif;
   font-weight: 600;
+  color: white;
 }
 
-.sliderGrid {
-  display: grid;
-  grid-template-columns: auto auto auto;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-
-  gap: 3rem;
-
-  padding: 5rem 2rem 7rem 0;
-}
-
-.sliderWrapper {
+.sliderContainer {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  margin-left: 0.6rem;
+  padding: 4rem 2rem;
+  gap: 3rem;
 }
 
-.fullSwiper {
-  width: 81rem;
-  height: 45rem;
+.swiperWrapper {
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
 }
 
 .card {
   display: flex;
-
-  width: 81rem;
+  width: 100%;
   height: 45rem;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  background: black;
+}
 
+.mainImage {
+  position: relative;
+  flex: 1;
   overflow: hidden;
 }
 
-.innerSwiper {
-  width: 100%;
-  height: 100%;
-}
-
 .imageInside {
-  width: 100%;
-  height: 100%;
-
   object-fit: cover;
 }
 
-.navButton {
-  background: transparent;
+.sideBanner {
+  width: 20rem;
+  background-color: var(--color-blue-1100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex-shrink: 0;
 
-  border: none;
+  text-align: center;
 
-  padding: 0;
-  line-height: 0;
-
-  cursor: pointer;
-
-  transition: opacity 0.2s;
+  color: white;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.navButton:hover {
+.sideBanner p {
+  white-space: pre-line;
+  line-height: 1.6;
+  padding: 0 1rem;
+  font-size: var(--font-size-ssm);
+  font-weight: 600;
+  margin-bottom: 3rem;
+}
+
+.arrowBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 10;
+}
+
+.arrowBtn:hover {
   opacity: 0.7;
+  transform: scale(1.1);
+}
+
+.button {
+  background: linear-gradient(
+    90deg,
+    var(--color-blue-500),
+    var(--color-blue-600)
+  );
+  color: var(--color-blue-800);
+  font-size: 1.2rem;
+  border-radius: 6px;
+  border: none;
+  box-shadow: var(--color-gray-600) 4px 2px 4px 0px;
+  width: 14rem;
+  height: 2.3rem;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-blue-600);
+}
+
+.dynamicTitle {
+  color: var(--color-blue-600);
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }

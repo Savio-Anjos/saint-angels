@@ -10,9 +10,8 @@ import MySkills from "@/components/MySkills";
 
 import Experiences from "@/components/Experiences";
 
-import { PortfolioSlider } from "@/components/PortfolioSlider";
-
 import { Training } from "@/components/Training";
+import { PortfolioSlider } from "@/components/PortfolioSlider";
 
 export default function Portfolio() {
   return (

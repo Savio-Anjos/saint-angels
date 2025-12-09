@@ -116,6 +116,7 @@
   margin: 0rem 0.3rem 0 0.9rem;
   display: inline-block;
 }
+
 :global(.swiper-button-prev),
 :global(.swiper-button-next) {
   --swiper-navigation-color: #5aa5cf !important;
