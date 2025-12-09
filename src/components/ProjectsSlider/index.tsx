@@ -31,7 +31,6 @@ export function ProjectsSlider({ cards }: ProjectsSliderProps) {
       {cards.map((card, idx) => (
         <SwiperSlide key={idx} className={styles.swiperSlide}>
           <section className={styles.content}>
-            {/* Swiper interno para imagens */}
             <div className={styles.carouselContainer}>
               <div className={styles.carousel}>
                 <Swiper

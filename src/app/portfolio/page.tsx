@@ -5,8 +5,12 @@ import SideBar from "@/components/SideBar";
 import Description from "@/components/Description";
 
 import AboutMe from "@/components/AboutMe";
+
 import MySkills from "@/components/MySkills";
+
 import Experiences from "@/components/Experiences";
+
+import { PortfolioSlider } from "@/components/PortfolioSlider";
 
 export default function Portfolio() {
   return (
@@ -16,6 +20,7 @@ export default function Portfolio() {
         <AboutMe />
         <MySkills />
         <Experiences />
+        <PortfolioSlider />
       </SideBar>
     </main>
   );
