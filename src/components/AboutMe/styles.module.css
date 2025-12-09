@@ -25,13 +25,16 @@
   gap: 40px;
 }
 
-.containerRobot {
-  background-color: var(--color-gray-300);
-
-  height: 42rem;
-  width: 35rem;
-
-  border-radius: 20px;
+.robot {
+  position: relative;
+  width: 100%;
+  height: 800px;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
 .skills {
@@ -47,19 +50,15 @@
 
 .user {
   width: 35rem;
-  height: 25rem;
-
+  height: 35rem;
   margin-bottom: 1.6rem;
-
   border-radius: 20px;
 }
 
 .perfilImage {
-  width: 35rem;
-  height: 25rem;
-
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-
   border-radius: 20px;
 }
 
