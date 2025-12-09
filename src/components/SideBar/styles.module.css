@@ -4,6 +4,7 @@
     var(--color-blue-1000) 65%,
     var(--color-blue-950) 100%
   );
+  opacity: 0.95;
   width: 25rem;
   height: 100vh;
   position: fixed;
@@ -249,9 +250,6 @@
     color: var(--color-purple-500);
     font-size: var(--font-size-xs);
     transition: color 180ms ease;
-  }
-
-  .logoContainer {
   }
 
   .logo {

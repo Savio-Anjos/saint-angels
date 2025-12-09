@@ -50,7 +50,7 @@
 .subTitle {
   color: var(--color-blue-500);
 
-  font-size: var(--font-size-lxx);
+  font-size: var(--font-size-xxl);
   font-family: var(--font-inter), sans-serif;
   font-weight: 600;
 }
