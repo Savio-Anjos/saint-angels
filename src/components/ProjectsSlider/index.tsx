@@ -12,7 +12,7 @@ interface ProjectCard {
   title: string;
   description: string;
   techs: string[];
-  images: string[]; // Novo campo para imagens dinâmicas
+  images: string[];
 }
 
 interface ProjectsSliderProps {

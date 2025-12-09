@@ -18,7 +18,6 @@ const images = [
   bannercomposisoundcontact,
 ];
 
-// 🔥 TITULOS DINÂMICOS
 const titles = ["ComposiSound", "MusicAI", "SoundShare"];
 
 const texts = [
@@ -49,7 +48,6 @@ export function PortfolioSlider() {
       </div>
 
       <div className={styles.sliderContainer}>
-        {/* Botão esquerdo */}
         <button className={styles.arrowBtn} onClick={handlePrev}>
           <ChevronLeft size={48} color="#27e7ec" strokeWidth={1.5} />
         </button>
@@ -65,7 +63,6 @@ export function PortfolioSlider() {
           {images.map((img, i) => (
             <SwiperSlide key={i}>
               <div className={styles.card}>
-                {/* Imagem principal */}
                 <div className={styles.mainImage}>
                   <Image
                     src={img}
@@ -76,15 +73,24 @@ export function PortfolioSlider() {
                   />
                 </div>
 
-                {/* Banner lateral */}
+                {/* --- FOOTER DENTRO DO CARD --- */}
+                <footer className={styles.cardFooter}>
+                  <div className={styles.cardFooterText}>
+                    <span>TypeScript</span>
+                    <span className={styles.cardFooterDot}></span>
+                    <span>JavaScript</span>
+                    <span className={styles.cardFooterDot}></span>
+                    <span>NodeJS</span>
+                    <span className={styles.cardFooterDot}></span>
+                    <span>React</span>
+                  </div>
+                </footer>
+
                 <div className={styles.sideBanner}>
-                  {/* 🔥 TÍTULO DINÂMICO */}
                   <h2 className={styles.dynamicTitle}>{titles[i]}</h2>
 
-                  {/* 🔥 TEXTO DINÂMICO */}
                   <p>{texts[i]}</p>
 
-                  {/* Botão */}
                   <div className={styles.containerButton}>
                     <button className={styles.button}>
                       Ver mais do projeto
@@ -96,7 +102,6 @@ export function PortfolioSlider() {
           ))}
         </Swiper>
 
-        {/* Botão direito */}
         <button className={styles.arrowBtn} onClick={handleNext}>
           <ChevronRight size={48} color="#27e7ec" strokeWidth={1.5} />
         </button>
