@@ -20,9 +20,7 @@ export default function AboutMe() {
       <section>
         <section className={styles.content}>
           <div className={styles.containerRobot}>
-            <div
-              className={`${styles.robot} h-[500px] lg:h-[600px] w-full relative rounded-3xl border border-primary/20 bg-black/20 backdrop-blur-sm overflow-hidden shadow-2xl`} // Adicionei altura e estilos do base aqui
-            >
+            <div className={`${styles.robot} `}>
               <Canvas
                 camera={{ position: [0, 0.6, 5], fov: 42 }}
                 style={{ height: "100%", width: "100%" }}
