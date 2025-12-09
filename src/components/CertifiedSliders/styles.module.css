@@ -1,0 +1,91 @@
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.sliderWrapper {
+  position: relative;
+  width: 300px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.inner {
+  display: flex;
+  transition: transform 0.5s ease;
+  width: 100%;
+}
+
+.slide {
+  min-width: 100%;
+  background: #f0f0f0;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.leftBtn,
+.rightBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+}
+
+.leftBtn:hover svg,
+.rightBtn:hover svg {
+  opacity: 0.7;
+}
+
+.containerCard {
+  background-color: var(--color-blue-1050);
+  width: 27rem;
+  height: 33rem;
+
+  border: 2px solid red;
+  border-radius: 20px;
+}
+
+.image {
+  width: 25rem;
+  border-radius: 20px 20px 0 0;
+  margin-bottom: 1rem;
+}
+
+.containerPlatformName {
+  color: var(--color-blue-500);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--font-inter);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+
+  width: 5.5rem;
+  height: 2rem;
+
+  margin: 0 0 1rem 3rem;
+
+  border-radius: 20px;
+  border: 1px solid var(--color-blue-300);
+}
+
+.containerSubTitle {
+  margin: 0 0 0 3rem;
+}
+
+.subTitle {
+  font-size: var(--font-size-md);
+}

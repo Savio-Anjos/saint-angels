@@ -12,6 +12,7 @@ import Experiences from "@/components/Experiences";
 
 import { Training } from "@/components/Training";
 import { PortfolioSlider } from "@/components/PortfolioSlider";
+import { CertifiedSliders } from "@/components/CertifiedSliders";
 
 export default function Portfolio() {
   return (
@@ -23,6 +24,7 @@ export default function Portfolio() {
         <Experiences />
         <PortfolioSlider />
         <Training />
+        <CertifiedSliders />
       </SideBar>
     </main>
   );
