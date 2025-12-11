@@ -1,5 +1,8 @@
 import styles from "./styles.module.css";
 
+import Image from "next/image";
+import logoanhanguerra from "@/../public/logo-anhanguera.webp";
+
 export function Training() {
   return (
     <main className={styles.container}>
@@ -9,7 +12,14 @@ export function Training() {
 
       <section className={styles.content}>
         <section className={styles.components}>
-          <div className={styles.cube}></div>
+          <div className={styles.cube}>
+            <Image
+              src={logoanhanguerra}
+              alt="Certificado"
+              className={styles.image}
+              priority
+            />
+          </div>
 
           <div>
             <div className={styles.containerSubTitle}>

@@ -43,6 +43,13 @@
   border-radius: 4px;
 }
 
+.image {
+  width: 12rem;
+  height: 12rem;
+
+  border-radius: 4px;
+}
+
 .containerSubTitle {
   margin: 0 0 1.6rem 3.5rem;
 }

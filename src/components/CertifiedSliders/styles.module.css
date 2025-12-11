@@ -1,34 +1,37 @@
 .container {
   background-color: var(--color-blue-850);
-
   width: 100%;
-}
-.containerToggleButton {
-  display: flex;
-  justify-content: flex-start;
-  justify-content: left;
-
-  margin: 0 0 0 20.3rem;
-}
-.toggleButton {
-  color: var(--color-white);
-
-  width: 10rem;
-  height: 3rem;
-
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--font-inter), sans-serif;
+}
 
+.component {
+  width: 100%;
+  max-width: 58.5rem;
+}
+
+.containerToggleButton {
+  display: flex;
+  justify-content: flex-start;
+  margin-left: 0;
+  margin-bottom: -0.8rem;
+}
+
+.toggleButton {
+  color: var(--color-white);
+  width: 10rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 15px;
-  border: 1px solid var(--color-blue-700);
-
+  border: 1px solid var(--color-blue-300);
   background: none;
-
   font-size: var(--font-size-sm);
   font-family: var(--font-inter), sans-serif;
   font-weight: 500;
-
   cursor: pointer;
 }
 
@@ -43,6 +46,7 @@
   color: var(--color-blue-500);
   margin-right: 1rem;
 }
+
 .sliderWrapper {
   position: relative;
   width: 100%;
@@ -51,19 +55,23 @@
   display: flex;
   align-items: center;
 }
+
 .slider {
   width: 100%;
   overflow: hidden;
 }
+
 .inner {
   display: flex;
   transition: transform 0.5s ease;
   gap: 4rem;
 }
+
 .slide {
   display: flex;
   justify-content: center;
 }
+
 .leftBtn,
 .rightBtn {
   background: none;
@@ -71,19 +79,22 @@
   font-weight: 300;
   border: none;
   cursor: pointer;
-  padding: 20px;
+  padding: 21px;
 }
+
 .containerCard {
   background-color: var(--color-blue-1050);
   width: 25.3rem;
   height: 33rem;
   border-radius: 20px;
 }
+
 .containerImage img {
   width: 25rem;
   border-radius: 20px 20px 0 0;
   margin-bottom: 1rem;
 }
+
 .containerPlatformName {
   color: var(--color-blue-500);
   display: flex;
@@ -97,23 +108,46 @@
   border-radius: 20px;
   border: 1px solid var(--color-blue-300);
 }
+
 .containerSubTitle {
-  margin: 0 0 1rem 2rem;
+  margin: 0 0 0.5rem 2rem;
 }
+
 .subTitle {
   font-size: var(--font-size-sm);
 }
+
+.containerDescription {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0.5rem 0 0 0;
+}
+
+.description {
+  font-size: var(--font-size-md);
+  color: var(--color-white);
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .containerTimer {
   display: flex;
   margin: 0 0 6rem 2rem;
 }
+
 .timer {
   color: var(--color-blue-300);
 }
+
 .containerButton {
   display: flex;
   justify-content: center;
 }
+
 .button {
   background-color: var(--color-blue-700);
   display: flex;
@@ -128,92 +162,127 @@
   border-radius: 10px;
   border: none;
 }
-.containerList {
-  gap: 1.5rem;
 
+.containerList {
+  gap: 2rem;
   display: flex;
   flex-direction: column;
 }
+
 .list {
+  background: linear-gradient(to right, #1b334d, #1e546e);
   display: grid;
   grid-template-columns: 12rem 1fr auto;
   grid-template-rows: auto auto;
-  gap: 0.4rem 1rem;
-
-  background-color: var(--color-blue-1050);
+  gap: 0rem 1rem;
   padding: 1.5rem;
   border-radius: 4px;
-
   width: 80rem;
   height: auto;
 }
 
-/* Plataforma — esquerda topo */
 .platformNameList {
   grid-column: 1;
   grid-row: 1;
-
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: 700;
   color: var(--color-blue-500);
-
   border-radius: 20px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 5.5rem;
   height: 2rem;
+  margin-top: 0.4rem;
 }
 
-.containerDescription {
-  grid-column: 1;
-  grid-row: 2;
-
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-
-  margin-top: 0.5rem; /* espaço extra */
-}
-
-.description {
-  font-size: var(--font-size-sm);
-  color: var(--color-white);
-
-  white-space: nowrap; /* 🔥 força ficar em uma linha */
-  overflow: visible; /* 🔥 deixa o texto passar sem cortar */
-}
-
-/* Ícone + timer — coluna da direita */
 .containerImageIcon {
   grid-column: 3;
   grid-row: 1;
-
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.4rem;
+  justify-content: flex-end;
+  position: relative;
+
+  padding-right: -2rem;
 }
 
 .imageIcon {
-  width: 1.6rem;
+  width: 2rem;
+
+  margin-left: 2.3rem;
 }
 
-.timerList {
+.iconBottom {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.iconTop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.containerImageIcon:hover .iconBottom {
+  opacity: 0;
+}
+
+.containerImageIcon:hover .iconTop {
+  opacity: 1;
+}
+
+.containerTimerList {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.3rem;
+  padding-right: -2rem;
+}
+
+.containerTimerList {
   color: var(--color-blue-300);
   font-size: var(--font-size-xs);
+}
+
+.fadeWrapper {
+  transition: opacity 2s ease;
+  opacity: 1;
+}
+
+.fadeWrapper.hidden {
+  opacity: 0;
 }
 
 @media (min-width: 2500px) and (max-width: 3500px) {
   .sliderWrapper {
     max-width: 100rem;
   }
+  .component {
+    width: 100%;
+    max-width: 85rem;
+  }
+  .containerToggleButton {
+    width: 10rem;
+    margin-left: 0rem;
+    margin-bottom: -0.8rem;
+  }
 }
 
-@media (min-width: 3500px) and (max-width: 4000px) {
+@media (min-width: 3500px) and (max-width: 7000px) {
   .sliderWrapper {
     max-width: 130rem;
+  }
+  .component {
+    width: 100%;
+    max-width: 115rem;
+  }
+  .containerToggleButton {
+    width: 10rem;
+    margin-left: 0rem;
+    margin-bottom: -0.8rem;
   }
 }
