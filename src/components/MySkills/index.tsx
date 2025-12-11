@@ -77,6 +77,23 @@ export default function MySkills() {
               priority
             />
           </div>
+
+          <div className={styles.Skill}>
+            <Image
+              src={fotoSavio}
+              alt="Sávio Anjos"
+              className={styles.image}
+              priority
+            />
+          </div>
+          <div className={styles.Skill}>
+            <Image
+              src={fotoSavio}
+              alt="Sávio Anjos"
+              className={styles.image}
+              priority
+            />
+          </div>
         </section>
       </div>
     </main>

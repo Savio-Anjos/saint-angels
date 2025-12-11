@@ -35,10 +35,14 @@
   transition: 0.4s;
 
   cursor: pointer;
+
+  transition: 0.81s ease;
 }
 
 .icon:hover {
   color: var(--color-blue-600);
+
+  scale: 1.2;
 }
 
 .content {

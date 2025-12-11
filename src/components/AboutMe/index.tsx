@@ -10,6 +10,7 @@ import { Code } from "react-feather";
 import VoxelRobot from "../Three/VoxelRobot";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
+import TechCard from "../TechCard";
 
 export default function AboutMe() {
   return (
@@ -112,15 +113,26 @@ export default function AboutMe() {
               </div>
 
               <div className={styles.containerOptionsTechnologies}>
-                <div className={styles.technologies}>
-                  <p className={styles.coreTechnologies}>JavaScript</p>
-                  <p
-                    className={`${styles.coreTechnologies} ${styles.TechnologiesDifferential}`}
-                  >
-                    TypeScript
-                  </p>
-                  <p className={styles.coreTechnologies}>React</p>
-                </div>
+                <TechCard
+                  label="JavaScript"
+                  bg="var(--color-green-500)"
+                  color="var(--color-green-200)"
+                  border="var(--color-green-200)"
+                />
+
+                <TechCard
+                  label="TypeScript"
+                  bg="var(--color-yellow-400)"
+                  color="var(--color-yellow-300)"
+                  border="var(--color-yellow-300)"
+                />
+
+                <TechCard
+                  label="React"
+                  bg="var(--color-green-500)"
+                  color="var(--color-green-200)"
+                  border="var(--color-green-200)"
+                />
               </div>
 
               <div className={styles.containerBarTechnologies}>

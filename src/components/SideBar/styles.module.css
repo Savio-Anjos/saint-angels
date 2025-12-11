@@ -18,7 +18,6 @@
 
 .content {
   display: flex;
-
   align-items: center;
   text-align: center;
   justify-content: center;
@@ -66,7 +65,6 @@
 .containerSocialMedia {
   display: flex;
   gap: 20px;
-
   margin: 0 0 4rem 2rem;
 }
 
@@ -78,7 +76,6 @@
   align-items: center;
   background-color: var(--color-purple-100);
   border-radius: 100%;
-
   transition: transform 200ms ease, background-color 200ms ease,
     box-shadow 200ms ease;
   cursor: pointer;
@@ -114,7 +111,6 @@
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-
   margin-right: 2rem;
   margin-bottom: 1rem;
 }
@@ -124,7 +120,6 @@
   align-items: center;
   gap: 15px;
   margin-bottom: 1.8rem;
-
   transition: background-color 180ms ease, transform 180ms ease,
     color 180ms ease, box-shadow 180ms ease;
   padding: 0.45rem 0.65rem;
@@ -137,7 +132,7 @@
   color: var(--color-purple-500);
   width: 2rem;
   height: 2rem;
-  transition: color 180ms ease, transform 180ms ease;
+  transition: color 180ms ease;
 }
 
 .description {
@@ -152,9 +147,12 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-.containerOptions > div:hover .icon,
+.containerOptions > div:hover .icon {
+  color: var(--color-blue-500);
+}
+
 .containerOptions > div:hover .description {
-  color: var(--color-blue-300);
+  color: white;
 }
 
 .containerOptions > div:focus,
@@ -182,7 +180,6 @@
   margin-top: auto;
   display: flex;
   justify-content: center;
-
   align-items: center;
   padding: 0;
 }
@@ -196,6 +193,7 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
 :global(*::-webkit-scrollbar) {
   display: none;
 }
@@ -206,15 +204,11 @@
   }
 
   .title {
-    font-family: var(--font-inter), sans-serif;
     font-size: var(--font-size-md);
-    font-weight: 400;
   }
 
   .containerSocialMedia {
-    display: flex;
     gap: 20px;
-
     margin: 0 0 2.5rem 2.5rem;
   }
 
@@ -233,23 +227,16 @@
   }
 
   .containerOptions > div {
-    display: flex;
-    align-items: center;
-    gap: 15px;
     margin-bottom: 1.3rem;
   }
 
   .icon {
-    color: var(--color-purple-500);
     width: 1.8rem;
     height: 1.8rem;
-    transition: color 180ms ease, transform 180ms ease;
   }
 
   .description {
-    color: var(--color-purple-500);
     font-size: var(--font-size-xs);
-    transition: color 180ms ease;
   }
 
   .logo {

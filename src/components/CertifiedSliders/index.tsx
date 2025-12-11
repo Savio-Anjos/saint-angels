@@ -18,6 +18,9 @@ export function CertifiedSliders() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
 
+  // Novo estado para controlar "Ver mais"
+  const [showAll, setShowAll] = useState(false);
+
   const cards = [
     {
       platform: "Udemy",
@@ -59,10 +62,16 @@ export function CertifiedSliders() {
 
   const nextSlide = () =>
     setCurrentIndex((prev) => (prev + 2 >= cards.length ? 0 : prev + 2));
+
   const prevSlide = () =>
     setCurrentIndex((prev) =>
       prev === 0 ? Math.max(cards.length - 2, 0) : prev - 2
     );
+
+  // Listas (por enquanto mockadas)
+  const listItems = [1, 2, 3, 4, 5, 6];
+
+  const itemsToRender = showAll ? listItems : listItems.slice(0, 4);
 
   return (
     <main className={styles.main}>
@@ -75,9 +84,10 @@ export function CertifiedSliders() {
           <div className={styles.containerToggleButton}>
             <button
               className={styles.toggleButton}
-              onClick={() =>
-                setViewMode(viewMode === "cards" ? "list" : "cards")
-              }
+              onClick={() => {
+                setViewMode(viewMode === "cards" ? "list" : "cards");
+                setShowAll(false); // Reseta o "ver mais" ao trocar modo
+              }}
             >
               <Shuffle className={styles.shuffle} />
               {viewMode === "cards" ? "Lista" : "Cards"}
@@ -85,6 +95,7 @@ export function CertifiedSliders() {
           </div>
 
           <section className={styles.content}>
+            {/* CARDS */}
             <div
               className={`${styles.fadeWrapper} ${
                 viewMode === "cards" ? "" : styles.hidden
@@ -151,6 +162,7 @@ export function CertifiedSliders() {
               )}
             </div>
 
+            {/* LISTA */}
             <div
               className={`${styles.fadeWrapper} ${
                 viewMode === "list" ? "" : styles.hidden
@@ -158,7 +170,7 @@ export function CertifiedSliders() {
             >
               {viewMode === "list" && (
                 <section className={styles.containerList}>
-                  {[1, 2, 3, 4, 5, 6].map((i) => (
+                  {itemsToRender.map((i) => (
                     <div className={styles.list} key={i}>
                       <div className={styles.containerPlatformList}>
                         <p className={styles.platformNameList}>Udemy</p>
@@ -196,9 +208,15 @@ export function CertifiedSliders() {
           </section>
         </div>
       </main>
-      <div className={styles.containerAdd}>
-        <button className={styles.add}>Ver mais</button>
-      </div>
+
+      {/* BOTÃO VER MAIS — só aparece no modo lista */}
+      {viewMode === "list" && listItems.length > 4 && (
+        <div className={styles.containerAdd}>
+          <button className={styles.add} onClick={() => setShowAll(!showAll)}>
+            {showAll ? "Ver menos" : "Ver mais"}
+          </button>
+        </div>
+      )}
     </main>
   );
 }

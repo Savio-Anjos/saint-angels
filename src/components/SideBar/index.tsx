@@ -58,37 +58,37 @@ export default function SideBar({ children }: SideBarProps) {
             </div>
 
             <div className={styles.containerOptions}>
-              <div>
+              <div className={styles.containerIcons}>
                 <Home className={styles.icon} />
                 <p className={styles.description}>Sobre mim</p>
               </div>
 
-              <div>
+              <div className={styles.containerIcons}>
                 <Code className={styles.icon} />
                 <p className={styles.description}>Skills</p>
               </div>
 
-              <div>
+              <div className={styles.containerIcons}>
                 <FileText className={styles.icon} />
                 <p className={styles.description}>Experiências</p>
               </div>
 
-              <div>
+              <div className={styles.containerIcons}>
                 <Map className={styles.icon} />
                 <p className={styles.description}>Projetos realizados</p>
               </div>
 
-              <div>
+              <div className={styles.containerIcons}>
                 <BookOpen className={styles.icon} />
                 <p className={styles.description}>Formações</p>
               </div>
 
-              <div>
+              <div className={styles.containerIcons}>
                 <CheckSquare className={styles.icon} />
                 <p className={styles.description}>Certificados</p>
               </div>
 
-              <div>
+              <div className={styles.containerIcons}>
                 <User className={styles.icon} />
                 <p className={styles.description}>Contato</p>
               </div>

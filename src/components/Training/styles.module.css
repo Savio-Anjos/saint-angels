@@ -41,6 +41,10 @@
   margin: 2rem 0 1.5rem 3rem;
 
   border-radius: 4px;
+
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
 }
 
 .image {

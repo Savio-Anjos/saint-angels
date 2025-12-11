@@ -42,7 +42,7 @@
   background-color: var(--color-blue-1050);
 
   width: 35rem;
-  height: 68rem;
+  height: 76rem;
 
   border-radius: 20px;
 
@@ -131,6 +131,15 @@
   color: var(--color-blue-500);
 }
 
+.containerOptionsTechnologies {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+
+  gap: 1.2rem;
+}
+
 .titleTechnologies {
   display: flex;
   text-align: center;
@@ -145,55 +154,6 @@
 
   gap: 10px;
 }
-
-.containerOptionsTechnologies {
-  display: flex;
-  text-align: center;
-  justify-content: center;
-}
-
-.technologies {
-  display: flex;
-  flex-direction: row;
-
-  gap: 30px;
-}
-
-.coreTechnologies {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 10rem;
-  height: 2.5rem;
-
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 600;
-
-  background-color: var(--color-green-500);
-  color: var(--color-green-200);
-
-  margin-bottom: 2rem;
-
-  border: 1px solid var(--color-green-200);
-  border-radius: 10px;
-
-  cursor: pointer;
-
-  transition: transform 0.25s ease;
-}
-
-.coreTechnologies:hover {
-  transform: scale(1.1);
-}
-
-.TechnologiesDifferential {
-  background-color: var(--color-yellow-400);
-  color: var(--color-yellow-300);
-
-  border: 1px solid var(--color-yellow-300);
-}
-
 .containerBarTechnologies {
   display: flex;
   text-align: center;
@@ -236,10 +196,14 @@
 
   cursor: pointer;
 
-  transition: transform 0.25s ease;
+  transition: 1s ease;
 }
 
 .button:hover {
   transform: scale(1.1);
-  background: var(--color-blue-700);
+  background: linear-gradient(
+    to left,
+    var(--color-green-250),
+    var(--color-blue-100)
+  );
 }

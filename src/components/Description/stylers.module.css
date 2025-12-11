@@ -54,7 +54,7 @@
 
 .buttonProjects {
   background: linear-gradient(
-    to right,
+    to left,
     var(--color-blue-500),
     var(--color-blue-600)
   );
@@ -74,12 +74,17 @@
 
   cursor: pointer;
 
-  transition: transform 0.25s ease;
+  transition: 1s ease;
 }
 
 .buttonProjects:hover {
-  transform: scale(1.1);
-  background: var(--color-blue-1100);
+  background: linear-gradient(
+    to left,
+    var(--color-green-250),
+    var(--color-blue-100)
+  );
+
+  scale: 1.1;
 }
 
 .buttonDownload {
@@ -98,14 +103,11 @@
 
   cursor: pointer;
 
-  transition: transform 0.25s ease;
+  transition: 1s ease;
 }
 
 .buttonDownload:hover {
   transform: scale(1.1);
-  background: linear-gradient(
-    to right,
-    var(--color-blue-500),
-    var(--color-blue-600)
-  );
+
+  background-color: var(--color-blue-800);
 }

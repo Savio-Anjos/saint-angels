@@ -18,13 +18,13 @@
 
 .content {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 27px;
 }
 
 .image {
-  width: 20rem;
-  height: 20rem;
+  width: 15rem;
+  height: 15rem;
 
   cursor: pointer;
 
