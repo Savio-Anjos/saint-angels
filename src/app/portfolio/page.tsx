@@ -14,6 +14,7 @@ import { Training } from "@/components/Training";
 import { PortfolioSlider } from "@/components/PortfolioSlider";
 import { CertifiedSliders } from "@/components/CertifiedSliders";
 import ContactPortfolio from "@/components/ContactPortfolio";
+import FooterPortfolio from "@/components/FooterPortfolio";
 
 export default function Portfolio() {
   return (
@@ -27,6 +28,8 @@ export default function Portfolio() {
         <Training />
         <CertifiedSliders />
         <ContactPortfolio />
+
+        <FooterPortfolio />
       </SideBar>
     </main>
   );
