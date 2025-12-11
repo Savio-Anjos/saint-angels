@@ -5,50 +5,69 @@
   height: 17rem;
 
   border-top: 1px solid var(--color-blue-300);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* esquerda | direita */
+  grid-template-rows: 4rem 1fr 4rem; /* topo | meio | fundo */
+  grid-template-areas:
+    ". icon"
+    "title title"
+    "logo .";
 }
 
 .containerIcon {
+  grid-area: icon;
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: right;
+  padding-right: 2rem;
 }
 
 .subContainerIcon {
-  margin: 2rem 4rem 0 0;
-
+  display: flex;
   gap: 1rem;
-
-  border: 2px solid red;
 }
 
 .icon {
-  width: 2rem;
-  height: 2rem;
+  width: 2.3rem;
+  height: 2.3rem;
+
+  transition: 0.4s;
+
+  cursor: pointer;
+}
+
+.icon:hover {
+  color: var(--color-blue-600);
 }
 
 .content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  grid-area: title;
 
-  margin-top: 4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .containerTitle {
   width: 25rem;
-
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-direction: column;
-
-  border: 2px solid red;
-
-  gap: 1rem;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .containerLogo {
-  width: 12rem;
+  grid-area: logo;
 
-  border: 2px solid red;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+
+  padding-left: 2rem;
+}
+
+.logo {
+  width: 12rem;
+  height: auto;
 }
