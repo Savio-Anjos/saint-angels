@@ -1,6 +1,5 @@
 .container {
   background-color: var(--color-blue-850);
-
   width: 100%;
   min-height: 100vh;
 }
@@ -28,7 +27,7 @@
 .robot {
   position: relative;
   width: 100%;
-  min-width: 450px;
+  min-width: 500px;
   height: 700px;
   border-radius: 1.5rem;
   border: 1px solid rgba(59, 130, 246, 0.2);
