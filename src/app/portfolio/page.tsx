@@ -17,37 +17,37 @@ export default function Portfolio() {
   return (
     <main className={styles.container}>
       <SideBar>
-        <div id="description">
+        <section id="description">
           <Description />
-        </div>
+        </section>
 
-        <div id="aboutme">
+        <section id="aboutme">
           <AboutMe />
-        </div>
+        </section>
 
-        <div id="myskills">
+        <section id="myskills">
           <MySkills />
-        </div>
+        </section>
 
-        <div id="experiences">
+        <section id="experiences">
           <Experiences />
-        </div>
+        </section>
 
-        <div id="portfolio">
+        <section id="portfolio">
           <PortfolioSlider />
-        </div>
+        </section>
 
-        <div id="training">
+        <section id="training">
           <Training />
-        </div>
+        </section>
 
-        <div id="certified">
+        <section id="certified">
           <CertifiedSliders />
-        </div>
+        </section>
 
-        <div id="contact">
+        <section id="contact">
           <ContactPortfolio />
-        </div>
+        </section>
 
         <FooterPortfolio />
       </SideBar>
