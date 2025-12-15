@@ -1,101 +1,24 @@
 import styles from "./styles.module.css";
 
-import fotoSavio from "@/../public/javaScript.svg";
-
-import Image from "next/image";
+import skillIcon from "@/../public/javaScript.svg";
+import CardMySkills from "./../CardMySkills/index";
 
 export default function MySkills() {
+  const skills = Array.from({ length: 10 });
+
   return (
-    <main className={styles.container}>
+    <section className={styles.container}>
       <div className={styles.containerTitle}>
         <h1 className={styles.title}>Minhas Skills</h1>
       </div>
 
       <div className={styles.component}>
-        <section className={styles.content}>
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-          <div className={styles.Skill}>
-            <Image
-              src={fotoSavio}
-              alt="Sávio Anjos"
-              className={styles.image}
-              priority
-            />
-          </div>
-        </section>
+        <div className={styles.content}>
+          {skills.map((_, index) => (
+            <CardMySkills key={index} image={skillIcon} alt="JavaScript" />
+          ))}
+        </div>
       </div>
-    </main>
+    </section>
   );
 }

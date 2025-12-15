@@ -1,0 +1,12 @@
+.image {
+  width: 15rem;
+  height: 15rem;
+
+  cursor: pointer;
+
+  transition: transform 0.25s ease;
+}
+
+.image:hover {
+  transform: scale(1.1);
+}

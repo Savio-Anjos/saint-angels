@@ -1,7 +1,6 @@
 import styles from "./page.module.css";
 
 import SideBar from "@/components/SideBar";
-
 import Description from "@/components/Description";
 import AboutMe from "@/components/AboutMe";
 import MySkills from "@/components/MySkills";
@@ -12,6 +11,8 @@ import { PortfolioSlider } from "@/components/PortfolioSlider";
 import { CertifiedSliders } from "@/components/CertifiedSliders";
 import ContactPortfolio from "@/components/ContactPortfolio";
 import FooterPortfolio from "@/components/FooterPortfolio";
+
+import skillIcon from "@/../public/javaScript.svg";
 
 export default function Portfolio() {
   return (

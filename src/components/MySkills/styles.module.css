@@ -21,16 +21,3 @@
   grid-template-columns: repeat(5, 1fr);
   gap: 27px;
 }
-
-.image {
-  width: 15rem;
-  height: 15rem;
-
-  cursor: pointer;
-
-  transition: transform 0.25s ease;
-}
-
-.image:hover {
-  transform: scale(1.1);
-}
