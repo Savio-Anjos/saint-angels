@@ -10,3 +10,24 @@
 .image:hover {
   transform: scale(1.1);
 }
+
+@media (min-width: 320px) and (max-width: 500px) {
+  .image {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+}
+
+@media (min-width: 500px) and (max-width: 700px) {
+  .image {
+    width: 9rem;
+    height: 9rem;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 900px) {
+  .image {
+    width: 13rem;
+    height: 13rem;
+  }
+}

@@ -218,7 +218,7 @@
   .containerTitle {
     padding-top: 4rem;
 
-    margin: 0 0 -12rem 3rem;
+    margin: 0 0 -27rem 3rem;
   }
 
   .container {
@@ -238,6 +238,8 @@
     height: 62rem;
 
     border-radius: 20px;
+
+    margin-bottom: -20rem;
   }
 
   .user {
@@ -255,55 +257,6 @@
     border-radius: 20px;
   }
 
-  .subTitle {
-    font-size: var(--font-size-lg);
-
-    margin-bottom: 1rem;
-  }
-
-  .containerBarSubTitle {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .barSubTitle {
-    background-color: var(--color-blue-500);
-
-    height: 0.3rem;
-    width: 5.5rem;
-
-    margin-bottom: 0.7rem;
-
-    border-radius: 5px;
-  }
-
-  .profession {
-    font-size: var(--font-size-xs);
-
-    margin-bottom: 2rem;
-  }
-
-  .containerBarProfession {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .barProfession {
-    background-color: var(--color-blue-300);
-
-    height: 1px;
-    width: 32.7rem;
-
-    margin-bottom: 2rem;
-  }
-
-  .containerList {
-    display: grid;
-    grid-template-columns: repeat(1fr);
-  }
-
   .list {
     display: flex;
     text-align: center;
@@ -319,78 +272,12 @@
     gap: 10px;
   }
 
-  .icon {
-    color: var(--color-blue-500);
-  }
-
-  .containerOptionsTechnologies {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-
-    gap: 1.2rem;
-  }
-
   .titleTechnologies {
-    display: flex;
-    text-align: center;
-    align-items: center;
-    justify-content: left;
-
-    font-size: var(--font-size-xs);
-    font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
-
     margin: 0 0 2rem 0rem;
 
     gap: 10px;
 
     white-space: nowrap;
-  }
-  .containerBarTechnologies {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .barTechnologies {
-    background-color: var(--color-blue-300);
-
-    height: 1px;
-    width: 32.7rem;
-
-    margin-bottom: 2rem;
-  }
-
-  .containerButton {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .button {
-    background: linear-gradient(
-      to right,
-      var(--color-blue-500),
-      var(--color-blue-600)
-    );
-
-    color: var(--color-blue-800);
-
-    font-size: var(--font-size-xs);
-    font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
-
-    width: 30rem;
-    height: 2.4rem;
-
-    border: 1px solid var(--color-blue-600);
-    border-radius: 15px;
-
-    cursor: pointer;
-
-    transition: 1s ease;
   }
 }
 
@@ -402,7 +289,7 @@
   .containerTitle {
     padding-top: 3rem;
 
-    margin: 0 0 -10rem 3rem;
+    margin: 0 0 -25rem 3rem;
   }
 
   .container {
@@ -422,6 +309,8 @@
     height: 67rem;
 
     border-radius: 20px;
+
+    margin-bottom: -20rem;
   }
 
   .user {
@@ -439,142 +328,30 @@
     border-radius: 20px;
   }
 
-  .subTitle {
-    font-size: var(--font-size-lg);
-
-    margin-bottom: 1rem;
-  }
-
-  .containerBarSubTitle {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .barSubTitle {
-    background-color: var(--color-blue-500);
-
-    height: 0.3rem;
-    width: 5.5rem;
-
-    margin-bottom: 0.7rem;
-
-    border-radius: 5px;
-  }
-
-  .profession {
-    font-size: var(--font-size-smm);
-
-    margin-bottom: 2rem;
-  }
-
-  .containerBarProfession {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .barProfession {
-    background-color: var(--color-blue-300);
-
-    height: 1px;
-    width: 32.7rem;
-
-    margin-bottom: 2rem;
-  }
-
   .containerList {
     display: grid;
     grid-template-columns: repeat(1fr);
   }
 
   .list {
-    display: flex;
-    text-align: center;
-    justify-content: left;
-    flex-direction: row;
-
-    font-size: var(--font-size-xs);
-    font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
-
     margin: 0 0 2rem 0.2rem;
-
-    gap: 10px;
-  }
-
-  .icon {
-    color: var(--color-blue-500);
-  }
-
-  .containerOptionsTechnologies {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-
-    gap: 1.2rem;
   }
 
   .titleTechnologies {
-    display: flex;
-    text-align: center;
-    align-items: center;
-    justify-content: left;
-
-    font-size: var(--font-size-xs);
-    font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
-
     margin: 0 0 2rem 0rem;
 
     gap: 10px;
 
     white-space: nowrap;
   }
-  .containerBarTechnologies {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .barTechnologies {
-    background-color: var(--color-blue-300);
-
-    height: 1px;
-    width: 32.7rem;
-
-    margin-bottom: 2rem;
-  }
-
-  .containerButton {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
 
   .button {
-    background: linear-gradient(
-      to right,
-      var(--color-blue-500),
-      var(--color-blue-600)
-    );
-
     color: var(--color-blue-800);
 
     font-size: var(--font-size-xs);
-    font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
 
     width: 30rem;
     height: 2.4rem;
-
-    border: 1px solid var(--color-blue-600);
-    border-radius: 15px;
-
-    cursor: pointer;
-
-    transition: 1s ease;
   }
 }
 
@@ -629,42 +406,8 @@
     margin-bottom: 1rem;
   }
 
-  .containerBarSubTitle {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .barSubTitle {
-    background-color: var(--color-blue-500);
-
-    height: 0.3rem;
-    width: 5.5rem;
-
-    margin-bottom: 0.7rem;
-
-    border-radius: 5px;
-  }
-
   .profession {
     font-size: var(--font-size-smm);
-
-    margin-bottom: 2rem;
-  }
-
-  .containerBarProfession {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .barProfession {
-    background-color: var(--color-blue-300);
-
-    height: 1px;
-    width: 32.7rem;
-
-    margin-bottom: 2rem;
   }
 
   .containerList {
@@ -673,14 +416,8 @@
   }
 
   .list {
-    display: flex;
-    text-align: center;
-    justify-content: left;
-    flex-direction: row;
-
     font-size: var(--font-size-sm);
     font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
 
     margin: 0 0 2rem 0.2rem;
 
@@ -688,78 +425,20 @@
   }
 
   .icon {
-    color: var(--color-blue-500);
     width: 2rem;
     height: 2rem;
   }
 
-  .containerOptionsTechnologies {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-
-    gap: 1.2rem;
-  }
-
   .titleTechnologies {
-    display: flex;
-    text-align: center;
-    align-items: center;
-    justify-content: left;
-
-    font-size: var(--font-size-xs);
-    font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
-
     margin: 0 0 2rem 0rem;
 
     gap: 10px;
 
     white-space: nowrap;
   }
-  .containerBarTechnologies {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .barTechnologies {
-    background-color: var(--color-blue-300);
-
-    height: 1px;
-    width: 32.7rem;
-
-    margin-bottom: 2rem;
-  }
-
-  .containerButton {
-    display: flex;
-    text-align: center;
-    justify-content: center;
-  }
 
   .button {
-    background: linear-gradient(
-      to right,
-      var(--color-blue-500),
-      var(--color-blue-600)
-    );
-
-    color: var(--color-blue-800);
-
-    font-size: var(--font-size-xs);
-    font-family: var(--font-inter), sans-serif;
-    font-weight: 600;
-
     width: 30rem;
     height: 3rem;
-
-    border: 1px solid var(--color-blue-600);
-    border-radius: 15px;
-
-    cursor: pointer;
-
-    transition: 1s ease;
   }
 }
