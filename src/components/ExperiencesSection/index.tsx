@@ -1,5 +1,6 @@
 import styles from "./styles.module.css";
-import ExperienceContainer from "./../ExperienceContainer/index";
+
+import { ExperienceContainer } from "../ExperienceContainer";
 
 export default function ExperiencesSection() {
   return (
