@@ -8,7 +8,7 @@ interface Props {
   isLast?: boolean;
 }
 
-export function ExperienceListItem({
+export function Experience({
   title,
   company,
   date,

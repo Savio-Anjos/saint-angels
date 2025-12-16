@@ -1,7 +1,7 @@
 import styles from "./styles.module.css";
-import ExperienceItem from "../ExperienceItem";
+import ExperienceContainer from "./../ExperienceContainer/index";
 
-export default function Experiences() {
+export default function ExperiencesSection() {
   return (
     <main className={styles.container}>
       <div className={styles.containerTitle}>
@@ -10,7 +10,7 @@ export default function Experiences() {
 
       <section className={styles.component}>
         <section className={styles.content}>
-          <ExperienceItem
+          <ExperienceContainer
             list={{
               title: "Desenvolvedor Full-Stack",
               company: "Freelance",
@@ -24,7 +24,7 @@ export default function Experiences() {
             }}
           />
 
-          <ExperienceItem
+          <ExperienceContainer
             list={{
               title: "Desenvolvedor Front-End",
               company: "H1 Software House",
@@ -38,7 +38,7 @@ export default function Experiences() {
             }}
           />
 
-          <ExperienceItem
+          <ExperienceContainer
             list={{
               title: "Desenvolvedor Full-Stack",
               company: "Elasticmind",
@@ -53,7 +53,7 @@ export default function Experiences() {
             isLast
           />
 
-          <ExperienceItem
+          <ExperienceContainer
             list={{
               title: "Desenvolvedor Full-stack Pleno ",
               company: "Saludii",

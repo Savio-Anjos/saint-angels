@@ -4,15 +4,14 @@ import SideBar from "@/components/SideBar";
 import Description from "@/components/Description";
 import AboutMe from "@/components/AboutMe";
 import MySkills from "@/components/MySkills";
-import Experiences from "@/components/Experiences";
 
 import { Training } from "@/components/Training";
 import { PortfolioSlider } from "@/components/PortfolioSlider";
-import { CertifiedSliders } from "@/components/CertifiedSliders";
+
 import ContactPortfolio from "@/components/ContactPortfolio";
 import FooterPortfolio from "@/components/FooterPortfolio";
-
-import skillIcon from "@/../public/javaScript.svg";
+import ExperiencesSection from "@/components/ExperiencesSection";
+import { CertifiedSection } from "@/components/CertifiedSection";
 
 export default function Portfolio() {
   return (
@@ -31,7 +30,7 @@ export default function Portfolio() {
         </section>
 
         <section id="experiences">
-          <Experiences />
+          <ExperiencesSection />
         </section>
 
         <section id="portfolio">
@@ -43,7 +42,7 @@ export default function Portfolio() {
         </section>
 
         <section id="certified">
-          <CertifiedSliders />
+          <CertifiedSection />
         </section>
 
         <section id="contact">

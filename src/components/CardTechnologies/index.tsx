@@ -5,7 +5,7 @@ interface Props {
   technologies: string[];
 }
 
-export function ExperienceCardItem({ title, technologies }: Props) {
+export function CardTechnologies({ title, technologies }: Props) {
   return (
     <div className={styles.cardTechnologies}>
       <div className={styles.containerTitleCard}>
