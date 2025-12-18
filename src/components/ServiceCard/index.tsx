@@ -19,7 +19,7 @@ export function ServiceCard({
         <Image className={styles.bar} src={bar} alt="image-logo" priority />
       </div>
 
-      <Icon className={styles.icon} />
+      <div className={styles.icon}></div>
 
       <div className={styles.subTitle}>
         <h2>{title}</h2>
