@@ -1,7 +1,9 @@
+/* ================= CONTAINER ================= */
 .container {
   background-color: var(--color-blue-850);
-  min-height: 100vh;
   opacity: 0.9;
+  width: 100%;
+  min-height: 100vh;
 }
 
 /* ================= TITLE ================= */
@@ -12,13 +14,17 @@
   font-weight: 600;
 }
 
-/* ================= SLIDER ================= */
+/* ================= SLIDER CONTAINER ================= */
 .sliderContainer {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
-  padding: 3rem 1rem;
+
+  gap: 2rem;
+  padding: 3rem 2rem;
+
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* ================= ARROWS ================= */
@@ -26,36 +32,48 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  z-index: 20;
-  flex-shrink: 0; /* 🔥 setas nunca somem */
+
+  flex: 0 0 3.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   transition: transform 0.3s;
 }
 
 .arrowBtn:hover {
-  transform: scale(1.2);
+  transform: scale(1.15);
 }
 
 /* ================= CARD ================= */
 .cardWrapper {
   position: relative;
-  flex: 1;
+
+  width: 100%;
   max-width: 80rem;
-  height: 45rem;
+  margin: 0 auto;
+
   border-radius: 1.5rem;
   overflow: hidden;
+
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+
+  display: flex;
+  flex-direction: column;
 }
 
 /* ================= SWIPER ================= */
 .swiper {
   width: 100% !important;
-  height: 100% !important;
 }
 
+/* ================= IMAGE ================= */
 .imageContainer {
   position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9; /* 🔴 ESSENCIAL */
+  overflow: hidden;
 }
 
 .image {
@@ -69,23 +87,24 @@
   position: absolute;
   inset: 0;
   z-index: 10;
+
+  display: flex;
+  flex-direction: column;
   pointer-events: none;
 }
 
 /* ================= SIDE BANNER ================= */
 .sideBanner {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 22rem;
   background-color: rgba(10, 30, 60, 0.97);
   backdrop-filter: blur(8px);
+
   display: flex;
   flex-direction: column;
   padding: 3rem 2rem;
+
   color: white;
   text-align: center;
+
   pointer-events: auto;
 }
 
@@ -105,17 +124,15 @@
   margin-bottom: 1.5rem;
   white-space: pre-line;
   overflow-y: auto;
-  padding-right: 0.5rem;
 }
 
-/* ================= BUTTON (RESTAURADO) ================= */
 .buttonContainer {
   margin-bottom: 3rem;
 }
 
 .button {
   background-color: var(--color-blue-500);
-  color: #0a1a2f;
+  color: #0a1e2f;
   font-weight: 600;
   padding: 1rem 2.5rem;
   border-radius: 8px;
@@ -130,19 +147,20 @@
   box-shadow: 0 10px 25px rgba(39, 231, 236, 0.4);
 }
 
-/* ================= FOOTER (RESTAURADO) ================= */
+/* ================= FOOTER (BACKGROUND RESTAURADO) ================= */
 .cardFooter {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
   height: 3rem;
-  background-color: rgba(10, 30, 60, 0.98);
+  background: linear-gradient(
+    to right,
+    rgba(10, 30, 60, 0.98),
+    rgba(15, 45, 85, 0.98)
+  );
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   color: white;
-  font-size: 1rem;
   z-index: 15;
 }
 
@@ -160,88 +178,112 @@
   border-radius: 50%;
 }
 
-/* ================================================= */
-/* ================= MOBILE ======================== */
-/* ================================================= */
-
-@media (min-width: 320px) and (max-width: 463px) {
+@media (min-width: 320px) and (max-width: 460px) {
   .cardFooterText {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-weight: 600;
+    gap: 0.5rem;
+
     font-size: var(--font-size-lgs);
   }
 }
 
-@media (min-width: 320px) and (max-width: 500px) {
-  /* card encolhe pra caber setas */
-  .cardWrapper {
-    max-width: calc(100% - 7rem); /* 🔥 espaço garantido pras setas */
-    height: auto;
-  }
-
-  .swiper {
-    height: 22rem !important;
-  }
-
-  /* banner sai do overlay */
-  .overlay {
-    position: static;
-    pointer-events: auto;
-  }
-
-  .sideBanner {
-    position: static;
-    width: 100%;
-    padding: 2.5rem 2rem;
-  }
-
-  /* footer entra no fluxo */
-  .cardFooter {
-    position: static;
-    height: 3rem;
-    font-size: var(--font-size-ssm);
-  }
-
+@media (min-width: 460px) and (max-width: 650px) {
   .cardFooterText {
-    display: flex;
-    align-items: center;
     gap: 0.5rem;
-    font-weight: 600;
+
+    font-size: var(--font-size-mdd);
   }
 }
 
-@media (min-width: 500px) and (max-width: 900px) {
-  /* card encolhe pra caber setas */
+@media (min-width: 650px) and (max-width: 900px) {
+  .cardFooterText {
+    gap: 0.5rem;
+
+    font-size: var(--font-size-ssm);
+  }
+}
+
+@media (max-width: 899px) {
+  .sliderContainer {
+    justify-content: space-between;
+    padding: 3rem 1rem;
+  }
+
   .cardWrapper {
-    max-width: calc(100% - 7rem); /* 🔥 espaço garantido pras setas */
-    height: auto;
+    max-width: calc(100% - 7rem);
   }
 
-  .swiper {
-    height: 22rem !important;
+  .containerTitle {
+    font-size: var(--font-size-xss);
+  }
+}
+
+/* ================================================= */
+/* 900px → 1770px */
+@media (min-width: 900px) and (max-width: 1770px) {
+  .sliderContainer {
+    justify-content: space-between;
   }
 
-  /* banner sai do overlay */
+  .cardWrapper {
+    margin: 0 auto;
+  }
+
+  .containerTitle {
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1200px) {
+  .cardFooterText {
+    gap: 1rem;
+
+    font-size: var(--font-size-xxxs);
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1770px) {
+  .cardFooterText {
+    gap: 1rem;
+
+    font-size: var(--font-size-xxs);
+  }
+}
+
+/* ================================================= */
+/* BANNER ABAIXO DO CARD — ≤1770px */
+@media (max-width: 1770px) {
   .overlay {
     position: static;
     pointer-events: auto;
+    width: 100%;
+  }
+}
+
+/* ================================================= */
+/* LAYOUT LATERAL — ≥1771px */
+@media (min-width: 1771px) {
+  .cardWrapper {
+    height: 45rem;
+  }
+
+  .overlay {
+    position: absolute;
+    flex-direction: row;
+    justify-content: flex-end;
   }
 
   .sideBanner {
-    position: static;
-    width: 100%;
-    padding: 2.5rem 2rem;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 22rem;
   }
 
-  /* footer entra no fluxo */
   .cardFooter {
-    position: static;
-    height: 3rem;
-  }
-
-  .cardFooterText {
-    gap: 0.5rem;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
   }
 }

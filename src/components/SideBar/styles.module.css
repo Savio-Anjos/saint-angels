@@ -2,6 +2,7 @@
   display: flex;
 }
 
+/* ================= SIDEBAR ================= */
 .container {
   background: linear-gradient(
     to left,
@@ -136,12 +137,14 @@
   height: 10rem;
 }
 
+/* ================= PAGE (CORRIGIDO) ================= */
 .page {
-  width: 100%;
+  width: calc(100% - 25rem); /* 🔴 CORREÇÃO REAL */
   margin-left: 25rem;
-  transition: margin-left 0.3s ease;
+  transition: margin-left 0.3s ease, width 0.3s ease;
 }
 
+/* ================= MOBILE ================= */
 @media (max-width: 900px) {
   .container {
     width: 17rem;
@@ -152,7 +155,6 @@
     transform: translateX(100%);
 
     opacity: 1.2;
-
     border-radius: 3px;
   }
 
@@ -161,6 +163,7 @@
   }
 
   .page {
+    width: 100%;
     margin-left: 0;
   }
 
@@ -201,6 +204,7 @@
   }
 }
 
+/* ================= SCROLL ================= */
 :global(*) {
   scrollbar-width: none;
 }

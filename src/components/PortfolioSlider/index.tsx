@@ -1,5 +1,4 @@
 "use client";
-
 import { useRef, useState } from "react";
 import styles from "./styles.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -22,9 +21,7 @@ const titles = ["ComposiSound", "MusicAI", "SoundShare"];
 
 const texts = [
   "Site oficial que apresenta o universo musical do compositor Eliel Anjos. Reúne suas principais obras, influências, processo criativo e experimentações sonoras em uma experiência visual imersiva, moderna e totalmente responsiva.",
-
   "Plataforma de inteligência artificial para composição musical. Gera trilhas sonoras originais em segundos com base em estilo, emoção e duração desejada. Ideal para vídeos, jogos e produções audiovisuais.",
-
   "Rede colaborativa para músicos, produtores e compositores. Permite compartilhar projetos em andamento, trocar feedback em tempo real, colaborar remotamente e descobrir novos talentos ao redor do mundo.",
 ];
 
@@ -82,7 +79,6 @@ export function PortfolioSlider() {
             <div className={styles.sideBanner}>
               <h2 className={styles.dynamicTitle}>{titles[textIndex]}</h2>
               <p className={styles.bannerText}>{texts[textIndex]}</p>
-
               <div className={styles.buttonContainer}>
                 <button className={styles.button}>Ver mais do projeto</button>
               </div>
@@ -102,7 +98,10 @@ export function PortfolioSlider() {
           </div>
         </div>
 
-        <button className={styles.arrowBtn} onClick={handleNext}>
+        <button
+          className={`${styles.arrowBtn} ${styles.arrowBtnRight}`}
+          onClick={handleNext}
+        >
           <ChevronRight size={48} color="#27e7ec" strokeWidth={1.5} />
         </button>
       </div>
