@@ -2,14 +2,19 @@
 
 import styles from "./styles.module.css";
 
-interface TechCardProps {
+export interface TechCardProps {
   label: string;
-  bg: string;
-  color: string;
-  border: string;
+  bg?: string;
+  color?: string;
+  border?: string;
 }
 
-export default function TechCard({ label, bg, color, border }: TechCardProps) {
+export function TechCard({
+  label,
+  bg = "var(--color-blue-650)",
+  color = "var(--color-blue-600)",
+  border = "var(--color-blue-500)",
+}: TechCardProps) {
   return (
     <p
       className={styles.coreTechnologies}

@@ -1,7 +1,9 @@
+"use client";
+
 import styles from "./styles.module.css";
 
 import skillIcon from "@/../public/javaScript.svg";
-import CardMySkills from "./../CardMySkills/index";
+import CardMySkills from "../CardMySkills";
 
 export default function MySkills() {
   const skills = Array.from({ length: 10 });

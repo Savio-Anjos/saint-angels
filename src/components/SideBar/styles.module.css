@@ -2,7 +2,6 @@
   display: flex;
 }
 
-/* ================= SIDEBAR ================= */
 .container {
   background: linear-gradient(
     to left,
@@ -137,14 +136,12 @@
   height: 10rem;
 }
 
-/* ================= PAGE (CORRIGIDO) ================= */
 .page {
   width: calc(100% - 25rem); /* 🔴 CORREÇÃO REAL */
   margin-left: 25rem;
   transition: margin-left 0.3s ease, width 0.3s ease;
 }
 
-/* ================= MOBILE ================= */
 @media (max-width: 900px) {
   .container {
     width: 17rem;
@@ -204,7 +201,6 @@
   }
 }
 
-/* ================= SCROLL ================= */
 :global(*) {
   scrollbar-width: none;
 }

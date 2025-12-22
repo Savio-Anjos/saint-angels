@@ -1,142 +1,81 @@
 .container {
   background-color: var(--color-blue-850);
+  width: 100%;
 }
 
+/* ================= TITLE ================= */
 .containerTitle {
   font-size: var(--font-size-sm);
   font-family: var(--font-inter), sans-serif;
   font-weight: 600;
-
-  margin: 0 0 1.5rem 4rem;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
 }
 
+/* ================= WRAPPER CENTRAL ================= */
 .component {
   display: flex;
-  align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
 .content {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 27px;
+
+  width: 100%;
+  max-width: 90rem;
+  padding: 0 2rem;
 }
 
-@media (min-width: 320px) and (max-width: 500px) {
+/* ================= RESPONSIVO ================= */
+@media (max-width: 500px) {
   .content {
-    display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
   }
 
   .containerTitle {
-    margin: 0 0 1.5rem 2rem;
-
     font-size: var(--font-size-xs);
-
-    white-space: nowrap;
   }
 }
 
 @media (min-width: 500px) and (max-width: 700px) {
   .content {
-    display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
   }
 
   .containerTitle {
-    margin: 0 0 1.5rem 2rem;
-
     font-size: var(--font-size-smm);
-
-    white-space: nowrap;
   }
 }
+
 @media (min-width: 700px) and (max-width: 900px) {
   .content {
-    display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-  }
-
-  .containerTitle {
-    margin: 0 0 1.5rem 2.5rem;
-
-    font-size: var(--font-size-smm);
-
-    white-space: nowrap;
   }
 }
 
 @media (min-width: 900px) and (max-width: 1200px) {
   .content {
-    display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .containerTitle {
-    margin: 0 0 1.5rem 2.5rem;
-
-    font-size: var(--font-size-smm);
-
-    white-space: nowrap;
-  }
-
-  .component {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-right: 25rem;
+    gap: 12px;
   }
 }
 
 @media (min-width: 1200px) and (max-width: 1500px) {
   .content {
-    display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .containerTitle {
-    margin: 0 0 1.5rem 2.5rem;
-
-    font-size: var(--font-size-smm);
-
-    white-space: nowrap;
-  }
-
-  .component {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-right: 25rem;
+    gap: 12px;
   }
 }
 
-@media (min-width: 1500px) and (max-width: 1800px) {
+@media (min-width: 1500px) {
   .content {
-    display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-  }
-
-  .containerTitle {
-    margin: 0 0 1.5rem 2.5rem;
-
-    font-size: var(--font-size-smm);
-
-    white-space: nowrap;
-  }
-
-  .component {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-right: 25rem;
+    gap: 14px;
   }
 }
