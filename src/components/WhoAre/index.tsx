@@ -7,7 +7,7 @@ export function WhoAre() {
         <h2>
           Quem somos <span>?</span>
         </h2>
-        <p>
+        <p className={styles.description}>
           <span className={styles.name}>Saint Angels</span> é uma empresa
           inovadora no desenvolvimento de software, dedicada a transformar
           ideias em soluções tecnológicas que impulsionam o futuro. Com foco na
