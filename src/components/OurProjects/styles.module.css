@@ -23,3 +23,9 @@
   font-family: "Instrument Sans", sans-serif;
   font-weight: 500;
 }
+
+@media (min-width: 320px) and (max-width: 500px) {
+  .containerTitle {
+    font-size: var(--font-size-xs);
+  }
+}
