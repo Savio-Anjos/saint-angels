@@ -10,9 +10,9 @@ import styles from "./styles.module.css";
 export function CertifiedCards() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const cards = Array(6).fill({
+  const cards = Array(20).fill({
     platform: "Udemy",
-    title: "Desenvolvimento",
+    title: "Desenvolvimento Web",
     time: "114.5h",
     image: certificado,
   });
@@ -40,7 +40,11 @@ export function CertifiedCards() {
             <div className={styles.slide} key={index}>
               <section className={styles.containerCard}>
                 <div className={styles.containerImage}>
-                  <Image src={card.image} alt="Certificado" />
+                  <Image
+                    src={card.image}
+                    alt="Certificado"
+                    className={styles.image}
+                  />
                 </div>
 
                 <div className={styles.containerPlatformName}>
