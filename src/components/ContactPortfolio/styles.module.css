@@ -143,10 +143,11 @@
 
   margin-bottom: 1rem;
 
-  border: 1px solid var(--color-white-100);
   border-radius: 10px;
 
   cursor: pointer;
+
+  border: 1px solid var(--color-white-100);
 }
 
 .inputMessage {
@@ -155,7 +156,6 @@
   width: 32rem;
   height: 11rem;
 
-  border: 1px solid var(--color-white-100);
   border-radius: 10px;
 
   padding: 0.6rem;
@@ -164,6 +164,8 @@
   text-align: left;
 
   cursor: pointer;
+
+  border: 1px solid var(--color-white-100);
 }
 
 .labelName,
@@ -190,6 +192,11 @@
   font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-size: var(--font-size-xxxs);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
 }
 
 .containerButton {
@@ -228,4 +235,324 @@
   );
 
   scale: 1.1;
+}
+
+@media (min-width: 320px) and (max-width: 500px) {
+  .containerTitle {
+    font-size: var(--font-size-xss);
+
+    flex-wrap: nowrap;
+  }
+
+  .content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 4rem;
+  }
+
+  .containerEmail,
+  .containerPhone {
+    width: 20rem;
+    height: 6rem;
+  }
+
+  .email,
+  .whatsApp {
+    margin: 0.5rem 0 0 2rem;
+
+    gap: 10px;
+  }
+
+  .containerTitleEmail,
+  .containerTitleWhatsApp {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+
+    width: 4rem;
+
+    margin: 0.5rem 0 0 2rem;
+  }
+
+  .cardContact {
+    width: 20rem;
+    height: 37rem;
+
+    margin-bottom: -2rem;
+
+    order: -1;
+  }
+
+  .containerSubTitle {
+    margin: 2rem 0 2rem 1rem;
+  }
+
+  .inputName,
+  .inputEmail {
+    width: 16rem;
+    height: 2.3rem;
+
+    margin-bottom: 1rem;
+  }
+
+  .inputMessage {
+    width: 16rem;
+    height: 8rem;
+
+    cursor: pointer;
+  }
+
+  .containerButton {
+    padding-top: 3rem;
+  }
+
+  .button {
+    width: 16rem;
+    height: 2.5rem;
+
+    font-size: var(--font-size-xxxs);
+  }
+}
+
+@media (min-width: 500px) and (max-width: 900px) {
+  .containerTitle {
+    font-size: var(--font-size-smm);
+
+    flex-wrap: nowrap;
+  }
+
+  .content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 4rem;
+  }
+
+  .containerEmail,
+  .containerPhone {
+    width: 28rem;
+    height: 6rem;
+  }
+
+  .email,
+  .whatsApp {
+    margin: 0.5rem 0 0 2rem;
+
+    gap: 10px;
+  }
+
+  .containerTitleEmail,
+  .containerTitleWhatsApp {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+
+    width: 4rem;
+
+    margin: 0.5rem 0 0 2rem;
+  }
+
+  .cardContact {
+    width: 28rem;
+    height: 37rem;
+
+    margin-bottom: -2rem;
+
+    order: -1;
+  }
+
+  .containerSubTitle {
+    margin: 2rem 0 2rem 1rem;
+  }
+
+  .inputName,
+  .inputEmail {
+    width: 25rem;
+    height: 2.3rem;
+
+    margin-bottom: 1rem;
+  }
+
+  .inputMessage {
+    width: 25rem;
+    height: 8rem;
+
+    cursor: pointer;
+  }
+
+  .containerButton {
+    padding-top: 3rem;
+  }
+
+  .button {
+    width: 25rem;
+    height: 2.5rem;
+
+    font-size: var(--font-size-xxxs);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1200px) {
+  .containerTitle {
+    font-size: var(--font-size-smm);
+
+    flex-wrap: nowrap;
+  }
+
+  .content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 4rem;
+  }
+
+  .containerEmail,
+  .containerPhone {
+    width: 28rem;
+    height: 6rem;
+  }
+
+  .email,
+  .whatsApp {
+    margin: 0.5rem 0 0 2rem;
+
+    gap: 10px;
+  }
+
+  .containerTitleEmail,
+  .containerTitleWhatsApp {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+
+    width: 4rem;
+
+    margin: 0.5rem 0 0 2rem;
+  }
+
+  .cardContact {
+    width: 28rem;
+    height: 37rem;
+
+    margin-bottom: -2rem;
+
+    order: -1;
+  }
+
+  .containerSubTitle {
+    margin: 2rem 0 2rem 1rem;
+  }
+
+  .inputName,
+  .inputEmail {
+    width: 25rem;
+    height: 2.3rem;
+
+    margin-bottom: 1rem;
+  }
+
+  .inputMessage {
+    width: 25rem;
+    height: 8rem;
+
+    cursor: pointer;
+  }
+
+  .containerButton {
+    padding-top: 3rem;
+  }
+
+  .button {
+    width: 25rem;
+    height: 2.5rem;
+
+    font-size: var(--font-size-xxxs);
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1600px) {
+  .containerTitle {
+    font-size: var(--font-size-sm);
+
+    flex-wrap: nowrap;
+  }
+
+  .content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: 4rem;
+  }
+
+  .containerEmail,
+  .containerPhone {
+    width: 37rem;
+    height: 6rem;
+  }
+
+  .email,
+  .whatsApp {
+    margin: 0.5rem 0 0 2rem;
+
+    gap: 10px;
+  }
+
+  .containerTitleEmail,
+  .containerTitleWhatsApp {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+
+    width: 4rem;
+
+    margin: 0.5rem 0 0 2rem;
+  }
+
+  .cardContact {
+    width: 37rem;
+    height: 37rem;
+
+    margin-bottom: -2rem;
+
+    order: -1;
+  }
+
+  .containerSubTitle {
+    margin: 2rem 0 2rem 1rem;
+  }
+
+  .inputName,
+  .inputEmail {
+    width: 33rem;
+    height: 2.3rem;
+
+    margin-bottom: 1rem;
+  }
+
+  .inputMessage {
+    width: 33rem;
+    height: 10rem;
+
+    cursor: pointer;
+  }
+
+  .containerButton {
+    padding-top: 3rem;
+  }
+
+  .button {
+    width: 33rem;
+    height: 2.6rem;
+
+    font-size: var(--font-size-xxxs);
+  }
 }
