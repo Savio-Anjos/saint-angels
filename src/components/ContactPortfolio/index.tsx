@@ -1,23 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
-
 import { Mail, Phone, Instagram, Linkedin, GitHub } from "react-feather";
+import { useScreenWidth } from "@/Hook/hook";
 
 export default function ContactPortfolio() {
-  const [isWideScreen, setIsWideScreen] = useState(false);
-
-  useEffect(() => {
-    const checkScreen = () => {
-      setIsWideScreen(window.innerWidth >= 1600);
-    };
-
-    checkScreen();
-    window.addEventListener("resize", checkScreen);
-
-    return () => window.removeEventListener("resize", checkScreen);
-  }, []);
+  const isWideScreen = useScreenWidth(1600);
 
   return (
     <main className={styles.container}>
@@ -56,10 +44,31 @@ export default function ContactPortfolio() {
           {isWideScreen && (
             <div className={styles.socialMedia}>
               <h3 className={styles.titleSocial}>Minhas Redes</h3>
+
               <div className={styles.containerSocial}>
-                <GitHub className={styles.social} />
-                <Linkedin className={styles.social} />
-                <Instagram className={styles.social} />
+                <a
+                  href="https://github.com/Savio-Anjos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GitHub className={styles.social} />
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/savio-anjos/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Linkedin className={styles.social} />
+                </a>
+
+                <a
+                  href="https://www.instagram.com/savioanjos.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Instagram className={styles.social} />
+                </a>
               </div>
             </div>
           )}
@@ -94,7 +103,7 @@ export default function ContactPortfolio() {
               <textarea
                 className={styles.inputMessage}
                 placeholder="Escreva sua mensagem aqui..."
-              ></textarea>
+              />
             </div>
 
             <div className={styles.containerButton}>

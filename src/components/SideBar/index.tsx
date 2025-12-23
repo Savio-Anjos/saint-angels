@@ -1,8 +1,9 @@
 "use client";
 
-import { ReactNode, useEffect, useState, useRef } from "react";
+import { ReactNode, useEffect, useState, useRef, useCallback } from "react";
 import styles from "./styles.module.css";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
 import fotoSavio from "@/../public/ProfileImages/savio-anjos.jpeg";
@@ -27,6 +28,7 @@ interface SideBarProps {
 }
 
 export default function SideBar({ children }: SideBarProps) {
+  const router = useRouter(); // ✅ router
   const [activeSection, setActiveSection] = useState("description");
   const [isMobile, setIsMobile] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -60,13 +62,25 @@ export default function SideBar({ children }: SideBarProps) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isMobile, isOpen]);
 
-  const scrollToSection = (id: string) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-      if (isMobile) setIsOpen(false);
-    }
-  };
+  const scrollToSection = useCallback(
+    (id: string, offset: number = -120) => {
+      const section = document.getElementById(id);
+
+      if (section) {
+        const topPos =
+          section.getBoundingClientRect().top + window.pageYOffset + offset;
+
+        window.scrollTo({
+          top: topPos,
+          behavior: "smooth",
+        });
+
+        setActiveSection(id);
+        if (isMobile) setIsOpen(false);
+      }
+    },
+    [isMobile]
+  );
 
   return (
     <div className={styles.wrapper}>
@@ -105,15 +119,32 @@ export default function SideBar({ children }: SideBarProps) {
             </div>
 
             <div className={styles.containerSocialMedia}>
-              <div className={styles.socialMedia}>
+              <a
+                href="https://www.instagram.com/savioanjos.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.socialMedia}
+              >
                 <Instagram />
-              </div>
-              <div className={styles.socialMedia}>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/savio-anjos/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.socialMedia}
+              >
                 <Linkedin />
-              </div>
-              <div className={styles.socialMedia}>
+              </a>
+
+              <a
+                href="https://github.com/Savio-Anjos"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.socialMedia}
+              >
                 <GitHub />
-              </div>
+              </a>
             </div>
 
             <div className={styles.containerOptions}>
@@ -173,7 +204,11 @@ export default function SideBar({ children }: SideBarProps) {
                 <p className={styles.description}>Contato</p>
               </div>
 
-              <section className={styles.containerLogo}>
+              <section
+                className={styles.containerLogo}
+                onClick={() => router.push("/")}
+                style={{ cursor: "pointer" }}
+              >
                 <Image
                   src={logoSaintAngels}
                   alt="logo"

@@ -38,7 +38,6 @@ export function Header() {
     []
   );
 
-  // 🚫 Não renderiza abaixo de 1050px
   if (!isVisible) return null;
 
   return (

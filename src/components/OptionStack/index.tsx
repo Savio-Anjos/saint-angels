@@ -32,7 +32,6 @@ export function OptionStack({ stacks = [], only }: OptionStackProps) {
       <div className={localStyles.containerOpition}>
         {stacksToRender.map((stack) => (
           <div key={stack.id} className={localStyles.stackItem}>
-            {/* HEADER */}
             <div
               className={`
                 ${localStyles.header}
@@ -56,7 +55,6 @@ export function OptionStack({ stacks = [], only }: OptionStackProps) {
               />
             </div>
 
-            {/* DESCRIÇÃO */}
             <div
               className={`
                 ${localStyles.description}

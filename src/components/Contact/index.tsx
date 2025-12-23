@@ -1,9 +1,13 @@
+"use client";
+
 import styles from "./styles.module.css";
 import Image from "next/image";
-
 import globo from "@/../public/globo.svg";
+import { useScreenWidth } from "@/Hook/hook";
 
 export function Contact() {
+  const showGlobo = useScreenWidth(1100);
+
   return (
     <div className={styles.container}>
       <div className={styles.containerTitle}>
@@ -11,19 +15,19 @@ export function Contact() {
       </div>
 
       <div className={styles.content}>
-        <section className={styles.globo}>
-          <Image
-            className={styles.imageGlobo}
-            src={globo}
-            alt="globo"
-            priority
-            fill
-            unoptimized
-            style={{
-              objectFit: "cover",
-            }}
-          />
-        </section>
+        {showGlobo && (
+          <section className={styles.globo}>
+            <Image
+              className={styles.imageGlobo}
+              src={globo}
+              alt="globo"
+              priority
+              fill
+              unoptimized
+              style={{ objectFit: "cover" }}
+            />
+          </section>
+        )}
 
         <section className={styles.contactContainer}>
           <div className={styles.contact}>

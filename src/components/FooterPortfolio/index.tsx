@@ -1,9 +1,7 @@
 "use client";
 
 import styles from "./styles.module.css";
-
 import { Instagram, Linkedin, GitHub } from "react-feather";
-
 import Image from "next/image";
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
 
@@ -12,9 +10,29 @@ export default function FooterPortfolio() {
     <main className={styles.container}>
       <div className={styles.containerIcon}>
         <div className={styles.subContainerIcon}>
-          <Instagram className={styles.icon} />
-          <Linkedin className={styles.icon} />
-          <GitHub className={styles.icon} />
+          <a
+            href="https://www.instagram.com/savioanjos.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Instagram className={styles.icon} />
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/savio-anjos/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Linkedin className={styles.icon} />
+          </a>
+
+          <a
+            href="https://github.com/Savio-Anjos"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GitHub className={styles.icon} />
+          </a>
         </div>
       </div>
 
