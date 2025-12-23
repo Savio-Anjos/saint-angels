@@ -1,4 +1,3 @@
-/* ================= CONTAINER ================= */
 .container {
   background-color: var(--color-blue-850);
   opacity: 0.9;
@@ -6,7 +5,6 @@
   min-height: 100vh;
 }
 
-/* ================= TITLE ================= */
 .containerTitle {
   padding-top: 4rem;
   text-align: center;
@@ -14,7 +12,7 @@
   font-weight: 600;
 }
 
-/* ================= SLIDER CONTAINER ================= */
+/* ================= SLIDER ================= */
 .sliderContainer {
   display: flex;
   align-items: center;
@@ -27,7 +25,6 @@
   box-sizing: border-box;
 }
 
-/* ================= ARROWS ================= */
 .arrowBtn {
   background: transparent;
   border: none;
@@ -63,16 +60,14 @@
   flex-direction: column;
 }
 
-/* ================= SWIPER ================= */
 .swiper {
   width: 100% !important;
 }
 
-/* ================= IMAGE ================= */
 .imageContainer {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9; /* 🔴 ESSENCIAL */
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
@@ -93,7 +88,6 @@
   pointer-events: none;
 }
 
-/* ================= SIDE BANNER ================= */
 .sideBanner {
   background-color: rgba(10, 30, 60, 0.97);
   backdrop-filter: blur(8px);
@@ -126,7 +120,11 @@
   overflow-y: auto;
 }
 
+/* ================= BOTÃO ================= */
 .buttonContainer {
+  display: flex;
+  justify-content: center; /* <<< CENTRALIZA O BOTÃO */
+  align-items: center;
   margin-bottom: 3rem;
 }
 
@@ -147,7 +145,7 @@
   box-shadow: 0 10px 25px rgba(39, 231, 236, 0.4);
 }
 
-/* ================= FOOTER (BACKGROUND RESTAURADO) ================= */
+/* ================= FOOTER DO CARD ================= */
 .cardFooter {
   height: 3rem;
   background: linear-gradient(
@@ -178,26 +176,68 @@
   border-radius: 50%;
 }
 
+/* ================= MOBILE ================= */
 @media (min-width: 320px) and (max-width: 460px) {
+  .dynamicTitle {
+    font-size: var(--font-size-ssm);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
   .cardFooterText {
     gap: 0.5rem;
+    font-size: 4px;
+  }
 
-    font-size: var(--font-size-lgs);
+  .bannerText {
+    font-size: var(--font-size-mdd);
+  }
+
+  .button {
+    width: 9rem;
+    height: 2rem;
+    font-size: var(--font-size-mddd);
+    white-space: nowrap;
+    padding: 0;
   }
 }
 
 @media (min-width: 460px) and (max-width: 650px) {
+  .dynamicTitle {
+    font-size: var(--font-size-xxxs);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
   .cardFooterText {
     gap: 0.5rem;
-
     font-size: var(--font-size-mdd);
+  }
+
+  .bannerText {
+    font-size: var(--font-size-ssm);
+  }
+
+  .button {
+    width: 9rem;
+    height: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-mdd);
+    white-space: nowrap;
   }
 }
 
 @media (min-width: 650px) and (max-width: 900px) {
   .cardFooterText {
     gap: 0.5rem;
-
     font-size: var(--font-size-ssm);
   }
 }
@@ -217,8 +257,7 @@
   }
 }
 
-/* ================================================= */
-/* 900px → 1770px */
+/* ================= 900px → 1770px ================= */
 @media (min-width: 900px) and (max-width: 1770px) {
   .sliderContainer {
     justify-content: space-between;
@@ -236,7 +275,6 @@
 @media (min-width: 900px) and (max-width: 1200px) {
   .cardFooterText {
     gap: 1rem;
-
     font-size: var(--font-size-xxxs);
   }
 }
@@ -244,13 +282,11 @@
 @media (min-width: 1400px) and (max-width: 1770px) {
   .cardFooterText {
     gap: 1rem;
-
     font-size: var(--font-size-xxs);
   }
 }
 
-/* ================================================= */
-/* BANNER ABAIXO DO CARD — ≤1770px */
+/* ================= BANNER ABAIXO DO CARD ================= */
 @media (max-width: 1770px) {
   .overlay {
     position: static;
@@ -259,8 +295,6 @@
   }
 }
 
-/* ================================================= */
-/* LAYOUT LATERAL — ≥1771px */
 @media (min-width: 1771px) {
   .cardWrapper {
     height: 45rem;
