@@ -1,15 +1,26 @@
 "use client";
 
 import styles from "./styles.module.css";
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
-
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 export function Header() {
   const router = useRouter();
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const checkWidth = () => {
+      setIsVisible(window.innerWidth >= 1050);
+    };
+
+    checkWidth(); // verifica ao carregar
+    window.addEventListener("resize", checkWidth);
+
+    return () => window.removeEventListener("resize", checkWidth);
+  }, []);
 
   const scrollToSection = useCallback(
     (sectionId: string, offset: number = -120) => {
@@ -17,6 +28,7 @@ export function Header() {
       if (element) {
         const topPos =
           element.getBoundingClientRect().top + window.pageYOffset + offset;
+
         window.scrollTo({
           top: topPos,
           behavior: "smooth",
@@ -25,6 +37,9 @@ export function Header() {
     },
     []
   );
+
+  // 🚫 Não renderiza abaixo de 1050px
+  if (!isVisible) return null;
 
   return (
     <div className={styles.container}>
@@ -36,14 +51,18 @@ export function Header() {
           >
             <p>Sobre</p>
           </div>
+
           <div className={styles.bluePoint}></div>
+
           <div
             className={styles.navItem}
             onClick={() => scrollToSection("projetos")}
           >
             <p>Projetos</p>
           </div>
+
           <div className={styles.bluePoint}></div>
+
           <div
             className={styles.navItem}
             onClick={() => scrollToSection("servicos")}
@@ -61,7 +80,6 @@ export function Header() {
               alt="image-logo"
               priority
             />
-
             <p className={styles.saintAngels}>SAINT ANGELS</p>
           </div>
 
@@ -71,14 +89,18 @@ export function Header() {
           >
             <p>Tecnologias</p>
           </div>
+
           <div className={styles.bluePoint}></div>
+
           <div
             className={styles.navItem}
             onClick={() => scrollToSection("contato")}
           >
             <p>Contato</p>
           </div>
+
           <div className={styles.bluePoint}></div>
+
           <div
             className={styles.navItem}
             onClick={() => scrollToSection("colaboradores")}

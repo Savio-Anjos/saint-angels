@@ -1,15 +1,33 @@
-import { useCallback } from "react";
-import { Header } from "../Header";
+"use client";
 
+import { useCallback, useEffect, useState } from "react";
+import { Header } from "../Header";
+import Image from "next/image";
+
+import logoSaintAngels from "@/../public/logo-saintangels.svg";
 import styles from "./styles.module.css";
 
 export function Hero() {
+  const [showLogo, setShowLogo] = useState(false);
+
+  useEffect(() => {
+    const checkWidth = () => {
+      setShowLogo(window.innerWidth <= 1050);
+    };
+
+    checkWidth(); // verifica ao carregar
+    window.addEventListener("resize", checkWidth);
+
+    return () => window.removeEventListener("resize", checkWidth);
+  }, []);
+
   const scrollToSection = useCallback(
     (sectionId: string, offset: number = -120) => {
       const element = document.getElementById(sectionId);
       if (element) {
         const topPos =
           element.getBoundingClientRect().top + window.pageYOffset + offset;
+
         window.scrollTo({
           top: topPos,
           behavior: "smooth",
@@ -18,27 +36,45 @@ export function Hero() {
     },
     []
   );
+
   return (
     <div className={styles.container}>
       <Header />
 
+      {/* ✅ Logo só aparece ATÉ 1050px */}
+      {showLogo && (
+        <div className={styles.containerLogo}>
+          <Image
+            className={styles.logo}
+            src={logoSaintAngels}
+            alt="image-logo"
+            priority
+          />
+        </div>
+      )}
+
       <section className={styles.content}>
         <div className={styles.feature}></div>
+
         <div className={styles.mainMessage}>
           <h1>Desenvolvimento de Software</h1>
         </div>
+
         <div className={styles.subMessage}>
           <h2 className={styles.subTitle}>
-            ESCREVENDO O <span className={styles.future}>FUTURO</span> A <br />{" "}
+            ESCREVENDO O <span className={styles.future}>FUTURO</span> A <br />
           </h2>
           <h2>CADA LINHA</h2>
         </div>
-        <button
-          className={styles.button}
-          onClick={() => scrollToSection("contato")}
-        >
-          Fale conosco
-        </button>
+
+        <div className={styles.containerButton}>
+          <button
+            className={styles.button}
+            onClick={() => scrollToSection("contato")}
+          >
+            Fale conosco
+          </button>
+        </div>
       </section>
     </div>
   );
