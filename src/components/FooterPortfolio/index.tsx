@@ -10,7 +10,6 @@ import logoSaintAngels from "@/../public/logo-saintangels.svg";
 export default function FooterPortfolio() {
   return (
     <main className={styles.container}>
-      {/* Ícones canto superior direito */}
       <div className={styles.containerIcon}>
         <div className={styles.subContainerIcon}>
           <Instagram className={styles.icon} />
@@ -19,7 +18,6 @@ export default function FooterPortfolio() {
         </div>
       </div>
 
-      {/* Título no centro */}
       <div className={styles.content}>
         <div className={styles.containerTitle}>
           <h2 className={styles.title}>Sávio Anjos</h2>
@@ -29,7 +27,6 @@ export default function FooterPortfolio() {
         </div>
       </div>
 
-      {/* Logo canto inferior esquerdo */}
       <div className={styles.containerLogo}>
         <Image
           className={styles.logo}
