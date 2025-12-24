@@ -6,7 +6,7 @@ import { ArrowLeftCircle, ArrowRightCircle, ExternalLink } from "react-feather";
 import styles from "./styles.module.css";
 import certificado from "@/../public/certificado.svg";
 
-export function CertifiedCards() {
+export function CertifiedSliders() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(2);
 
@@ -19,7 +19,12 @@ export function CertifiedCards() {
 
   useEffect(() => {
     const update = () => {
-      setCardsPerView(window.innerWidth < 1200 ? 1 : 2);
+      const w = window.innerWidth;
+
+      if (w < 1450) setCardsPerView(1);
+      else if (w < 2300) setCardsPerView(2);
+      else setCardsPerView(3);
+
       setCurrentIndex(0);
     };
 

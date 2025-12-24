@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { Shuffle } from "react-feather";
 import styles from "./styles.module.css";
-import { CertifiedCards } from "../CertifiedCards";
+import { CertifiedSliders } from "../CertifiedSliders";
 import { CertifiedList } from "../CertifiedList";
 
 export function CertifiedSwitcher() {
@@ -30,7 +30,7 @@ export function CertifiedSwitcher() {
         <div
           className={viewMode === "cards" ? styles.fadeWrapper : styles.hidden}
         >
-          {viewMode === "cards" && <CertifiedCards />}
+          {viewMode === "cards" && <CertifiedSliders />}
         </div>
 
         <div
