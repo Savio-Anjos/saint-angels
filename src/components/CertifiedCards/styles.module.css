@@ -1,76 +1,94 @@
-.sliderWrapper {
+.sliderContainer {
   position: relative;
   width: 100%;
-  max-width: 73rem;
-  overflow: hidden;
+  max-width: 100rem;
+  margin: 0 auto;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
-.slider {
+.sliderWrapper {
   width: 100%;
+  max-width: 85rem;
   overflow: hidden;
 }
 
 .inner {
   display: flex;
-  transition: transform 0.5s ease;
-  gap: 4rem;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .slide {
+  flex: 0 0 50%;
   display: flex;
   justify-content: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
 }
 
 .leftBtn,
 .rightBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   background: none;
-  color: var(--color-blue-300);
-  font-weight: 300;
   border: none;
+  color: var(--color-blue-300);
   cursor: pointer;
-  padding: 21px;
+  z-index: 10;
+}
+
+.leftBtn svg,
+.rightBtn svg {
+  width: 64px;
+  height: 64px;
 }
 
 .containerCard {
   background-color: var(--color-blue-1050);
   width: 25.3rem;
-  height: 33rem;
+  min-height: 33rem;
   border-radius: 20px;
   opacity: 0.75;
+  display: flex;
+  flex-direction: column;
 }
 
-.containerImage img {
-  width: 25rem;
+.containerImage {
+  width: 100%;
+  height: 14rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
   border-radius: 20px 20px 0 0;
-  margin-bottom: 1rem;
 }
 
 .containerPlatformName {
   color: var(--color-blue-500);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-size: var(--font-size-xs);
   font-weight: 700;
-  width: 5.5rem;
-  height: 2rem;
-  margin: 0 0 1rem 2rem;
+  margin: 1rem 0 1rem 2rem;
   border-radius: 20px;
   border: 1px solid var(--color-blue-300);
+  padding: 0.4rem 1rem;
+  width: fit-content;
 }
 
 .containerSubTitle {
-  margin: 0 0 0.5rem 2rem;
+  margin-left: 2rem;
 }
 
 .subTitle {
   font-size: var(--font-size-sm);
+  color: white;
+  margin-bottom: 0.6rem;
 }
 
 .containerTimer {
-  display: flex;
   margin: 0 0 6rem 2rem;
 }
 
@@ -79,288 +97,135 @@
 }
 
 .containerButton {
+  margin-top: auto;
   display: flex;
   justify-content: center;
+  padding-bottom: 2rem;
 }
 
 .button {
   background-color: var(--color-blue-700);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 18rem;
   height: 3rem;
-  font-size: var(--font-size-xs);
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 500;
-  gap: 2rem;
   border-radius: 10px;
   border: none;
   cursor: pointer;
-  transition: 0.6s;
+  transition: 0.3s;
 }
 
 .button:hover {
-  scale: 1.1;
+  transform: scale(1.1);
 }
 
-@media (min-width: 320px) and (max-width: 500px) {
-  .sliderWrapper {
-    width: 100%;
-    max-width: 29rem;
+@media (min-width: 1201px) and (max-width: 1549px) {
+  .leftBtn {
+    left: -60px;
+  }
+  .rightBtn {
+    right: -60px;
+  }
+}
+
+@media (min-width: 1550px) {
+  .leftBtn {
+    left: -120px;
+  }
+  .rightBtn {
+    right: -120px;
+  }
+}
+
+/* 🔑 1 CARD — 701px até 1450px */
+@media (min-width: 701px) and (max-width: 1450px) {
+  .slide {
+    flex: 0 0 100%;
   }
 
-  .slider {
-    width: 100%;
-    overflow: hidden;
+  .leftBtn {
+    left: 10px;
+  }
+
+  .rightBtn {
+    right: 10px;
+  }
+}
+
+@media (min-width: 2300px) {
+  .slide {
+    flex: 0 0 33.3333%;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 700px) {
+  .slide {
+    flex: 0 0 100%;
+  }
+
+  .leftBtn {
+    left: 0.75rem;
+  }
+
+  .rightBtn {
+    right: 0.75rem;
+  }
+
+  .leftBtn svg,
+  .rightBtn svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .containerImage {
+    height: 11rem;
   }
 
   .containerCard {
-    background-color: var(--color-blue-1050);
-    width: 10.2rem;
-    height: 25rem;
-    border-radius: 20px;
-    opacity: 0.75;
-  }
-
-  .containerImage img {
-    width: 10.1rem;
-
-    margin-top: -3.2rem;
-
-    border-radius: 20px 20px 0 0;
-  }
-
-  .containerPlatformName {
-    font-size: var(--font-size-xxxs);
-
-    width: 4rem;
-    height: 1.5rem;
-    margin: 0 0 1rem 1.5rem;
-  }
-
-  .containerSubTitle {
-    margin: 0 0 0.5rem 1.5rem;
-
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  }
-
-  .subTitle {
-    font-size: var(--font-size-xxxs);
-  }
-
-  .containerTimer {
-    display: flex;
-    margin: 0 0 2rem 1.5rem;
+    width: 50vw;
+    min-height: auto;
   }
 
   .button {
-    width: 8rem;
-    height: 2.5rem;
-    font-size: var(--font-size-ssm);
-    flex-wrap: nowrap;
-
-    gap: 0.8rem;
-  }
-}
-
-@media (min-width: 500px) and (max-width: 700px) {
-  .sliderWrapper {
-    width: 100%;
-    max-width: 34rem;
-  }
-
-  .slider {
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .containerCard {
-    background-color: var(--color-blue-1050);
-    width: 15rem;
-    height: 25rem;
-    border-radius: 20px;
-    opacity: 0.75;
-  }
-
-  .containerImage img {
-    width: 15rem;
-
-    margin-top: -3.2rem;
-
-    border-radius: 20px 20px 0 0;
-  }
-
-  .containerPlatformName {
-    font-size: var(--font-size-xxs);
-
-    width: 5rem;
-    height: 1.8rem;
-    margin: 0 0 1rem 1.5rem;
-  }
-
-  .containerSubTitle {
-    margin: 0 0 0.5rem 1.5rem;
-
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    width: 80%;
   }
 
   .subTitle {
-    font-size: var(--font-size-xxxs);
-  }
-
-  .containerTimer {
-    display: flex;
-    margin: 0 0 2rem 1.5rem;
-  }
-
-  .button {
-    width: 9rem;
-    height: 2.5rem;
-    font-size: var(--font-size-ssm);
-    flex-wrap: nowrap;
-
-    gap: 0.8rem;
+    font-size: var(--font-size-xxs);
   }
 }
 
-@media (min-width: 700px) and (max-width: 900px) {
-  .sliderWrapper {
-    width: 100%;
-    max-width: 44rem;
-  }
-
-  .slider {
-    width: 100%;
-    overflow: hidden;
+@media (min-width: 320px) and (max-width: 480px) {
+  .slide {
+    flex: 0 0 100%;
   }
 
   .containerCard {
-    background-color: var(--color-blue-1050);
-    width: 25rem;
-    height: 27rem;
-    border-radius: 20px;
-    opacity: 0.75;
+    width: 65vw;
+    min-height: auto;
   }
 
-  .containerImage img {
-    width: 25rem;
-
-    margin-top: -3.2rem;
-
-    border-radius: 20px 20px 0 0;
+  .leftBtn {
+    left: 0.5rem;
   }
 
-  .containerPlatformName {
-    font-size: var(--font-size-xxs);
-
-    width: 5rem;
-    height: 2rem;
-    margin: 0 0 1rem 1.5rem;
+  .rightBtn {
+    right: 0.5rem;
   }
 
-  .containerSubTitle {
-    margin: 0 0 0.5rem 1.5rem;
+  .leftBtn svg,
+  .rightBtn svg {
+    width: 60px;
+    height: 60px;
+  }
 
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  .containerImage {
+    height: 11rem;
+  }
+
+  .button {
+    width: 80%;
   }
 
   .subTitle {
     font-size: var(--font-size-xs);
-  }
-
-  .containerTimer {
-    display: flex;
-    margin: 0 0 2rem 1.5rem;
-  }
-
-  .button {
-    width: 10rem;
-    height: 3rem;
-    font-size: var(--font-size-xxxs);
-    flex-wrap: nowrap;
-
-    gap: 0.8rem;
-  }
-}
-
-@media (min-width: 900px) and (max-width: 1200px) {
-  .sliderWrapper {
-    width: 100%;
-    max-width: 34rem;
-  }
-
-  .slider {
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .containerCard {
-    background-color: var(--color-blue-1050);
-    width: 15rem;
-    height: 25rem;
-    border-radius: 20px;
-    opacity: 0.75;
-  }
-
-  .containerImage img {
-    width: 15rem;
-
-    margin-top: -3.2rem;
-
-    border-radius: 20px 20px 0 0;
-  }
-
-  .containerPlatformName {
-    font-size: var(--font-size-xxs);
-
-    width: 5rem;
-    height: 1.8rem;
-    margin: 0 0 1rem 1.5rem;
-  }
-
-  .containerSubTitle {
-    margin: 0 0 0.5rem 1.5rem;
-
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  }
-
-  .subTitle {
-    font-size: var(--font-size-xxxs);
-  }
-
-  .containerTimer {
-    display: flex;
-    margin: 0 0 2rem 1.5rem;
-  }
-
-  .button {
-    width: 9rem;
-    height: 2.5rem;
-    font-size: var(--font-size-ssm);
-    flex-wrap: nowrap;
-
-    gap: 0.8rem;
-  }
-}
-@media (min-width: 1200px) and (max-width: 1600px) {
-  .sliderWrapper {
-    max-width: 44rem;
-  }
-}
-
-@media (min-width: 2500px) and (max-width: 3500px) {
-  .sliderWrapper {
-    max-width: 101.2rem;
-  }
-}
-
-@media (min-width: 3500px) and (max-width: 7000px) {
-  .sliderWrapper {
-    max-width: 130rem;
   }
 }

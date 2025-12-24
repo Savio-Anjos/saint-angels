@@ -1,3 +1,4 @@
+// CertifiedSwitcher.tsx (igual ao seu original)
 "use client";
 
 import { useState } from "react";
@@ -27,17 +28,13 @@ export function CertifiedSwitcher() {
 
       <section className={styles.content}>
         <div
-          className={`${styles.fadeWrapper} ${
-            viewMode === "cards" ? "" : styles.hidden
-          }`}
+          className={viewMode === "cards" ? styles.fadeWrapper : styles.hidden}
         >
           {viewMode === "cards" && <CertifiedCards />}
         </div>
 
         <div
-          className={`${styles.fadeWrapper} ${
-            viewMode === "list" ? "" : styles.hidden
-          }`}
+          className={viewMode === "list" ? styles.fadeWrapper : styles.hidden}
         >
           {viewMode === "list" && <CertifiedList showAll={showAll} />}
         </div>

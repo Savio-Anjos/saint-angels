@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowLeftCircle, ArrowRightCircle, ExternalLink } from "react-feather";
-
-import certificado from "@/../public/certificado.svg";
 import styles from "./styles.module.css";
+import certificado from "@/../public/certificado.svg";
 
 export function CertifiedCards() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [cardsPerView, setCardsPerView] = useState(2);
 
   const cards = Array(20).fill({
     platform: "Udemy",
@@ -17,24 +17,39 @@ export function CertifiedCards() {
     image: certificado,
   });
 
-  const next = () =>
-    setCurrentIndex((prev) => (prev + 2 >= cards.length ? 0 : prev + 2));
+  useEffect(() => {
+    const update = () => {
+      setCardsPerView(window.innerWidth < 1200 ? 1 : 2);
+      setCurrentIndex(0);
+    };
 
-  const prev = () =>
-    setCurrentIndex((prev) =>
-      prev === 0 ? Math.max(cards.length - 2, 0) : prev - 2
-    );
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const maxIndex = cards.length - cardsPerView;
+
+  const next = () => {
+    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  };
+
+  const prev = () => {
+    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  };
 
   return (
-    <div className={styles.sliderWrapper}>
+    <div className={styles.sliderContainer}>
       <button className={styles.leftBtn} onClick={prev}>
-        <ArrowLeftCircle size={80} strokeWidth={0.5} />
+        <ArrowLeftCircle strokeWidth={0.5} />
       </button>
 
-      <div className={styles.slider}>
+      <div className={styles.sliderWrapper}>
         <div
           className={styles.inner}
-          style={{ transform: `translateX(-${currentIndex * 50}%)` }}
+          style={{
+            transform: `translateX(-${currentIndex * (100 / cardsPerView)}%)`,
+          }}
         >
           {cards.map((card, index) => (
             <div className={styles.slide} key={index}>
@@ -43,6 +58,7 @@ export function CertifiedCards() {
                   <Image
                     src={card.image}
                     alt="Certificado"
+                    fill
                     className={styles.image}
                   />
                 </div>
@@ -61,7 +77,7 @@ export function CertifiedCards() {
 
                 <div className={styles.containerButton}>
                   <button className={styles.button}>
-                    Ver Credencial <ExternalLink />
+                    Ver Credencial <ExternalLink size={18} />
                   </button>
                 </div>
               </section>
@@ -71,7 +87,7 @@ export function CertifiedCards() {
       </div>
 
       <button className={styles.rightBtn} onClick={next}>
-        <ArrowRightCircle size={80} strokeWidth={0.5} />
+        <ArrowRightCircle strokeWidth={0.5} />
       </button>
     </div>
   );
