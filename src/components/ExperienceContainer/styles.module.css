@@ -1,6 +1,12 @@
 .item {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 1fr;
   gap: 4rem;
   align-items: flex-start;
+}
+
+@media (min-width: 1350px) {
+  .item {
+    grid-template-columns: 1fr 2fr;
+  }
 }
