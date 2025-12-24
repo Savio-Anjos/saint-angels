@@ -13,14 +13,12 @@
   font-weight: 600;
 }
 
-/* CONTINUA CENTRALIZANDO */
 .content {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* 🔴 AQUI FOI A CORREÇÃO REAL */
 .components {
   background-color: var(--color-blue-1050);
 
@@ -30,9 +28,7 @@
   border: 1px solid var(--color-blue-700);
   border-radius: 5px;
 
-  /* ❌ antes: margin-left negativa */
-  /* ✅ agora: centralizado de verdade */
-  margin: 0 auto 10rem auto;
+  margin: 0 2rem 10rem auto;
 }
 
 .cube {
