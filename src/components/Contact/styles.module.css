@@ -169,3 +169,61 @@
 .button:hover {
   background: var(--color-blue-600);
 }
+
+.fieldError {
+  display: block;
+  width: 85%;
+
+  margin: 1.2rem auto -1.2rem auto;
+  padding: 0.8rem 1.2rem;
+
+  background: #c06b6c1f;
+  border: 1px solid #ff4d4f;
+  border-radius: 6px;
+
+  color: var(--color-red-200);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+
+  text-align: left;
+}
+
+.errorBox {
+  width: 85%;
+  margin: 2rem auto 1rem auto;
+  padding: 1rem 1.4rem;
+
+  background: rgba(255, 77, 79, 0.12);
+  border: 1px solid var(--color-red-800);
+  border-radius: 6px;
+
+  color: var(--color-red-200);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+
+  text-align: center;
+}
+
+.errorBox p {
+  margin: 0.3rem 0;
+}
+
+.error {
+  display: block;
+  margin-top: 0.6rem;
+  margin-left: 0.2rem;
+
+  font-size: var(--font-size-xxs);
+  font-family: var(--font-inter);
+  font-weight: 500;
+
+  color: var(--color-red-200);
+
+  text-align: left;
+}
+
+.inputError {
+  border: 1px solid var(--color-red-800) !important;
+  box-shadow: inset 3px 3px 5px rgba(255, 77, 79, 0.35),
+    inset -3px -3px 5px rgba(255, 77, 79, 0.15) !important;
+}

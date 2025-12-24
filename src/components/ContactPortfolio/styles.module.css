@@ -137,6 +137,9 @@
 .inputName,
 .inputEmail {
   background-color: var(--color-gray-400);
+  color: var(--color-black-500);
+
+  font-size: var(--font-size-xxs);
 
   width: 32rem;
   height: 2.3rem;
@@ -152,6 +155,9 @@
 
 .inputMessage {
   background-color: var(--color-gray-400);
+  color: var(--color-black-500);
+
+  font-size: var(--font-size-xxs);
 
   width: 32rem;
   height: 11rem;
@@ -212,7 +218,7 @@ textarea:focus {
 
   color: var(--color-blue-1100);
 
-  width: 25rem;
+  width: 29rem;
   height: 2.5rem;
 
   font-family: var(--font-inter), sans-serif;
@@ -235,6 +241,37 @@ textarea:focus {
   );
 
   scale: 1.1;
+}
+
+.fieldError {
+  display: block;
+  width: 90%;
+  margin: 0.8rem auto;
+  padding: 0.6rem 1rem;
+  background: rgba(255, 77, 79, 0.12);
+  border: 1px solid #ff4d4f;
+  border-radius: 10px;
+  color: var(--color-red-200);
+  font-size: var(--font-size-xxs);
+  text-align: left;
+}
+
+.errorBox {
+  width: 90%;
+  margin: 1.5rem auto;
+  padding: 0.8rem 1.2rem;
+  background: rgba(255, 77, 79, 0.15);
+  border: 1px solid var(--color-red-800);
+  border-radius: 10px;
+  color: var(--color-red-200);
+  font-weight: 600;
+  text-align: center;
+}
+
+.inputError {
+  border: 1px solid var(--color-red-800) !important;
+  box-shadow: inset 3px 3px 5px rgba(255, 77, 79, 0.35),
+    inset -3px -3px 5px rgba(255, 77, 79, 0.15);
 }
 
 @media (min-width: 320px) and (max-width: 500px) {
@@ -314,6 +351,14 @@ textarea:focus {
     height: 2.5rem;
 
     font-size: var(--font-size-xxxs);
+  }
+
+  .fieldError {
+    width: 80%;
+  }
+
+  .errorBox {
+    width: 80%;
   }
 }
 
@@ -550,7 +595,7 @@ textarea:focus {
   }
 
   .button {
-    width: 33rem;
+    width: 30rem;
     height: 2.6rem;
 
     font-size: var(--font-size-xxxs);

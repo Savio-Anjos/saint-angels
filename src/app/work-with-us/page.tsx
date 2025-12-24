@@ -1,10 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { OptionStack } from "@/components/OptionStack";
 import styles from "./page.module.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-
 import { useScreenWidth } from "@/Hook/hook";
 
 const stacksData = [
@@ -40,6 +40,74 @@ const stacksData = [
 export default function WorkWithUs() {
   const showForm = useScreenWidth(1200);
 
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("");
+  const [linkedin, setLinkedin] = useState("");
+  const [portfolio, setPortfolio] = useState("");
+  const [resume, setResume] = useState<File | null>(null);
+  const [summary, setSummary] = useState("");
+
+  const [generalError, setGeneralError] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleSubmit = () => {
+    const newErrors: Record<string, string> = {};
+
+    setGeneralError("");
+    setErrors({});
+
+    if (
+      !name &&
+      !email &&
+      !role &&
+      !linkedin &&
+      !portfolio &&
+      !resume &&
+      !summary
+    ) {
+      setGeneralError("Preencha todos os campos do formulário.");
+      return;
+    }
+
+    if (!name) newErrors.name = "O nome é obrigatório.";
+    if (!email) {
+      newErrors.email = "O email é obrigatório.";
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      newErrors.email = "Digite um email válido.";
+    }
+
+    if (!role) newErrors.role = "Informe o cargo desejado.";
+    if (!linkedin) newErrors.linkedin = "Informe seu LinkedIn.";
+    if (!portfolio)
+      newErrors.portfolio = "Informe o link do portfólio ou GitHub.";
+    if (!resume) newErrors.resume = "Envie seu currículo.";
+    if (!summary) newErrors.summary = "Escreva um resumo das qualificações.";
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    console.log({
+      name,
+      email,
+      role,
+      linkedin,
+      portfolio,
+      resume,
+      summary,
+    });
+
+    setName("");
+    setEmail("");
+    setRole("");
+    setLinkedin("");
+    setPortfolio("");
+    setResume(null);
+    setSummary("");
+  };
+
   return (
     <>
       <main className={styles.containerHeader}>
@@ -61,51 +129,107 @@ export default function WorkWithUs() {
                   <h1 className={styles.titleList}>Trabalhe conosco</h1>
                 </div>
 
+                {generalError && (
+                  <div className={styles.errorBox}>{generalError}</div>
+                )}
+
                 <div className={styles.containerList}>
+                  {errors.name && (
+                    <span className={styles.fieldError}>{errors.name}</span>
+                  )}
                   <input
-                    type="text"
-                    className={styles.list}
+                    className={`${styles.list} ${
+                      errors.name ? styles.inputError : ""
+                    }`}
                     placeholder="Nome"
-                  />
-                  <input
-                    type="email"
-                    className={styles.list}
-                    placeholder="Email"
-                  />
-                  <input
-                    type="text"
-                    className={styles.list}
-                    placeholder="Cargo desejado"
-                  />
-                  <input
-                    type="text"
-                    className={styles.list}
-                    placeholder="Linkedin"
-                  />
-                  <input
-                    type="url"
-                    className={styles.list}
-                    placeholder="Link do portfólio/Github"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                   />
 
-                  <div className={styles.fakeFileInput}>
-                    <span id="fileText">Currículo</span>
+                  {errors.email && (
+                    <span className={styles.fieldError}>{errors.email}</span>
+                  )}
+                  <input
+                    type="email"
+                    className={`${styles.list} ${
+                      errors.email ? styles.inputError : ""
+                    }`}
+                    placeholder="Email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+
+                  {errors.role && (
+                    <span className={styles.fieldError}>{errors.role}</span>
+                  )}
+                  <input
+                    className={`${styles.list} ${
+                      errors.role ? styles.inputError : ""
+                    }`}
+                    placeholder="Cargo desejado"
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                  />
+
+                  {errors.linkedin && (
+                    <span className={styles.fieldError}>{errors.linkedin}</span>
+                  )}
+                  <input
+                    className={`${styles.list} ${
+                      errors.linkedin ? styles.inputError : ""
+                    }`}
+                    placeholder="LinkedIn"
+                    value={linkedin}
+                    onChange={(e) => setLinkedin(e.target.value)}
+                  />
+
+                  {errors.portfolio && (
+                    <span className={styles.fieldError}>
+                      {errors.portfolio}
+                    </span>
+                  )}
+                  <input
+                    className={`${styles.list} ${
+                      errors.portfolio ? styles.inputError : ""
+                    }`}
+                    placeholder="Link do portfólio/Github"
+                    value={portfolio}
+                    onChange={(e) => setPortfolio(e.target.value)}
+                  />
+
+                  {errors.resume && (
+                    <span className={styles.fieldError}>{errors.resume}</span>
+                  )}
+                  <div
+                    className={`${styles.fakeFileInput} ${
+                      errors.resume ? styles.inputError : ""
+                    }`}
+                  >
+                    <span>{resume ? resume.name : "Currículo"}</span>
                     <input
                       type="file"
                       className={styles.realFileInput}
-                      id="curriculo"
                       accept=".pdf,.doc,.docx"
+                      onChange={(e) => setResume(e.target.files?.[0] || null)}
                     />
                   </div>
 
+                  {errors.summary && (
+                    <span className={styles.fieldError}>{errors.summary}</span>
+                  )}
                   <input
-                    type="text"
-                    className={`${styles.list} ${styles.inputText}`}
+                    className={`${styles.list} ${styles.inputText} ${
+                      errors.summary ? styles.inputError : ""
+                    }`}
                     placeholder="Resumo das qualificações"
+                    value={summary}
+                    onChange={(e) => setSummary(e.target.value)}
                   />
                 </div>
 
-                <button className={styles.button}>Enviar</button>
+                <button className={styles.button} onClick={handleSubmit}>
+                  Enviar
+                </button>
               </section>
             )}
           </section>
