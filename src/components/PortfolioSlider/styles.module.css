@@ -176,8 +176,78 @@
   border-radius: 50%;
 }
 
-/* ================= MOBILE ================= */
-@media (min-width: 320px) and (max-width: 460px) {
+@media (min-width: 320px) and (max-width: 405px) {
+  .overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .dynamicTitle {
+    font-size: var(--font-size-ssm);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cardFooterText {
+    gap: 0.5rem;
+    font-size: 4px;
+
+    width: 100vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .sideBanner {
+    width: 100vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cardFooterDot {
+    width: 4px;
+    height: 4px;
+  }
+
+  .containerBannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 6rem;
+
+    margin-left: 0rem;
+  }
+
+  .bannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    font-size: var(--font-size-mddd);
+  }
+
+  .button {
+    width: 6rem;
+    height: 1.5rem;
+    font-size: var(--font-size-lgs);
+    white-space: nowrap;
+    padding: 0;
+  }
+}
+
+@media (min-width: 405px) and (max-width: 460px) {
   .dynamicTitle {
     font-size: var(--font-size-ssm);
 
@@ -192,8 +262,24 @@
     font-size: 4px;
   }
 
+  .cardFooterDot {
+    width: 4px;
+    height: 4px;
+  }
+
+  .containerBannerText {
+    margin-left: 0.7rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
   .bannerText {
-    font-size: var(--font-size-mdd);
+    font-size: var(--font-size-mddd);
+
+    width: 20rem;
   }
 
   .button {
@@ -257,7 +343,6 @@
   }
 }
 
-/* ================= 900px → 1770px ================= */
 @media (min-width: 900px) and (max-width: 1770px) {
   .sliderContainer {
     justify-content: space-between;
@@ -275,7 +360,7 @@
 @media (min-width: 900px) and (max-width: 1200px) {
   .cardFooterText {
     gap: 1rem;
-    font-size: var(--font-size-xxxs);
+    font-size: var(--font-size-mddd);
   }
 }
 

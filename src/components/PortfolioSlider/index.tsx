@@ -78,7 +78,9 @@ export function PortfolioSlider() {
           <div className={styles.overlay}>
             <div className={styles.sideBanner}>
               <h2 className={styles.dynamicTitle}>{titles[textIndex]}</h2>
-              <p className={styles.bannerText}>{texts[textIndex]}</p>
+              <div className={styles.containerBannerText}>
+                <p className={styles.bannerText}>{texts[textIndex]}</p>
+              </div>
               <div className={styles.buttonContainer}>
                 <button className={styles.button}>Ver mais do projeto</button>
               </div>
