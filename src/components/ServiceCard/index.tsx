@@ -37,8 +37,8 @@ export function ServiceCard({
         <Image src={bar} alt="bar" className={styles.bar} priority />
       </div>
 
-      <div className={styles.icon}>
-        <Icon />
+      <div className={styles.containerIcon}>
+        <Icon className={styles.icon} />
       </div>
 
       <div className={styles.subTitle}>

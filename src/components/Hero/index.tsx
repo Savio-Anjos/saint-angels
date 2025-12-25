@@ -12,10 +12,8 @@ import styles from "./styles.module.css";
 export function Hero() {
   const [showLogo, setShowLogo] = useState(false);
 
-  // 🔹 Hook de animação (scroll reveal)
   const { ref, isVisible } = useScreenWidth(0);
 
-  // 🔹 Controle da logo até 1050px
   useEffect(() => {
     const checkWidth = () => {
       setShowLogo(window.innerWidth <= 1050);
@@ -27,7 +25,6 @@ export function Hero() {
     return () => window.removeEventListener("resize", checkWidth);
   }, []);
 
-  // 🔹 Scroll suave para seção
   const scrollToSection = useCallback(
     (sectionId: string, offset: number = -120) => {
       const element = document.getElementById(sectionId);
@@ -54,7 +51,6 @@ export function Hero() {
     >
       <Header />
 
-      {/* ✅ Logo só aparece ATÉ 1050px */}
       {showLogo && (
         <div className={styles.containerLogo}>
           <Image

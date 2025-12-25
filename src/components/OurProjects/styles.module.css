@@ -26,6 +26,14 @@
 
 @media (min-width: 320px) and (max-width: 500px) {
   .containerTitle {
+    margin-bottom: 3rem;
+    font-size: var(--font-size-xxs);
+  }
+}
+
+@media (min-width: 500px) and (max-width: 800px) {
+  .containerTitle {
+    margin-bottom: 3rem;
     font-size: var(--font-size-xs);
   }
 }
