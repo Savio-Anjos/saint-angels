@@ -1,25 +1,45 @@
+"use client";
+
+import React from "react";
 import Image from "next/image";
-import bar from "@/../public/bar.svg";
 import styles from "./styles.module.css";
+import bar from "@/../public/bar.svg";
+import { useScreenWidth } from "@/Hook/hook";
+
+interface ServiceCardProps {
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  title: string;
+  description: string;
+  items: string[];
+  direction: "left" | "right";
+}
 
 export function ServiceCard({
   icon: Icon,
   title,
   description,
   items,
-}: {
-  icon: React.ElementType;
-  title: string;
-  description: string;
-  items: string[];
-}) {
+  direction,
+}: ServiceCardProps) {
+  const { ref, isVisible } = useScreenWidth(0);
+
   return (
-    <div className={styles.card}>
+    <div
+      ref={ref}
+      className={`
+        ${styles.card}
+        reveal
+        ${direction === "left" ? "from-left" : "from-right"}
+        ${isVisible ? "show" : ""}
+      `}
+    >
       <div className={styles.containerBar}>
-        <Image className={styles.bar} src={bar} alt="image-logo" priority />
+        <Image src={bar} alt="bar" className={styles.bar} priority />
       </div>
 
-      <div className={styles.icon}></div>
+      <div className={styles.icon}>
+        <Icon />
+      </div>
 
       <div className={styles.subTitle}>
         <h2>{title}</h2>

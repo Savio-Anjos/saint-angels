@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Header } from "../Header";
 import Image from "next/image";
+
+import { Header } from "../Header";
+import { useScreenWidth } from "@/Hook/hook";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
 import styles from "./styles.module.css";
@@ -10,20 +12,26 @@ import styles from "./styles.module.css";
 export function Hero() {
   const [showLogo, setShowLogo] = useState(false);
 
+  // 🔹 Hook de animação (scroll reveal)
+  const { ref, isVisible } = useScreenWidth(0);
+
+  // 🔹 Controle da logo até 1050px
   useEffect(() => {
     const checkWidth = () => {
       setShowLogo(window.innerWidth <= 1050);
     };
 
-    checkWidth(); // verifica ao carregar
+    checkWidth();
     window.addEventListener("resize", checkWidth);
 
     return () => window.removeEventListener("resize", checkWidth);
   }, []);
 
+  // 🔹 Scroll suave para seção
   const scrollToSection = useCallback(
     (sectionId: string, offset: number = -120) => {
       const element = document.getElementById(sectionId);
+
       if (element) {
         const topPos =
           element.getBoundingClientRect().top + window.pageYOffset + offset;
@@ -38,7 +46,12 @@ export function Hero() {
   );
 
   return (
-    <div className={styles.container}>
+    <main
+      ref={ref}
+      className={`reveal from-bottom ${isVisible ? "show" : ""} ${
+        styles.container
+      }`}
+    >
       <Header />
 
       {/* ✅ Logo só aparece ATÉ 1050px */}
@@ -76,6 +89,6 @@ export function Hero() {
           </button>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

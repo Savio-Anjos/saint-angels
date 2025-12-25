@@ -1,13 +1,24 @@
+"use client";
+
 import styles from "./styles.module.css";
 import { Zap, DollarSign, Edit } from "react-feather";
+import { useScreenWidth } from "@/Hook/hook";
 
 export default function KeyDifferentiators() {
+  const { ref, isVisible } = useScreenWidth(0);
+
   return (
-    <main className={styles.container}>
+    <main
+      ref={ref}
+      className={`reveal from-top ${isVisible ? "show" : ""} ${
+        styles.container
+      }`}
+    >
       <h1 className={styles.title}>
         Porque escolher a
         <span className={styles.colorTitle}> Saint Angels?</span>
       </h1>
+
       <section className={styles.content}>
         <div className={styles.feature}>
           <div className={styles.iconContainer}>

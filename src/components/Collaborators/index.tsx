@@ -1,9 +1,12 @@
+"use client";
+
 import { FiArrowRight } from "react-icons/fi";
 import Image from "next/image";
 import styles from "./styles.module.css";
 
 import { useRouter } from "next/navigation";
 import { CollaboratorCard } from "../ColaboratorCard";
+import { useScreenWidth } from "@/Hook/hook";
 
 export function Collaborators() {
   const router = useRouter();
@@ -27,7 +30,6 @@ export function Collaborators() {
       link: "#",
       profileImage: "/ProfileImages/savio-anjos.jpeg",
     },
-
     {
       name: "Mônica Anjos",
       username: "monicaanjos",
@@ -55,9 +57,20 @@ export function Collaborators() {
       </div>
 
       <div className={styles.content}>
-        {collaborators.map((collaborator, index) => (
-          <CollaboratorCard key={index} {...collaborator} />
-        ))}
+        {collaborators.map((collaborator, index) => {
+          const { ref, isVisible } = useScreenWidth(0);
+          const direction = index % 2 === 0 ? "from-right" : "from-left";
+
+          return (
+            <div
+              key={index}
+              ref={ref}
+              className={`reveal ${direction} ${isVisible ? "show" : ""}`}
+            >
+              <CollaboratorCard {...collaborator} />
+            </div>
+          );
+        })}
       </div>
 
       <div className={styles.containerDoubt}>

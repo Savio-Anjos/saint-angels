@@ -4,6 +4,7 @@ import Image from "next/image";
 import Xarrow from "react-xarrows";
 import styles from "./styles.module.css";
 import { useState } from "react";
+import { useScreenWidth } from "@/Hook/hook";
 
 import logoCentral from "@/../public/logo-saintangels.svg";
 import logoJs from "@/../public/logo-javascript.svg";
@@ -16,22 +17,23 @@ import logoReact from "@/../public/logo-react.svg";
 import logoHtml from "@/../public/logo-html.svg";
 import logoCss from "@/../public/logo.css.svg";
 
+/* ================= DESCRIÇÕES ================= */
+
 const techDescriptions = {
-  js: "JavaScript: Linguagem para interatividade em páginas web, usada em animações e apps dinâmicos.",
-  vs: "Visual Studio: IDE para codificação em várias linguagens, com ferramentas de depuração e Git.",
-  fasthfy:
-    "Fasthfy: Framework Node.js para APIs rápidas, com arquitetura modular e eficiente.",
-  next: "Next.js: Framework React para apps web com renderização no servidor e geração estática.",
-  ts: "TypeScript: JavaScript com tipagem estática, ideal para projetos grandes e robustos.",
-  css: "CSS: Define estilos e layouts de páginas web, criando designs responsivos e atraentes.",
-  html: "HTML: Estrutura páginas web, definindo elementos como textos, links e imagens.",
-  react:
-    "React: Biblioteca para interfaces de usuário dinâmicas, baseada em componentes reutilizáveis.",
-  node: "Node.js: Ambiente para apps backend rápidas, ideal para APIs e microserviços.",
+  js: "JavaScript: Linguagem para interatividade em páginas web.",
+  vs: "Visual Studio: IDE poderosa para desenvolvimento.",
+  fasthfy: "Fastify: Framework Node.js rápido e eficiente.",
+  next: "Next.js: Framework React com SSR e SSG.",
+  ts: "TypeScript: JavaScript com tipagem estática.",
+  css: "CSS: Estilização e layout de páginas web.",
+  html: "HTML: Estrutura base das páginas web.",
+  react: "React: Biblioteca para interfaces dinâmicas.",
+  node: "Node.js: Ambiente backend em JavaScript.",
 };
 
 export function Technologies() {
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
+  const { ref, isVisible } = useScreenWidth(0.2);
 
   const techs = [
     { id: "js", logo: logoJs, style: styles.javascript },
@@ -46,87 +48,59 @@ export function Technologies() {
   ];
 
   return (
-    <div className={styles.page}>
-      <h1 className={styles.title}>Tecnologias que utilizamos</h1>
-      <div className={styles.container}>
-        <div id="central" className={styles.central}>
-          <Image
-            className={styles.logo}
-            src={logoCentral}
-            alt="Logo Central"
-            priority
-          />
-        </div>
+    <section
+      ref={ref}
+      className={`reveal from-bottom ${isVisible ? "show" : ""}`}
+      style={{ overflow: "visible" }}
+    >
+      <div className={styles.page}>
+        <h1 className={styles.title}>Tecnologias que utilizamos</h1>
 
-        {techs.map(({ id, logo, style, extra }) => (
-          <div
-            key={id}
-            id={id}
-            className={`${styles.item} ${extra ?? styles.left}`}
-            onMouseEnter={() => setHoveredTech(id)}
-            onMouseLeave={() => setHoveredTech(null)}
-          >
+        <div className={styles.container}>
+          <div id="central" className={styles.central}>
             <Image
-              className={`${styles.techImage} ${style} ${
-                hoveredTech === id ? styles.hovered : ""
-              }`}
-              src={logo}
-              alt={id}
+              className={styles.logo}
+              src={logoCentral}
+              alt="Logo Central"
+              priority
             />
-            {hoveredTech === id && (
-              <div
-                className={`${styles.tooltip} bg-gray-800 text-white p-2 rounded absolute z-10`}
-              >
-                {techDescriptions[id as keyof typeof techDescriptions]}
-              </div>
-            )}
           </div>
-        ))}
 
-        {techs.map(({ id }) => (
-          <Xarrow
-            key={id}
-            color="#19a4b7"
-            start="central"
-            end={id}
-            path="straight"
-            startAnchor={
-              ["js", "vs", "fasthfy", "next"].includes(id)
-                ? [
-                    "left",
-                    id === "next"
-                      ? "middle"
-                      : id === "fasthfy"
-                      ? "bottom"
-                      : "top",
-                  ]
-                : id === "ts"
-                ? "bottom"
-                : [
-                    "right",
-                    id === "react"
-                      ? "bottom"
-                      : id === "node"
-                      ? "bottom"
-                      : id === "html"
-                      ? "top"
-                      : "top",
-                  ]
-            }
-            endAnchor={
-              ["js", "vs", "fasthfy"].includes(id)
-                ? "right"
-                : id === "next"
-                ? ["left", "middle"]
-                : id === "ts"
-                ? "top"
-                : "left"
-            }
-            strokeWidth={3}
-            headSize={8}
-          />
-        ))}
+          {techs.map(({ id, logo, style, extra }) => (
+            <div
+              key={id}
+              id={id}
+              className={`${styles.item} ${extra ?? styles.left}`}
+              onMouseEnter={() => setHoveredTech(id)}
+              onMouseLeave={() => setHoveredTech(null)}
+            >
+              <Image
+                className={`${styles.techImage} ${style}`}
+                src={logo}
+                alt={id}
+              />
+
+              {hoveredTech === id && (
+                <div className={styles.tooltip}>
+                  {techDescriptions[id as keyof typeof techDescriptions]}
+                </div>
+              )}
+            </div>
+          ))}
+
+          {techs.map(({ id }) => (
+            <Xarrow
+              key={id}
+              start="central"
+              end={id}
+              color="#19a4b7"
+              strokeWidth={3}
+              headSize={8}
+              path="straight"
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -6,6 +6,8 @@
   background-position: center;
   display: flex;
   flex-direction: column;
+
+  overflow: hidden;
 }
 
 .content {

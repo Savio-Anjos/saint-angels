@@ -1,14 +1,12 @@
 "use client";
 
 import styles from "./styles.module.css";
-
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay, EffectFade } from "swiper/modules";
-
 import "swiper/css";
 import "swiper/css/navigation";
-
 import Image from "next/image";
+import { useScreenWidth } from "@/Hook/hook";
 
 interface ProjectCard {
   title: string;
@@ -30,10 +28,21 @@ export function ProjectsSlider({ cards }: ProjectsSliderProps) {
       loop={false}
       className={styles.projectsSwiper}
     >
-      <div className={styles.containerSwiper}>
-        {cards.map((card, idx) => (
+      {cards.map((card, idx) => {
+        const { isVisible, ref } = useScreenWidth(0);
+        const direction = idx % 2 === 0 ? "from-left" : "from-right";
+
+        return (
           <SwiperSlide key={idx}>
-            <section className={styles.content}>
+            <section
+              ref={ref}
+              className={`
+                ${styles.content}
+                reveal
+                ${direction}
+                ${isVisible ? "show" : ""}
+              `}
+            >
               <div className={styles.carouselContainer}>
                 <div className={styles.carousel}>
                   <Swiper
@@ -109,8 +118,8 @@ export function ProjectsSlider({ cards }: ProjectsSliderProps) {
               </div>
             </section>
           </SwiperSlide>
-        ))}
-      </div>
+        );
+      })}
     </Swiper>
   );
 }

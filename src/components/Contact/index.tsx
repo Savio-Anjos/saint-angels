@@ -7,6 +7,7 @@ import globo from "@/../public/globo.svg";
 import { useScreenWidth } from "@/Hook/hook";
 
 export function Contact() {
+  const { ref, isVisible } = useScreenWidth(0);
   const showGlobo = useScreenWidth(1100);
 
   const [email, setEmail] = useState("");
@@ -64,7 +65,12 @@ export function Contact() {
   };
 
   return (
-    <div className={styles.container}>
+    <div
+      ref={ref}
+      className={`reveal from-right ${isVisible ? "show" : ""} ${
+        styles.container
+      }`}
+    >
       <div className={styles.containerTitle}>
         <h1 className={styles.title}>Fale conosco</h1>
       </div>
@@ -92,7 +98,6 @@ export function Contact() {
           )}
 
           <div className={styles.contact}>
-            {/* EMAIL */}
             {emailError && (
               <span className={styles.fieldError}>{emailError}</span>
             )}
