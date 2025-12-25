@@ -1,5 +1,6 @@
 .container {
-  background-color: var(--color-blue-900);
+  background-color: var(--color-blue-1100);
+
   position: relative;
   width: 100%;
   height: 100vh;
@@ -28,10 +29,12 @@
   align-items: center;
   justify-content: flex-start;
   min-height: 100vh;
-  background-color: var(--color-blue-900);
+  background-color: var(--color-blue-1100);
 }
 
 .title {
+  background-color: var(--color-blue-1100);
+
   margin: 4rem 0 20px 0;
   font-size: 2.5rem;
   font-family: var(--font-instrument-sans), sans-serif;
@@ -148,4 +151,81 @@
 
 .item:hover .tooltip {
   opacity: 1;
+}
+
+.containerCardsWrapper {
+  display: flex;
+  align-items: center;
+
+  justify-content: center;
+}
+
+.cardsWrapper {
+  background-color: var(--color-blue-1100);
+
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  justify-content: center;
+}
+
+@media (min-width: 320px) and (max-width: 500px) {
+  .title {
+    margin: -6rem 0 20px 0;
+
+    font-size: var(--font-size-xl);
+  }
+}
+
+@media (min-width: 500px) and (max-width: 600px) {
+  .title {
+    margin: -6rem 0 20px 0;
+
+    width: 20rem;
+
+    font-size: var(--font-size-xl);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 800px) {
+  .title {
+    margin: -6rem 0 20px 0;
+
+    font-size: var(--font-size-xl);
+  }
+}
+@media (min-width: 600px) and (max-width: 800px) {
+  .title {
+    margin: -6rem 0 20px 0;
+
+    font-size: var(--font-size-xl);
+    width: 30rem;
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1000px) {
+  .title {
+    margin: -6rem 0 20px 0;
+
+    font-size: var(--font-size-xl);
+
+    width: 30rem;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1200px) {
+  .title {
+    margin: -6rem 0 20px 0;
+
+    width: 30rem;
+
+    font-size: var(--font-size-xxl);
+  }
 }
