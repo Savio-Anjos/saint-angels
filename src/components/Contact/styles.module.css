@@ -170,21 +170,26 @@
   background: var(--color-blue-600);
 }
 
+.button:disabled {
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.button:disabled:hover {
+  background-color: var(--color-blue-700);
+  transform: none;
+}
 .fieldError {
   display: block;
-  width: 85%;
+  width: 90%;
+  margin: 0rem 0 -2.4rem 3rem;
 
-  margin: 1.2rem auto -1.2rem auto;
-  padding: 0.8rem 1.2rem;
-
-  background: #c06b6c1f;
-  border: 1px solid #ff4d4f;
-  border-radius: 6px;
-
+  border-radius: 10px;
   color: var(--color-red-200);
-  font-size: var(--font-size-xs);
-  font-weight: 600;
-
+  font-size: var(--font-size-xxxs);
+  font-weight: 400;
   text-align: left;
 }
 

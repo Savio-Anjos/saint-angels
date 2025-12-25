@@ -14,54 +14,60 @@ export function Contact() {
   const [fone, setFone] = useState("");
   const [message, setMessage] = useState("");
 
-  const [generalError, setGeneralError] = useState("");
   const [emailError, setEmailError] = useState("");
   const [foneError, setFoneError] = useState("");
   const [messageError, setMessageError] = useState("");
+  const [generalError, setGeneralError] = useState("");
+
+  // Verifica se o formulário está completo e válido
+  const isFormValid =
+    email.trim() !== "" &&
+    /\S+@\S+\.\S+/.test(email) &&
+    fone.length === 11 &&
+    message.trim() !== "";
+
+  // Validação em tempo real
+  const validateEmail = (value: string) => {
+    if (!value) {
+      setEmailError("O email é obrigatório.");
+    } else if (!/\S+@\S+\.\S+/.test(value)) {
+      setEmailError("Digite um email válido.");
+    } else {
+      setEmailError("");
+    }
+  };
+
+  const validateFone = (value: string) => {
+    if (!value) {
+      setFoneError("O telefone é obrigatório.");
+    } else if (value.length !== 11) {
+      setFoneError("Digite um telefone válido com DDD (11 dígitos).");
+    } else {
+      setFoneError("");
+    }
+  };
+
+  const validateMessage = (value: string) => {
+    if (!value.trim()) {
+      setMessageError("A mensagem não pode ficar vazia.");
+    } else {
+      setMessageError("");
+    }
+  };
 
   const handleSubmit = () => {
-    let hasError = false;
-
-    setGeneralError("");
-    setEmailError("");
-    setFoneError("");
-    setMessageError("");
-
-    const allEmpty = !email && !fone && !message;
-
-    if (allEmpty) {
-      setGeneralError("Preencha todos os campos restantes.");
+    if (!isFormValid) {
+      setGeneralError("Preencha todos os campos corretamente para enviar.");
       return;
     }
 
-    if (!email) {
-      setEmailError("O email é obrigatório.");
-      hasError = true;
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      setEmailError("Digite um email válido.");
-      hasError = true;
-    }
-
-    if (!fone) {
-      setFoneError("O telefone é obrigatório.");
-      hasError = true;
-    } else if (fone.length !== 11) {
-      setFoneError("Digite um telefone válido com DDD (ex: 11987654321).");
-      hasError = true;
-    }
-
-    if (!message) {
-      setMessageError("A mensagem não pode ficar vazia.");
-      hasError = true;
-    }
-
-    if (hasError) return;
-
     console.log("Formulário enviado:", { email, fone, message });
 
+    // Reset
     setEmail("");
     setFone("");
     setMessage("");
+    setGeneralError("");
   };
 
   return (
@@ -104,9 +110,14 @@ export function Contact() {
             <input
               type="email"
               placeholder="Email"
-              className={styles.email}
+              className={`${styles.email} ${
+                emailError ? styles.inputError : ""
+              }`}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                validateEmail(e.target.value);
+              }}
             />
 
             {foneError && (
@@ -115,9 +126,13 @@ export function Contact() {
             <input
               type="text"
               placeholder="Fone"
-              className={styles.fone}
+              className={`${styles.fone} ${foneError ? styles.inputError : ""}`}
               value={fone}
-              onChange={(e) => setFone(e.target.value.replace(/\D/g, ""))}
+              onChange={(e) => {
+                const digits = e.target.value.replace(/\D/g, "").slice(0, 11);
+                setFone(digits);
+                validateFone(digits);
+              }}
               maxLength={11}
             />
 
@@ -127,14 +142,23 @@ export function Contact() {
             <input
               type="text"
               placeholder="Mensagem"
-              className={styles.text}
+              className={`${styles.text} ${
+                messageError ? styles.inputError : ""
+              }`}
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                validateMessage(e.target.value);
+              }}
             />
           </div>
 
           <div className={styles.containerButton}>
-            <button className={styles.button} onClick={handleSubmit}>
+            <button
+              className={styles.button}
+              onClick={handleSubmit}
+              disabled={!isFormValid}
+            >
               Enviar
             </button>
           </div>

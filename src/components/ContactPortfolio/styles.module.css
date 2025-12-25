@@ -104,12 +104,13 @@
   background-color: var(--color-blue-1050);
 
   width: 36rem;
-  height: 43rem;
 
   border-radius: 20px;
   border: 1px solid var(--color-blue-300);
 
   margin-bottom: 6rem;
+
+  padding-bottom: 2.5rem;
 }
 
 .containerSubTitle {
@@ -151,6 +152,8 @@
   cursor: pointer;
 
   border: 1px solid var(--color-white-100);
+
+  padding-inline: 0.7rem;
 }
 
 .inputMessage {
@@ -190,6 +193,8 @@
   font-size: var(--font-size-xxxs);
 
   padding-left: 0.5rem;
+
+  padding-inline: 0;
 }
 
 .inputMessage::placeholder {
@@ -243,16 +248,29 @@ textarea:focus {
   scale: 1.1;
 }
 
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none;
+}
+
+.button:disabled:hover {
+  color: var(--color-gray-200);
+  background: var(--color-blue-700);
+
+  border: var(--color-blue-600);
+  transform: none !important;
+  scale: 1;
+}
 .fieldError {
   display: block;
   width: 90%;
-  margin: 0.8rem auto;
-  padding: 0.6rem 1rem;
-  background: rgba(255, 77, 79, 0.12);
-  border: 1px solid #ff4d4f;
+  margin: 0rem 0 0.4rem 1rem;
+
   border-radius: 10px;
   color: var(--color-red-200);
-  font-size: var(--font-size-xxs);
+  font-size: var(--font-size-ssm);
   text-align: left;
 }
 
@@ -316,7 +334,6 @@ textarea:focus {
 
   .cardContact {
     width: 20rem;
-    height: 37rem;
 
     margin-bottom: -2rem;
 
@@ -404,7 +421,6 @@ textarea:focus {
 
   .cardContact {
     width: 28rem;
-    height: 37rem;
 
     margin-bottom: -2rem;
 
@@ -484,7 +500,6 @@ textarea:focus {
 
   .cardContact {
     width: 28rem;
-    height: 37rem;
 
     margin-bottom: -2rem;
 
@@ -564,7 +579,6 @@ textarea:focus {
 
   .cardContact {
     width: 37rem;
-    height: 37rem;
 
     margin-bottom: -2rem;
 

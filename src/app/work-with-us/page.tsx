@@ -48,56 +48,84 @@ export default function WorkWithUs() {
   const [resume, setResume] = useState<File | null>(null);
   const [summary, setSummary] = useState("");
 
+  const [hasSelectedRole, setHasSelectedRole] = useState(false);
+
   const [generalError, setGeneralError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const isFormComplete =
+    name.trim() !== "" &&
+    email.trim() !== "" &&
+    role !== "" &&
+    linkedin.trim() !== "" &&
+    portfolio.trim() !== "" &&
+    resume !== null &&
+    summary.trim() !== "";
+
+  const validateField = (field: string, value: any) => {
+    setErrors((prev) => {
+      const updated = { ...prev };
+      switch (field) {
+        case "name":
+          value
+            ? delete updated.name
+            : (updated.name = "O nome é obrigatório.");
+          break;
+        case "email":
+          if (!value) {
+            updated.email = "O email é obrigatório.";
+          } else if (!/\S+@\S+\.\S+/.test(value)) {
+            updated.email = "Digite um email válido.";
+          } else {
+            delete updated.email;
+          }
+          break;
+        case "role":
+          value
+            ? delete updated.role
+            : (updated.role = "Informe o cargo desejado.");
+          break;
+        case "linkedin":
+          value
+            ? delete updated.linkedin
+            : (updated.linkedin = "Informe seu LinkedIn.");
+          break;
+        case "portfolio":
+          value
+            ? delete updated.portfolio
+            : (updated.portfolio = "Informe o link do portfólio ou GitHub.");
+          break;
+        case "resume":
+          value
+            ? delete updated.resume
+            : (updated.resume = "Envie seu currículo.");
+          break;
+        case "summary":
+          value
+            ? delete updated.summary
+            : (updated.summary = "Escreva um resumo das qualificações.");
+          break;
+      }
+      return updated;
+    });
+    if (generalError) setGeneralError("");
+  };
+
+  const handleRoleChange = (value: string) => {
+    if (value !== "") {
+      setHasSelectedRole(true);
+    }
+    setRole(value);
+    validateField("role", value);
+  };
+
   const handleSubmit = () => {
-    const newErrors: Record<string, string> = {};
-
-    setGeneralError("");
-    setErrors({});
-
-    if (
-      !name &&
-      !email &&
-      !role &&
-      !linkedin &&
-      !portfolio &&
-      !resume &&
-      !summary
-    ) {
+    if (!isFormComplete) {
       setGeneralError("Preencha todos os campos do formulário.");
       return;
     }
 
-    if (!name) newErrors.name = "O nome é obrigatório.";
-    if (!email) {
-      newErrors.email = "O email é obrigatório.";
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = "Digite um email válido.";
-    }
-
-    if (!role) newErrors.role = "Informe o cargo desejado.";
-    if (!linkedin) newErrors.linkedin = "Informe seu LinkedIn.";
-    if (!portfolio)
-      newErrors.portfolio = "Informe o link do portfólio ou GitHub.";
-    if (!resume) newErrors.resume = "Envie seu currículo.";
-    if (!summary) newErrors.summary = "Escreva um resumo das qualificações.";
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    console.log({
-      name,
-      email,
-      role,
-      linkedin,
-      portfolio,
-      resume,
-      summary,
-    });
+    console.log({ name, email, role, linkedin, portfolio, resume, summary });
 
     setName("");
     setEmail("");
@@ -106,6 +134,9 @@ export default function WorkWithUs() {
     setPortfolio("");
     setResume(null);
     setSummary("");
+    setHasSelectedRole(false);
+    setErrors({});
+    setGeneralError("");
   };
 
   return (
@@ -143,7 +174,10 @@ export default function WorkWithUs() {
                     }`}
                     placeholder="Nome"
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      validateField("name", e.target.value);
+                    }}
                   />
 
                   {errors.email && (
@@ -156,20 +190,33 @@ export default function WorkWithUs() {
                     }`}
                     placeholder="Email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      validateField("email", e.target.value);
+                    }}
                   />
 
                   {errors.role && (
                     <span className={styles.fieldError}>{errors.role}</span>
                   )}
-                  <input
+                  <select
                     className={`${styles.list} ${
                       errors.role ? styles.inputError : ""
                     }`}
-                    placeholder="Cargo desejado"
                     value={role}
-                    onChange={(e) => setRole(e.target.value)}
-                  />
+                    onChange={(e) => handleRoleChange(e.target.value)}
+                  >
+                    <option value="" disabled={hasSelectedRole}>
+                      Cargo desejado
+                    </option>
+                    <option value="ui/ux-design">UI/UX Design</option>
+                    <option value="desenvolvedor-front-end">
+                      Desenvolvedor Front-End
+                    </option>
+                    <option value="desenvolvedor-back-end">
+                      Desenvolvedor Back-End
+                    </option>
+                  </select>
 
                   {errors.linkedin && (
                     <span className={styles.fieldError}>{errors.linkedin}</span>
@@ -180,7 +227,10 @@ export default function WorkWithUs() {
                     }`}
                     placeholder="LinkedIn"
                     value={linkedin}
-                    onChange={(e) => setLinkedin(e.target.value)}
+                    onChange={(e) => {
+                      setLinkedin(e.target.value);
+                      validateField("linkedin", e.target.value);
+                    }}
                   />
 
                   {errors.portfolio && (
@@ -194,7 +244,10 @@ export default function WorkWithUs() {
                     }`}
                     placeholder="Link do portfólio/Github"
                     value={portfolio}
-                    onChange={(e) => setPortfolio(e.target.value)}
+                    onChange={(e) => {
+                      setPortfolio(e.target.value);
+                      validateField("portfolio", e.target.value);
+                    }}
                   />
 
                   {errors.resume && (
@@ -210,7 +263,11 @@ export default function WorkWithUs() {
                       type="file"
                       className={styles.realFileInput}
                       accept=".pdf,.doc,.docx"
-                      onChange={(e) => setResume(e.target.files?.[0] || null)}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0] || null;
+                        setResume(file);
+                        validateField("resume", file);
+                      }}
                     />
                   </div>
 
@@ -223,11 +280,18 @@ export default function WorkWithUs() {
                     }`}
                     placeholder="Resumo das qualificações"
                     value={summary}
-                    onChange={(e) => setSummary(e.target.value)}
+                    onChange={(e) => {
+                      setSummary(e.target.value);
+                      validateField("summary", e.target.value);
+                    }}
                   />
                 </div>
 
-                <button className={styles.button} onClick={handleSubmit}>
+                <button
+                  className={styles.button}
+                  onClick={handleSubmit}
+                  disabled={!isFormComplete}
+                >
                   Enviar
                 </button>
               </section>

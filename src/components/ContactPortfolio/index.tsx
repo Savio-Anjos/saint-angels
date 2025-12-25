@@ -6,55 +6,56 @@ import { Mail, Phone, Instagram, Linkedin, GitHub } from "react-feather";
 import { useScreenWidth } from "@/Hook/hook";
 
 export default function ContactPortfolio() {
-  const isWideScreen = useScreenWidth(1600);
+  const { isMatch } = useScreenWidth(1600);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const [generalError, setGeneralError] = useState("");
   const [nameError, setNameError] = useState("");
   const [emailError, setEmailError] = useState("");
   const [messageError, setMessageError] = useState("");
+  const [generalError, setGeneralError] = useState("");
+
+  // Verifica se o formulário está completamente válido
+  const isFormValid =
+    name.trim() !== "" &&
+    email.trim() !== "" &&
+    /\S+@\S+\.\S+/.test(email) &&
+    message.trim() !== "";
+
+  // Validação em tempo real
+  const validateName = (value: string) => {
+    setNameError(value.trim() ? "" : "O nome é obrigatório.");
+  };
+
+  const validateEmail = (value: string) => {
+    if (!value.trim()) {
+      setEmailError("O email é obrigatório.");
+    } else if (!/\S+@\S+\.\S+/.test(value)) {
+      setEmailError("Digite um email válido.");
+    } else {
+      setEmailError("");
+    }
+  };
+
+  const validateMessage = (value: string) => {
+    setMessageError(value.trim() ? "" : "A mensagem não pode ficar vazia.");
+  };
 
   const handleSubmit = () => {
-    let hasError = false;
-
-    setGeneralError("");
-    setNameError("");
-    setEmailError("");
-    setMessageError("");
-
-    if (!name && !email && !message) {
-      setGeneralError("Preencha todos os campos.");
+    if (!isFormValid) {
+      setGeneralError("Preencha todos os campos corretamente para enviar.");
       return;
     }
 
-    if (!name) {
-      setNameError("O nome é obrigatório.");
-      hasError = true;
-    }
+    console.log("Mensagem enviada:", { name, email, message });
 
-    if (!email) {
-      setEmailError("O email é obrigatório.");
-      hasError = true;
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      setEmailError("Digite um email válido.");
-      hasError = true;
-    }
-
-    if (!message) {
-      setMessageError("A mensagem não pode ficar vazia.");
-      hasError = true;
-    }
-
-    if (hasError) return;
-
-    console.log({ name, email, message });
-
+    // Reset do formulário
     setName("");
     setEmail("");
     setMessage("");
+    setGeneralError("");
   };
 
   return (
@@ -66,13 +67,11 @@ export default function ContactPortfolio() {
       </div>
 
       <section className={styles.content}>
-        {/* ==== OPÇÕES DE CONTATO ==== */}
         <div className={styles.optioncontact}>
           <div className={styles.containerEmail}>
             <div className={styles.containerTitleEmail}>
               <h3 className={styles.titleEmail}>Email</h3>
             </div>
-
             <div className={styles.email}>
               <Mail />
               <p>savioanjos2020@gmail.com</p>
@@ -83,17 +82,15 @@ export default function ContactPortfolio() {
             <div className={styles.containerTitleWhatsApp}>
               <h3>WhatsApp</h3>
             </div>
-
             <div className={styles.whatsApp}>
               <Phone />
               <p>99999999999999</p>
             </div>
           </div>
 
-          {isWideScreen && (
+          {isMatch && (
             <div className={styles.socialMedia}>
               <h3 className={styles.titleSocial}>Minhas Redes</h3>
-
               <div className={styles.containerSocial}>
                 <a
                   href="https://github.com/Savio-Anjos"
@@ -102,7 +99,6 @@ export default function ContactPortfolio() {
                 >
                   <GitHub className={styles.social} />
                 </a>
-
                 <a
                   href="https://www.linkedin.com/in/savio-anjos/"
                   target="_blank"
@@ -110,7 +106,6 @@ export default function ContactPortfolio() {
                 >
                   <Linkedin className={styles.social} />
                 </a>
-
                 <a
                   href="https://www.instagram.com/savioanjos.dev/"
                   target="_blank"
@@ -123,7 +118,6 @@ export default function ContactPortfolio() {
           )}
         </div>
 
-        {/* ==== CARD FORMULÁRIO ==== */}
         <div className={styles.cardContact}>
           {generalError && (
             <div className={styles.errorBox}>{generalError}</div>
@@ -143,7 +137,10 @@ export default function ContactPortfolio() {
               }`}
               placeholder="Digite seu nome completo"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                validateName(e.target.value);
+              }}
             />
 
             {emailError && (
@@ -155,7 +152,10 @@ export default function ContactPortfolio() {
               }`}
               placeholder="Seu E-mail"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                validateEmail(e.target.value);
+              }}
             />
 
             {messageError && (
@@ -167,11 +167,18 @@ export default function ContactPortfolio() {
               }`}
               placeholder="Escreva sua mensagem aqui..."
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                validateMessage(e.target.value);
+              }}
             />
 
             <div className={styles.containerButton}>
-              <button className={styles.button} onClick={handleSubmit}>
+              <button
+                className={styles.button}
+                onClick={handleSubmit}
+                disabled={!isFormValid}
+              >
                 Enviar Mensagem
               </button>
             </div>

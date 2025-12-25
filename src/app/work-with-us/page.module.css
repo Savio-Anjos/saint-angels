@@ -152,12 +152,42 @@
   transition: transform 0.25s ease;
 }
 
+.responsibility {
+  background-color: var(--color-blue-700);
+  border-radius: 5px;
+  outline: none;
+  border: 2px solid var(--color-blue-400);
+  width: 100%;
+
+  padding-left: 1rem;
+  font-family: var(--font-roboto);
+  font-size: var(--font-size-xxs);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+select.list:invalid,
+select.list option[value=""] {
+  color: #aaaaaa;
+  opacity: 0.8;
+}
+
+select.list option:disabled {
+  color: #aaaaaa;
+  opacity: 0.7;
+}
+
+select.list {
+  color: white;
+}
+
 .list:hover {
   transform: scale(1.03);
 }
 
 .list:focus {
   outline: 2px solid var(--color-blue-500);
+  transform: scale(1.03);
 }
 
 input::placeholder {
@@ -185,8 +215,21 @@ input::placeholder {
 }
 
 .button:hover {
-  background-color: var(--color-blue-600);
+  background-color: var(--color-blue-700);
+  color: var(--color-gray-200);
   transform: scale(1.05);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.button:disabled:hover {
+  background-color: var(--color-blue-700);
+  transform: none;
 }
 
 .fakeFileInput {
@@ -223,15 +266,12 @@ input::placeholder {
 
 .fieldError {
   display: block;
-  width: 80%;
-  margin: 0.8rem auto -0.4rem auto;
-  padding: 0.6rem 1rem;
-  background: rgba(255, 77, 79, 0.12);
-  border: 1px solid var(--color-red-200);
-  border-radius: 6px;
+  width: 90%;
+  margin: -0.8rem 0 -0.6rem 5rem;
+
+  border-radius: 10px;
   color: var(--color-red-200);
-  font-size: var(--font-size-xxs);
-  font-weight: 600;
+  font-size: var(--font-size-ssm);
   text-align: left;
 }
 
