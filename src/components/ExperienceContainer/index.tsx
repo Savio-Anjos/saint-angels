@@ -20,11 +20,13 @@ interface Props {
 
 export function ExperienceContainer({ list, card, isLast }: Props) {
   return (
-    <div className={styles.item}>
-      <Experience {...list} isLast={isLast} />
-      <div className={styles.techCard}>
-        <CardTechnologies {...card} />
+    <main className={styles.container}>
+      <div className={styles.item}>
+        <Experience {...list} isLast={isLast} />
+        <div className={styles.techCard}>
+          <CardTechnologies {...card} />
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

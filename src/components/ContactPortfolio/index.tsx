@@ -66,9 +66,64 @@ export default function ContactPortfolio() {
       </div>
 
       <section className={styles.content}>
-        {/* LADO ESQUERDO MANTIDO */}
-        <div className={styles.optioncontact}>{/* ... sem mudanças */}</div>
+        {/* ==== OPÇÕES DE CONTATO ==== */}
+        <div className={styles.optioncontact}>
+          <div className={styles.containerEmail}>
+            <div className={styles.containerTitleEmail}>
+              <h3 className={styles.titleEmail}>Email</h3>
+            </div>
 
+            <div className={styles.email}>
+              <Mail />
+              <p>savioanjos2020@gmail.com</p>
+            </div>
+          </div>
+
+          <div className={styles.containerPhone}>
+            <div className={styles.containerTitleWhatsApp}>
+              <h3>WhatsApp</h3>
+            </div>
+
+            <div className={styles.whatsApp}>
+              <Phone />
+              <p>99999999999999</p>
+            </div>
+          </div>
+
+          {isWideScreen && (
+            <div className={styles.socialMedia}>
+              <h3 className={styles.titleSocial}>Minhas Redes</h3>
+
+              <div className={styles.containerSocial}>
+                <a
+                  href="https://github.com/Savio-Anjos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GitHub className={styles.social} />
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/savio-anjos/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Linkedin className={styles.social} />
+                </a>
+
+                <a
+                  href="https://www.instagram.com/savioanjos.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Instagram className={styles.social} />
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ==== CARD FORMULÁRIO ==== */}
         <div className={styles.cardContact}>
           {generalError && (
             <div className={styles.errorBox}>{generalError}</div>

@@ -44,68 +44,73 @@ export function PortfolioSlider() {
       <div className={styles.containerTitle}>
         <h1 className={styles.title}>Projetos realizados</h1>
       </div>
+      <div className={styles.componente}>
+        <div className={styles.content}>
+          <div className={styles.sliderContainer}>
+            <button className={styles.arrowBtn} onClick={handlePrev}>
+              <ChevronLeft size={48} color="#27e7ec" strokeWidth={1.5} />
+            </button>
 
-      <div className={styles.sliderContainer}>
-        <button className={styles.arrowBtn} onClick={handlePrev}>
-          <ChevronLeft size={48} color="#27e7ec" strokeWidth={1.5} />
-        </button>
+            <div className={styles.cardWrapper}>
+              <Swiper
+                modules={[Autoplay]}
+                loop={true}
+                slidesPerView={1}
+                autoplay={{ delay: 5000, disableOnInteraction: false }}
+                speed={400}
+                onSwiper={(s) => (swiperRef.current = s)}
+                className={styles.swiper}
+              >
+                {images.map((img, i) => (
+                  <SwiperSlide key={i}>
+                    <div className={styles.imageContainer}>
+                      <Image
+                        src={img}
+                        alt={titles[i]}
+                        fill
+                        className={styles.image}
+                        priority={i === 0}
+                      />
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
 
-        <div className={styles.cardWrapper}>
-          <Swiper
-            modules={[Autoplay]}
-            loop={true}
-            slidesPerView={1}
-            autoplay={{ delay: 4500, disableOnInteraction: false }}
-            speed={800}
-            onSwiper={(s) => (swiperRef.current = s)}
-            className={styles.swiper}
-          >
-            {images.map((img, i) => (
-              <SwiperSlide key={i}>
-                <div className={styles.imageContainer}>
-                  <Image
-                    src={img}
-                    alt={titles[i]}
-                    fill
-                    className={styles.image}
-                    priority={i === 0}
-                  />
+              <div className={styles.overlay}>
+                <div className={styles.sideBanner}>
+                  <h2 className={styles.dynamicTitle}>{titles[textIndex]}</h2>
+                  <div className={styles.containerBannerText}>
+                    <p className={styles.bannerText}>{texts[textIndex]}</p>
+                  </div>
+                  <div className={styles.buttonContainer}>
+                    <button className={styles.button}>
+                      Ver mais do projeto
+                    </button>
+                  </div>
                 </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
 
-          <div className={styles.overlay}>
-            <div className={styles.sideBanner}>
-              <h2 className={styles.dynamicTitle}>{titles[textIndex]}</h2>
-              <div className={styles.containerBannerText}>
-                <p className={styles.bannerText}>{texts[textIndex]}</p>
-              </div>
-              <div className={styles.buttonContainer}>
-                <button className={styles.button}>Ver mais do projeto</button>
+                <footer className={styles.cardFooter}>
+                  <div className={styles.cardFooterText}>
+                    <span>TypeScript</span>
+                    <span className={styles.cardFooterDot}></span>
+                    <span>JavaScript</span>
+                    <span className={styles.cardFooterDot}></span>
+                    <span>NodeJS</span>
+                    <span className={styles.cardFooterDot}></span>
+                    <span>React</span>
+                  </div>
+                </footer>
               </div>
             </div>
 
-            <footer className={styles.cardFooter}>
-              <div className={styles.cardFooterText}>
-                <span>TypeScript</span>
-                <span className={styles.cardFooterDot}></span>
-                <span>JavaScript</span>
-                <span className={styles.cardFooterDot}></span>
-                <span>NodeJS</span>
-                <span className={styles.cardFooterDot}></span>
-                <span>React</span>
-              </div>
-            </footer>
+            <button
+              className={`${styles.arrowBtn} ${styles.arrowBtnRight}`}
+              onClick={handleNext}
+            >
+              <ChevronRight size={48} color="#27e7ec" strokeWidth={1.5} />
+            </button>
           </div>
         </div>
-
-        <button
-          className={`${styles.arrowBtn} ${styles.arrowBtnRight}`}
-          onClick={handleNext}
-        >
-          <ChevronRight size={48} color="#27e7ec" strokeWidth={1.5} />
-        </button>
       </div>
     </main>
   );

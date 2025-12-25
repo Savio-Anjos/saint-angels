@@ -1,6 +1,14 @@
 .container {
   background-color: var(--color-blue-850);
   padding: 4rem 3rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.componente {
+  width: 100rem;
 }
 
 .containerTitle {
