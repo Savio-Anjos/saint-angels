@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./styles.module.css";
 import Image from "next/image";
 import globo from "@/../public/globo.svg";
@@ -8,7 +8,19 @@ import { useScreenWidth } from "@/Hook/hook";
 
 export function Contact() {
   const { ref, isVisible } = useScreenWidth(0);
-  const showGlobo = useScreenWidth(1100);
+
+  const [showGlobo, setShowGlobo] = useState(false);
+
+  useEffect(() => {
+    const checkWidth = () => {
+      setShowGlobo(window.innerWidth >= 1450);
+    };
+
+    checkWidth();
+    window.addEventListener("resize", checkWidth);
+
+    return () => window.removeEventListener("resize", checkWidth);
+  }, []);
 
   const [email, setEmail] = useState("");
   const [fone, setFone] = useState("");
@@ -19,14 +31,15 @@ export function Contact() {
   const [messageError, setMessageError] = useState("");
   const [generalError, setGeneralError] = useState("");
 
-  // Verifica se o formulário está completo e válido
   const isFormValid =
     email.trim() !== "" &&
     /\S+@\S+\.\S+/.test(email) &&
     fone.length === 11 &&
-    message.trim() !== "";
+    message.trim() !== "" &&
+    !emailError &&
+    !foneError &&
+    !messageError;
 
-  // Validação em tempo real
   const validateEmail = (value: string) => {
     if (!value) {
       setEmailError("O email é obrigatório.");
@@ -56,6 +69,10 @@ export function Contact() {
   };
 
   const handleSubmit = () => {
+    validateEmail(email);
+    validateFone(fone);
+    validateMessage(message);
+
     if (!isFormValid) {
       setGeneralError("Preencha todos os campos corretamente para enviar.");
       return;
@@ -63,7 +80,6 @@ export function Contact() {
 
     console.log("Formulário enviado:", { email, fone, message });
 
-    // Reset
     setEmail("");
     setFone("");
     setMessage("");

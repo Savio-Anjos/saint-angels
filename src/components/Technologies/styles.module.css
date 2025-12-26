@@ -1,7 +1,6 @@
 .container {
   background-color: var(--color-blue-1100);
 
-  position: relative;
   width: 100%;
   height: 100vh;
   display: flex;
@@ -178,54 +177,68 @@
 
 @media (min-width: 320px) and (max-width: 500px) {
   .title {
-    margin: -6rem 0 20px 0;
+    margin: 0rem 0 20px 0;
 
     font-size: var(--font-size-xl);
+  }
+
+  .page {
+    height: 0;
   }
 }
 
 @media (min-width: 500px) and (max-width: 600px) {
   .title {
-    margin: -6rem 0 20px 0;
+    margin: 0rem 0 20px 0;
 
     width: 20rem;
 
     font-size: var(--font-size-xl);
   }
-}
 
-@media (min-width: 600px) and (max-width: 800px) {
-  .title {
-    margin: -6rem 0 20px 0;
-
-    font-size: var(--font-size-xl);
+  .page {
+    height: 0;
   }
 }
+
 @media (min-width: 600px) and (max-width: 800px) {
   .title {
-    margin: -6rem 0 20px 0;
+    margin: 0rem 0 20px 0;
 
     font-size: var(--font-size-xl);
-    width: 30rem;
+
+    width: 20rem;
+  }
+
+  .page {
+    height: 0;
   }
 }
 
 @media (min-width: 800px) and (max-width: 1000px) {
   .title {
-    margin: -6rem 0 20px 0;
+    margin: 0rem 0 20px 0;
 
     font-size: var(--font-size-xl);
 
     width: 30rem;
   }
+
+  .page {
+    height: 0;
+  }
 }
 
 @media (min-width: 1000px) and (max-width: 1200px) {
   .title {
-    margin: -6rem 0 20px 0;
+    margin: 0rem 0 20px 0;
 
     width: 30rem;
 
     font-size: var(--font-size-xxl);
+  }
+
+  .page {
+    height: 0;
   }
 }
