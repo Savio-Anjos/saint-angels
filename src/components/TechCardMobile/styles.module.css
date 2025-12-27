@@ -70,6 +70,12 @@
     border-radius: 12px 12px 0 0;
   }
 
+  .title {
+    font-family: var(--font-inter);
+    font-weight: 300;
+    font-size: var(--font-size-smm);
+  }
+
   .image {
     width: 40px;
     height: 40px;
@@ -92,6 +98,12 @@
     width: 13rem;
     height: 3rem;
     border-radius: 12px 12px 0 0;
+  }
+
+  .title {
+    font-family: var(--font-inter);
+    font-weight: 300;
+    font-size: var(--font-size-smm);
   }
 
   .image {
@@ -145,6 +157,12 @@
     width: 5rem;
     height: 5rem;
   }
+
+  .title {
+    font-family: var(--font-inter);
+    font-weight: 300;
+    font-size: var(--font-size-smm);
+  }
 }
 
 @media (min-width: 1000px) and (max-width: 1200px) {
@@ -168,5 +186,11 @@
   .image {
     width: 6.5rem;
     height: 6.5rem;
+  }
+
+  .title {
+    font-family: var(--font-inter);
+    font-weight: 300;
+    font-size: var(--font-size-sm);
   }
 }

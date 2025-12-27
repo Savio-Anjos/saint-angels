@@ -1,24 +1,24 @@
 "use client";
 
 import { FiArrowRight } from "react-icons/fi";
-import Image from "next/image";
 import styles from "./styles.module.css";
-
 import { useRouter } from "next/navigation";
 import { CollaboratorCard } from "../ColaboratorCard";
-import { useScreenWidth } from "@/Hook/hook";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+interface Collaborator {
+  name: string;
+  username: string;
+  role: string;
+  description: string;
+  link: string;
+  profileImage: string;
+}
 
 export function Collaborators() {
   const router = useRouter();
-
-  interface Collaborator {
-    name: string;
-    username: string;
-    role: string;
-    description: string;
-    link: string;
-    profileImage: string;
-  }
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   const collaborators: Collaborator[] = [
     {
@@ -26,7 +26,7 @@ export function Collaborators() {
       username: "savioanjos",
       role: "Desenvolvedor full-stack",
       description:
-        "Sávio Anjos é um Desenvolvedor Full Stack altamente dedicado, com uma paixão inabalável pela tecnologia e inovação. Ele transforma ideias complexas em soluções robustas e escaláveis, linha por linha, sempre priorizando a eficiência e a criatividade em cada projeto que assume.",
+        "Sávio Anjos é um Desenvolvedor Full Stack altamente dedicado, com uma paixão inabalável pela tecnologia e inovação. Ele transforma ideias complexas em soluções robustas e escaláveis.",
       link: "#",
       profileImage: "/ProfileImages/savio-anjos.jpeg",
     },
@@ -35,7 +35,7 @@ export function Collaborators() {
       username: "monicaanjos",
       role: "UI/UX Designer",
       description:
-        "Mônica Anjos é uma Designer UI/UX talentosa e visionária, especializada em criar experiências digitais intuitivas, envolventes e impactantes. Com um olhar aguçado para detalhes, ela converte conceitos abstratos em interfaces visuais elegantes, simples e altamente funcionais, elevando a interação do usuário a um novo patamar.",
+        "Mônica Anjos é uma Designer UI/UX talentosa e visionária, especializada em criar experiências digitais intuitivas.",
       link: "#",
       profileImage: "/ProfileImages/monica-anjos.jpeg",
     },
@@ -44,50 +44,72 @@ export function Collaborators() {
       username: "eduardoanjos",
       role: "Desenvolvedor Front-end",
       description:
-        "Eduardo Anjos é um Desenvolvedor Front-end criativo e meticuloso, com expertise em construir interfaces digitais impressionantes, responsivas e acessíveis. Para ele, o front-end representa o ponto de encontro perfeito entre tecnologia e design, onde ele dá vida a conceitos inovadores que cativam e facilitam a navegação dos usuários.",
+        "Olá, sou Eduardo Cauã, Desenvolvedor Front-end apaixonado por criar interfaces digitais incríveis e responsivas. Para mim, o front-end é onde a tecnologia ganha vida.",
       link: "#",
       profileImage: "/ProfileImages/eduardo-anjos.jpeg",
     },
   ];
 
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 1150);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const carouselData = useMemo(() => {
+    return isMobile ? [...collaborators, ...collaborators] : collaborators;
+  }, [isMobile, collaborators]);
+
+  useEffect(() => {
+    if (!isMobile || !carouselRef.current) return;
+
+    const container = carouselRef.current;
+    const interval = setInterval(() => {
+      const cardWidth = container.firstElementChild?.clientWidth || 0;
+      container.scrollBy({ left: cardWidth, behavior: "smooth" });
+
+      const maxScroll = container.scrollWidth / 2 - container.clientWidth;
+
+      if (container.scrollLeft >= maxScroll) {
+        setTimeout(() => {
+          container.scrollLeft = 0;
+        }, 300);
+      }
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, [isMobile]);
+
   return (
-    <div className={styles.container}>
+    <section className={styles.container}>
       <div className={styles.containerTitle}>
         <h1 className={styles.title}>Colaboradores</h1>
       </div>
 
-      <div className={styles.content}>
-        {collaborators.map((collaborator, index) => {
-          const { ref, isVisible } = useScreenWidth(0);
-          const direction = index % 2 === 0 ? "from-right" : "from-left";
-
-          return (
-            <div
-              key={index}
-              ref={ref}
-              className={`reveal ${direction} ${isVisible ? "show" : ""}`}
-            >
-              <CollaboratorCard {...collaborator} />
-            </div>
-          );
-        })}
+      <div className={styles.content} ref={carouselRef}>
+        {carouselData.map((collaborator, index) => (
+          <div
+            key={`${collaborator.username}-${index}`}
+            className={styles.carouselItem}
+          >
+            <CollaboratorCard {...collaborator} />
+          </div>
+        ))}
       </div>
-
       <div className={styles.containerDoubt}>
         <h3 className={styles.doubt}>
           Quer trabalhar conosco <span className={styles.differential}>?</span>
         </h3>
 
-        <div className={styles.buttonContainer}>
-          <div onClick={() => router.push("/work-with-us")}>
-            <span className={styles.button}>Começar agora</span>
-          </div>
-          <div className={styles.space}> </div>
-          <div>
-            <FiArrowRight className={styles.FiArrowRight} />
-          </div>
+        <div
+          className={styles.buttonContainer}
+          onClick={() => router.push("/work-with-us")}
+        >
+          <span className={styles.button}>Começar agora</span>
+          <FiArrowRight className={styles.FiArrowRight} />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
