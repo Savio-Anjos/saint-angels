@@ -12,7 +12,6 @@ import {
   Instagram,
   Linkedin,
   GitHub,
-  Home,
   Code,
   User,
   FileText,
@@ -21,6 +20,7 @@ import {
   BookOpen,
   CheckSquare,
   X,
+  Home,
 } from "react-feather";
 
 interface SideBarProps {
@@ -28,7 +28,7 @@ interface SideBarProps {
 }
 
 export default function SideBar({ children }: SideBarProps) {
-  const router = useRouter(); // ✅ router
+  const router = useRouter();
   const [activeSection, setActiveSection] = useState("description");
   const [isMobile, setIsMobile] = useState(false);
   const [isOpen, setIsOpen] = useState(false);

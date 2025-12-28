@@ -47,6 +47,10 @@ export function Footer() {
               <h2>Contato</h2>
               <h2>Projetos</h2>
               <h2>Tecnologias</h2>
+              <h2>Escolher</h2>
+              <h2>Fale conosco</h2>
+              <h2>Colaboradores</h2>
+              <h2>Trabalho</h2>
             </div>
           </div>
 
