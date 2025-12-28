@@ -52,7 +52,37 @@
   height: 64px;
 }
 
-@media (min-width: 320px) and (max-width: 500px) {
+@media (max-width: 400px) {
+  .content {
+    background-color: var(--color-blue-800);
+    border-radius: 12px;
+
+    width: 100%;
+    max-width: 9rem;
+    height: 17rem;
+
+    margin-top: -6rem;
+  }
+
+  .containerTitle {
+    width: 9rem;
+    height: 3rem;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .title {
+    font-family: var(--font-inter);
+    font-weight: 300;
+    font-size: var(--font-size-smm);
+  }
+
+  .image {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (min-width: 400px) and (max-width: 500px) {
   .content {
     background-color: var(--color-blue-800);
     border-radius: 12px;

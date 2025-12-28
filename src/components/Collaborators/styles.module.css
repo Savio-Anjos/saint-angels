@@ -26,6 +26,12 @@
   align-items: center;
 }
 
+.carouselItem {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 @media (max-width: 1149px) {
   .content {
     flex-direction: row;
@@ -43,8 +49,6 @@
   .carouselItem {
     flex: 0 0 85%;
     scroll-snap-align: center;
-    display: flex;
-    justify-content: center;
   }
 }
 
@@ -52,11 +56,25 @@
   .content {
     flex-direction: column;
   }
+}
 
-  .carouselItem {
-    display: flex;
-    justify-content: center;
-  }
+.reveal {
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.fromLeft {
+  transform: translateX(-50px);
+}
+
+.fromRight {
+  transform: translateX(50px);
+}
+
+.show {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .containerDoubt {
@@ -107,45 +125,27 @@
 
 @media (min-width: 320px) and (max-width: 500px) {
   .containerDoubt {
-    display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
   }
 
   .buttonContainer {
-    background-color: var(--color-blue-500);
-    color: var(--color-blue-900);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-
     width: 16rem;
     height: 2.9rem;
-
-    border-radius: 5px;
-
-    margin-top: 2rem;
-    margin-bottom: 10rem;
-
-    cursor: pointer;
-
     gap: 0.6rem;
   }
 
   .button {
-    font-weight: bold;
     font-size: var(--font-size-xs);
   }
 
   .FiArrowRight {
     font-size: 2.5rem;
-    margin: 0 1rem 0 0rem;
+    margin: 0 1rem 0 0;
   }
-}
 
-.name {
-  font-size: var(--font-size-lgs);
+  .doubt {
+    font-size: var(--font-size-smm);
+  }
 }

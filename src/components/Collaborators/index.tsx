@@ -19,6 +19,7 @@ export function Collaborators() {
   const router = useRouter();
   const carouselRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [visibleItems, setVisibleItems] = useState<number[]>([]);
 
   const collaborators: Collaborator[] = [
     {
@@ -26,7 +27,7 @@ export function Collaborators() {
       username: "savioanjos",
       role: "Desenvolvedor full-stack",
       description:
-        "Sávio Anjos é um Desenvolvedor Full Stack altamente dedicado, com uma paixão inabalável pela tecnologia e inovação. Ele transforma ideias complexas em soluções robustas e escaláveis.",
+        "Sávio Anjos é um Desenvolvedor Full Stack altamente dedicado, com uma paixão inabalável pela tecnologia e inovação.",
       link: "#",
       profileImage: "/ProfileImages/savio-anjos.jpeg",
     },
@@ -34,8 +35,7 @@ export function Collaborators() {
       name: "Mônica Anjos",
       username: "monicaanjos",
       role: "UI/UX Designer",
-      description:
-        "Mônica Anjos é uma Designer UI/UX talentosa e visionária, especializada em criar experiências digitais intuitivas.",
+      description: "Mônica Anjos é uma Designer UI/UX talentosa e visionária.",
       link: "#",
       profileImage: "/ProfileImages/monica-anjos.jpeg",
     },
@@ -44,7 +44,7 @@ export function Collaborators() {
       username: "eduardoanjos",
       role: "Desenvolvedor Front-end",
       description:
-        "Olá, sou Eduardo Cauã, Desenvolvedor Front-end apaixonado por criar interfaces digitais incríveis e responsivas. Para mim, o front-end é onde a tecnologia ganha vida.",
+        "Olá, sou Eduardo Cauã, Desenvolvedor Front-end apaixonado por criar interfaces digitais incríveis.",
       link: "#",
       profileImage: "/ProfileImages/eduardo-anjos.jpeg",
     },
@@ -59,12 +59,36 @@ export function Collaborators() {
 
   const carouselData = useMemo(() => {
     return isMobile ? [...collaborators, ...collaborators] : collaborators;
-  }, [isMobile, collaborators]);
+  }, [isMobile]);
+
+  useEffect(() => {
+    const elements = document.querySelectorAll(`.${styles.reveal}`);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = Number((entry.target as HTMLElement).dataset.index);
+
+            setVisibleItems((prev) =>
+              prev.includes(index) ? prev : [...prev, index]
+            );
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!isMobile || !carouselRef.current) return;
 
     const container = carouselRef.current;
+
     const interval = setInterval(() => {
       const cardWidth = container.firstElementChild?.clientWidth || 0;
       container.scrollBy({ left: cardWidth, behavior: "smooth" });
@@ -88,15 +112,28 @@ export function Collaborators() {
       </div>
 
       <div className={styles.content} ref={carouselRef}>
-        {carouselData.map((collaborator, index) => (
-          <div
-            key={`${collaborator.username}-${index}`}
-            className={styles.carouselItem}
-          >
-            <CollaboratorCard {...collaborator} />
-          </div>
-        ))}
+        {carouselData.map((collaborator, index) => {
+          const direction =
+            index % 2 === 0 ? styles.fromLeft : styles.fromRight;
+
+          return (
+            <div
+              className={styles.carouselItem}
+              key={`${collaborator.username}-${index}`}
+            >
+              <div
+                className={`${styles.reveal} ${direction} ${
+                  visibleItems.includes(index) ? styles.show : ""
+                }`}
+                data-index={index}
+              >
+                <CollaboratorCard {...collaborator} />
+              </div>
+            </div>
+          );
+        })}
       </div>
+
       <div className={styles.containerDoubt}>
         <h3 className={styles.doubt}>
           Quer trabalhar conosco <span className={styles.differential}>?</span>
