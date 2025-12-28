@@ -162,7 +162,6 @@
     margin-top: 0.4rem;
   }
 
-  /* 🔴 ÚNICA CORREÇÃO REAL */
   .containerDescription {
     transform: translate(-208px, 0px);
   }
@@ -228,7 +227,7 @@
   }
 }
 
-@media (min-width: 1300px) and (max-width: 1700px) {
+@media (min-width: 1300px) and (max-width: 2080px) {
   .containerList {
     width: 100%;
   }

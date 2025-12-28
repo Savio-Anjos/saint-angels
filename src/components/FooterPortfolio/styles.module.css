@@ -82,7 +82,12 @@
 
   .containerLogo {
     align-items: flex-start;
-    padding-top: 1rem;
+    width: 1rem;
+  }
+
+  .logo {
+    width: 6.1rem;
+    height: 6.1rem;
   }
 
   .containerTitle {
@@ -104,6 +109,11 @@
   .containerLogo {
     align-items: flex-start;
     padding-top: 1rem;
+  }
+
+  .logo {
+    width: 7.1rem;
+    height: 7.1rem;
   }
 
   .containerTitle {

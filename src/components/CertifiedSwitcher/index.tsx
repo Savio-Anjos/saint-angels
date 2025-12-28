@@ -1,7 +1,6 @@
-// CertifiedSwitcher.tsx (igual ao seu original)
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Shuffle } from "react-feather";
 import styles from "./styles.module.css";
 import { CertifiedSliders } from "../CertifiedSliders";
@@ -10,6 +9,13 @@ import { CertifiedList } from "../CertifiedList";
 export function CertifiedSwitcher() {
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
   const [showAll, setShowAll] = useState(false);
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    setAnimate(false);
+    const t = setTimeout(() => setAnimate(true), 50);
+    return () => clearTimeout(t);
+  }, [viewMode]);
 
   return (
     <>
@@ -27,17 +33,29 @@ export function CertifiedSwitcher() {
       </div>
 
       <section className={styles.content}>
-        <div
-          className={viewMode === "cards" ? styles.fadeWrapper : styles.hidden}
-        >
-          {viewMode === "cards" && <CertifiedSliders />}
-        </div>
+        {viewMode === "cards" && (
+          <div
+            style={{
+              opacity: animate ? 1 : 0,
+              transform: animate ? "translateX(0)" : "translateX(-120px)",
+              transition: "opacity 0.8s ease, transform 0.8s ease",
+            }}
+          >
+            <CertifiedSliders />
+          </div>
+        )}
 
-        <div
-          className={viewMode === "list" ? styles.fadeWrapper : styles.hidden}
-        >
-          {viewMode === "list" && <CertifiedList showAll={showAll} />}
-        </div>
+        {viewMode === "list" && (
+          <div
+            style={{
+              opacity: animate ? 1 : 0,
+              transform: animate ? "translateX(0)" : "translateX(120px)",
+              transition: "opacity 0.8s ease, transform 0.8s ease",
+            }}
+          >
+            <CertifiedList showAll={showAll} />
+          </div>
+        )}
       </section>
 
       {viewMode === "list" && (

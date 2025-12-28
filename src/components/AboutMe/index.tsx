@@ -15,6 +15,7 @@ import { Canvas } from "@react-three/fiber";
 
 export default function AboutMe() {
   const [showRobot, setShowRobot] = useState(false);
+  const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -27,6 +28,11 @@ export default function AboutMe() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    const t = setTimeout(() => setAnimate(true), 100);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <section className={styles.component}>
       <section className={styles.container}>
@@ -36,9 +42,15 @@ export default function AboutMe() {
           </div>
 
           <div className={styles.content}>
-            {/* ================= ROBÔ (SÓ >= 1500px) ================= */}
             {showRobot && (
-              <div className={styles.robot}>
+              <div
+                className={styles.robot}
+                style={{
+                  opacity: animate ? 1 : 0,
+                  transform: animate ? "translateX(0)" : "translateX(-80px)",
+                  transition: "opacity 0.8s ease, transform 0.8s ease",
+                }}
+              >
                 <Canvas camera={{ position: [0, 0.6, 5], fov: 42 }}>
                   <ambientLight intensity={0.6} color="#ccffff" />
                   <directionalLight position={[5, 8, 5]} intensity={1.2} />
@@ -50,8 +62,14 @@ export default function AboutMe() {
               </div>
             )}
 
-            {/* ================= CONTEÚDO ================= */}
-            <div className={styles.skills}>
+            <div
+              className={styles.skills}
+              style={{
+                opacity: animate ? 1 : 0,
+                transform: animate ? "translateX(0)" : "translateX(80px)",
+                transition: "opacity 0.8s ease, transform 0.8s ease",
+              }}
+            >
               <div className={styles.user}>
                 <Image
                   src={fotoSavio}

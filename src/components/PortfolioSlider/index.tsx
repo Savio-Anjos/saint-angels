@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
+
+import { useRef, useState, useEffect } from "react";
 import styles from "./styles.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
@@ -28,6 +29,12 @@ const texts = [
 export function PortfolioSlider() {
   const swiperRef = useRef<any>(null);
   const [textIndex, setTextIndex] = useState(0);
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setAnimate(true), 100);
+    return () => clearTimeout(t);
+  }, []);
 
   const handleNext = () => {
     swiperRef.current?.slideNext();
@@ -44,7 +51,15 @@ export function PortfolioSlider() {
       <div className={styles.containerTitle}>
         <h1 className={styles.title}>Projetos realizados</h1>
       </div>
-      <div className={styles.componente}>
+
+      <div
+        className={styles.componente}
+        style={{
+          opacity: animate ? 1 : 0,
+          transform: animate ? "translateX(0)" : "translateX(120px)",
+          transition: "opacity 1s ease, transform 1s ease",
+        }}
+      >
         <div className={styles.content}>
           <div className={styles.sliderContainer}>
             <button className={styles.arrowBtn} onClick={handlePrev}>
@@ -54,7 +69,7 @@ export function PortfolioSlider() {
             <div className={styles.cardWrapper}>
               <Swiper
                 modules={[Autoplay]}
-                loop={true}
+                loop
                 slidesPerView={1}
                 autoplay={{ delay: 5000, disableOnInteraction: false }}
                 speed={400}
@@ -79,9 +94,11 @@ export function PortfolioSlider() {
               <div className={styles.overlay}>
                 <div className={styles.sideBanner}>
                   <h2 className={styles.dynamicTitle}>{titles[textIndex]}</h2>
+
                   <div className={styles.containerBannerText}>
                     <p className={styles.bannerText}>{texts[textIndex]}</p>
                   </div>
+
                   <div className={styles.buttonContainer}>
                     <button className={styles.button}>
                       Ver mais do projeto
@@ -92,11 +109,11 @@ export function PortfolioSlider() {
                 <footer className={styles.cardFooter}>
                   <div className={styles.cardFooterText}>
                     <span>TypeScript</span>
-                    <span className={styles.cardFooterDot}></span>
+                    <span className={styles.cardFooterDot} />
                     <span>JavaScript</span>
-                    <span className={styles.cardFooterDot}></span>
+                    <span className={styles.cardFooterDot} />
                     <span>NodeJS</span>
-                    <span className={styles.cardFooterDot}></span>
+                    <span className={styles.cardFooterDot} />
                     <span>React</span>
                   </div>
                 </footer>

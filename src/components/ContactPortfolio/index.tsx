@@ -1,12 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./styles.module.css";
 import { Mail, Phone, Instagram, Linkedin, GitHub } from "react-feather";
 import { useScreenWidth } from "@/Hook/hook";
 
 export default function ContactPortfolio() {
   const { isMatch } = useScreenWidth(1600);
+
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setAnimate(true), 50);
+    return () => clearTimeout(t);
+  }, []);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -17,14 +24,12 @@ export default function ContactPortfolio() {
   const [messageError, setMessageError] = useState("");
   const [generalError, setGeneralError] = useState("");
 
-  // Verifica se o formulário está completamente válido
   const isFormValid =
     name.trim() !== "" &&
     email.trim() !== "" &&
     /\S+@\S+\.\S+/.test(email) &&
     message.trim() !== "";
 
-  // Validação em tempo real
   const validateName = (value: string) => {
     setNameError(value.trim() ? "" : "O nome é obrigatório.");
   };
@@ -51,7 +56,6 @@ export default function ContactPortfolio() {
 
     console.log("Mensagem enviada:", { name, email, message });
 
-    // Reset do formulário
     setName("");
     setEmail("");
     setMessage("");
@@ -67,7 +71,14 @@ export default function ContactPortfolio() {
       </div>
 
       <section className={styles.content}>
-        <div className={styles.optioncontact}>
+        <div
+          className={styles.optioncontact}
+          style={{
+            opacity: animate ? 1 : 0,
+            transform: animate ? "translateX(0)" : "translateX(-120px)",
+            transition: "opacity 0.8s ease, transform 0.8s ease",
+          }}
+        >
           <div className={styles.containerEmail}>
             <div className={styles.containerTitleEmail}>
               <h3 className={styles.titleEmail}>Email</h3>
@@ -118,7 +129,14 @@ export default function ContactPortfolio() {
           )}
         </div>
 
-        <div className={styles.cardContact}>
+        <div
+          className={styles.cardContact}
+          style={{
+            opacity: animate ? 1 : 0,
+            transform: animate ? "translateX(0)" : "translateX(120px)",
+            transition: "opacity 0.8s ease, transform 0.8s ease",
+          }}
+        >
           {generalError && (
             <div className={styles.errorBox}>{generalError}</div>
           )}

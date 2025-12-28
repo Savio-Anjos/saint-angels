@@ -1,11 +1,13 @@
-"use client"; // Necessário para Next.js App Router
+"use client";
 
 import styles from "./stylers.module.css";
 import { useEffect, useMemo, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadStarsPreset } from "@tsparticles/preset-stars";
+
 export default function Description() {
   const [init, setInit] = useState(false);
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -15,6 +17,14 @@ export default function Description() {
     });
   }, []);
 
+  useEffect(() => {
+    if (!init) return;
+    const timer = setTimeout(() => {
+      setShow(true);
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [init]);
+
   const particlesOptions = useMemo(
     () => ({
       preset: "stars",
@@ -23,7 +33,6 @@ export default function Description() {
           value: "transparent",
         },
       },
-
       particles: {
         number: {
           value: 80,
@@ -61,22 +70,26 @@ export default function Description() {
 
   return (
     <main className={styles.container}>
-      <div className={styles.particlesContainer}>
-        <Particles
-          id="tsparticles"
-          options={particlesOptions}
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            zIndex: 1,
-          }}
-        />
-      </div>
+      <Particles
+        id="tsparticles"
+        options={particlesOptions}
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 1,
+        }}
+      />
 
-      <section className={styles.content}>
+      <section
+        className={styles.content}
+        style={{
+          position: "relative",
+          zIndex: 2,
+          opacity: show ? 1 : 0,
+          transform: show ? "translateY(0)" : "translateY(-40px)",
+          transition: "opacity 0.8s ease, transform 0.8s ease",
+        }}
+      >
         <div className={styles.containerTitle}>
           <h1 className={styles.title}>Sávio Anjos</h1>
         </div>
@@ -91,19 +104,14 @@ export default function Description() {
             inovação. A programação é mais do que um trabalho para mim — é a
             forma como transformo ideias em realidade,{" "}
             <span className={styles.differential}>
-              Escrevendo o futuro a cada linha.
+              escrevendo o futuro a cada linha.
             </span>
           </p>
         </div>
 
         <div className={styles.containerButtons}>
-          <div className={styles.containerButtonProjects}>
-            <button className={styles.buttonProjects}>Ver Projetos</button>
-          </div>
-
-          <div className={styles.containerButtondownload}>
-            <button className={styles.buttonDownload}>Baixar CV</button>
-          </div>
+          <button className={styles.buttonProjects}>Ver Projetos</button>
+          <button className={styles.buttonDownload}>Baixar CV</button>
         </div>
       </section>
     </main>
