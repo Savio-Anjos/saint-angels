@@ -8,25 +8,9 @@ import "swiper/css";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "react-feather";
 
-import banercomposisound from "@/../public/banner-composisound.png";
-import bannercomposisoundcompositions from "@/../public/banner-composisound-compositions.png";
-import bannercomposisoundcontact from "@/../public/banner-composisound-contact.png";
+import { PortfolioSliderProps } from "./types";
 
-const images = [
-  banercomposisound,
-  bannercomposisoundcompositions,
-  bannercomposisoundcontact,
-];
-
-const titles = ["ComposiSound", "MusicAI", "SoundShare"];
-
-const texts = [
-  "Site oficial que apresenta o universo musical do compositor Eliel Anjos. Reúne suas principais obras, influências, processo criativo e experimentações sonoras em uma experiência visual imersiva, moderna e totalmente responsiva.",
-  "Plataforma de inteligência artificial para composição musical. Gera trilhas sonoras originais em segundos com base em estilo, emoção e duração desejada. Ideal para vídeos, jogos e produções audiovisuais.",
-  "Rede colaborativa para músicos, produtores e compositores. Permite compartilhar projetos em andamento, trocar feedback em tempo real, colaborar remotamente e descobrir novos talentos ao redor do mundo.",
-];
-
-export function PortfolioSlider() {
+export function PortfolioSlider({ projects }: PortfolioSliderProps) {
   const swiperRef = useRef<any>(null);
   const [textIndex, setTextIndex] = useState(0);
   const [animate, setAnimate] = useState(false);
@@ -36,15 +20,19 @@ export function PortfolioSlider() {
     return () => clearTimeout(t);
   }, []);
 
+  if (!projects.length) return null;
+
   const handleNext = () => {
     swiperRef.current?.slideNext();
-    setTextIndex((prev) => (prev + 1) % images.length);
+    setTextIndex((prev) => (prev + 1) % projects.length);
   };
 
   const handlePrev = () => {
     swiperRef.current?.slidePrev();
-    setTextIndex((prev) => (prev - 1 + images.length) % images.length);
+    setTextIndex((prev) => (prev - 1 + projects.length) % projects.length);
   };
+
+  const activeProject = projects[textIndex];
 
   return (
     <main className={styles.container}>
@@ -63,12 +51,7 @@ export function PortfolioSlider() {
         <div className={styles.content}>
           <div className={styles.sliderContainer}>
             <button className={styles.arrowBtn} onClick={handlePrev}>
-              <ChevronLeft
-                size={48}
-                color="#27e7ec"
-                strokeWidth={1.5}
-                className={styles.left}
-              />
+              <ChevronLeft size={48} strokeWidth={1.5} />
             </button>
 
             <div className={styles.cardWrapper}>
@@ -79,14 +62,17 @@ export function PortfolioSlider() {
                 autoplay={{ delay: 5000, disableOnInteraction: false }}
                 speed={400}
                 onSwiper={(s) => (swiperRef.current = s)}
+                onSlideChange={(s) =>
+                  setTextIndex(s.realIndex % projects.length)
+                }
                 className={styles.swiper}
               >
-                {images.map((img, i) => (
-                  <SwiperSlide key={i}>
+                {projects.map((project, i) => (
+                  <SwiperSlide key={project.id}>
                     <div className={styles.imageContainer}>
                       <Image
-                        src={img}
-                        alt={titles[i]}
+                        src={project.banner}
+                        alt={project.title}
                         fill
                         className={styles.image}
                         priority={i === 0}
@@ -98,42 +84,48 @@ export function PortfolioSlider() {
 
               <div className={styles.overlay}>
                 <div className={styles.sideBanner}>
-                  <h2 className={styles.dynamicTitle}>{titles[textIndex]}</h2>
+                  <h2 className={styles.dynamicTitle}>{activeProject.title}</h2>
 
                   <div className={styles.containerBannerText}>
-                    <p className={styles.bannerText}>{texts[textIndex]}</p>
+                    <p className={styles.bannerText}>
+                      {activeProject.description}
+                    </p>
                   </div>
 
-                  <div className={styles.buttonContainer}>
-                    <button className={styles.button}>
-                      Ver mais do projeto
-                    </button>
-                  </div>
+                  {activeProject.link && (
+                    <div className={styles.buttonContainer}>
+                      <a
+                        href={activeProject.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.button}
+                      >
+                        Ver mais do projeto
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 <footer className={styles.cardFooter}>
                   <div className={styles.cardFooterText}>
-                    <span>TypeScript</span>
-                    <span className={styles.cardFooterDot} />
-                    <span>JavaScript</span>
-                    <span className={styles.cardFooterDot} />
-                    <span>NodeJS</span>
-                    <span className={styles.cardFooterDot} />
-                    <span>React</span>
+                    {activeProject.technologies.map((tech, index) => (
+                      <span key={tech}>
+                        {tech}
+                        {index < activeProject.technologies.length - 1 && (
+                          <span className={styles.cardFooterDot} />
+                        )}
+                      </span>
+                    ))}
                   </div>
                 </footer>
               </div>
             </div>
+
             <button
               className={`${styles.arrowBtn} ${styles.arrowBtnRight}`}
               onClick={handleNext}
             >
-              <ChevronRight
-                size={48}
-                color="#27e7ec"
-                strokeWidth={1.5}
-                className={styles.arrowBtnRight}
-              />
+              <ChevronRight size={48} strokeWidth={1.5} />
             </button>
           </div>
         </div>
