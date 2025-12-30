@@ -284,27 +284,20 @@ export const portfolios: PortfolioProfile[] = [
 
     certificates: [
       {
-        id: "ui-ux-figma",
+        id: "figma-design",
         platform: "Udemy",
-        title: "UI/UX Design com Figma",
-        workload: "20h",
-        image: "/portfolios/Certificates/MonicaAnjos/ui-ux-figma.jpg",
-        credentialUrl: "",
+        title: "Figma Design de interfaces do zero ao profissional",
+        workload: "14.5h",
+        image: "/portfolios/Certificates/MonicaAnjos/figma-design.jpg",
+        credentialUrl:
+          "https://www.udemy.com/certificate/UC-e58e3d1a-3a69-4a03-b605-cf8b56499805/",
       },
       {
-        id: "design-system",
-        platform: "Rocketseat",
-        title: "Design System",
-        workload: "10h",
-        image: "/portfolios/Certificates/MonicaAnjos/design-system.png",
-        credentialUrl: "",
-      },
-      {
-        id: "ux-research",
-        platform: "Coursera",
-        title: "UX Research Fundamentals",
-        workload: "12h",
-        image: "/portfolios/Certificates/MonicaAnjos/ux-research.png",
+        id: "ui-ux-design-para-iniciantes",
+        platform: "Origamid",
+        title: "UI Design para iniciantes",
+        workload: "34h",
+        image: "/portfolios/Certificates/MonicaAnjos/ui-design-iniciante.png",
         credentialUrl: "",
       },
     ],
