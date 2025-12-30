@@ -13,47 +13,42 @@ interface CollaboratorCardProps {
   profileImage: string;
 }
 
-export function CollaboratorCard({
-  name,
-  username,
-  role,
-  description,
-  link,
-  profileImage,
-}: CollaboratorCardProps) {
+export function CollaboratorCard(props: CollaboratorCardProps) {
   const router = useRouter();
 
   return (
-    <section
-      onClick={() => router.push(`/portfolios/${username}`)}
-      className={styles.card}
-      role="article"
-    >
-      <div className={styles.iconUser}>
-        <Image
-          src={profileImage}
-          alt={`Foto de perfil de ${name}`}
-          width={400}
-          height={400}
-          className={styles.userIcon}
-        />
-      </div>
-      <div className={styles["card-content"]}>
-        <h2>{name}</h2>
-        <h3 className={styles.subTitle}>{role}</h3>
-        <div className={styles.containerText}>
-          <p className={styles.text}>{description}</p>
+    <main className={styles.container}>
+      <section className={styles.card}>
+        <div className={styles.iconUser}>
+          <Image
+            src={props.profileImage}
+            alt={props.name}
+            width={400}
+            height={400}
+            className={styles.userIcon}
+          />
+        </div>
+
+        <div className={styles["card-content"]}>
+          <div>
+            <h2 className={styles.title}>{props.name}</h2>
+          </div>
+          <h3 className={styles.subTitle}>{props.role}</h3>
+
+          <div className={styles.containerText}>
+            <p className={styles.text}>{props.description}</p>
+          </div>
         </div>
         <div className={styles.containerAdd}>
           <a
-            href={link}
             className={styles.add}
-            aria-label={`Saiba mais sobre ${name}`}
+            href={props.link}
+            onClick={() => router.push(`/portfolios/${props.username}`)}
           >
             Saiba mais
           </a>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
   );
 }

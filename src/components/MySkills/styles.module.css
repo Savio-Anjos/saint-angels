@@ -1,0 +1,85 @@
+.container {
+  background-color: var(--color-blue-850);
+  width: 100%;
+}
+
+/* ================= TITLE ================= */
+.containerTitle {
+  font-size: var(--font-size-sm);
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+}
+
+/* ================= WRAPPER CENTRAL ================= */
+.component {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 27px;
+
+  width: 100%;
+  max-width: 90rem;
+  padding: 0 2rem;
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 500px) {
+  .content {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .containerTitle {
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (min-width: 500px) and (max-width: 700px) {
+  .content {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .containerTitle {
+    font-size: var(--font-size-smm);
+  }
+}
+
+@media (min-width: 700px) and (max-width: 900px) {
+  .content {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1200px) {
+  .containerTitle {
+    font-size: var(--font-size-xs);
+  }
+
+  .content {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1500px) {
+  .content {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1500px) {
+  .content {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+}

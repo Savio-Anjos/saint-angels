@@ -1,0 +1,62 @@
+.menuButton {
+  position: fixed;
+  top: 0.8rem;
+  right: 1rem;
+
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  color: var(--color-blue-500);
+
+  z-index: 100;
+}
+
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+
+  width: 100%;
+  max-width: 12rem;
+
+  background-color: rgba(10, 30, 60, 0.98);
+  border: 2px solid var(--color-blue-700);
+
+  display: flex;
+  flex-direction: column;
+
+  padding-top: 1rem;
+
+  z-index: 1999;
+}
+
+.mobileItem {
+  padding: 1rem;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.mobileItem:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.activeMobile {
+  background-color: var(--color-blue-800);
+  color: var(--color-blue-500);
+
+  border-radius: 10px 0px 0px 10px;
+
+  width: 10rem;
+
+  margin: 0 0 1rem 1.8rem;
+}
+
+@media (min-width: 1050px) {
+  .menuButton,
+  .mobileMenu {
+    display: none;
+  }
+}

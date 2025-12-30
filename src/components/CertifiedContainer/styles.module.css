@@ -1,0 +1,24 @@
+.container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-inter), sans-serif;
+}
+
+.component {
+  width: 100%;
+  max-width: 58.1rem;
+}
+
+@media (min-width: 2500px) and (max-width: 3500px) {
+  .component {
+    max-width: 86rem;
+  }
+}
+
+@media (min-width: 3500px) and (max-width: 7000px) {
+  .component {
+    max-width: 115rem;
+  }
+}

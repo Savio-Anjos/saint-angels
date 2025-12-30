@@ -1,18 +1,18 @@
 "use client";
 
-import styles from "./styles.module.css"; // Assumindo o mesmo CSS module
+import styles from "./styles.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
-import { Autoplay, EffectFade } from "swiper/modules";
+import { Navigation, Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import Image from "next/image";
+import { useScreenWidth } from "@/Hook/hook";
 
 interface ProjectCard {
   title: string;
   description: string;
   techs: string[];
-  images: string[]; // Novo campo para imagens dinâmicas
+  images: string[];
 }
 
 interface ProjectsSliderProps {
@@ -23,75 +23,103 @@ export function ProjectsSlider({ cards }: ProjectsSliderProps) {
   return (
     <Swiper
       modules={[Navigation]}
-      navigation={true}
-      loop={false}
+      navigation
       slidesPerView={1}
+      loop={false}
       className={styles.projectsSwiper}
     >
-      {cards.map((card, idx) => (
-        <SwiperSlide key={idx} className={styles.swiperSlide}>
-          <section className={styles.content}>
-            {/* Swiper interno para imagens */}
-            <div className={styles.carouselContainer}>
-              <div className={styles.carousel}>
-                <Swiper
-                  modules={[Autoplay, EffectFade]}
-                  slidesPerView={1}
-                  loop={true}
-                  effect="fade"
-                  speed={1500}
-                  fadeEffect={{
-                    crossFade: true,
-                  }}
-                  autoplay={{
-                    delay: 3000,
-                    disableOnInteraction: true,
-                  }}
-                  className={styles.innerSwiper}
-                >
-                  {card.images.map((imageSrc, imageIdx) => (
-                    <SwiperSlide key={imageIdx} className={styles.slide}>
-                      <section className={styles.containerImage}>
-                        <Image
-                          className={styles.projectImage}
-                          src={imageSrc}
-                          alt={`${card.title} - Imagem ${imageIdx + 1}`}
-                          width={1600}
-                          height={1200}
-                        />
+      {cards.map((card, idx) => {
+        const { isVisible, ref } = useScreenWidth(0);
+        const direction = idx % 2 === 0 ? "from-left" : "from-right";
 
-                        <div className={styles.footerContainer}>
-                          <div className={styles.footer}>
-                            {card.techs.map((tech, techIdx) => (
-                              <span key={techIdx}>
-                                {tech}
-                                {techIdx < card.techs.length - 1 && (
-                                  <div className={styles.point}></div>
-                                )}
-                              </span>
-                            ))}
+        return (
+          <SwiperSlide key={idx}>
+            <section
+              ref={ref}
+              className={`
+                ${styles.content}
+                reveal
+                ${direction}
+                ${isVisible ? "show" : ""}
+              `}
+            >
+              <div className={styles.carouselContainer}>
+                <div className={styles.carousel}>
+                  <Swiper
+                    modules={[Autoplay, EffectFade]}
+                    slidesPerView={1}
+                    loop
+                    effect="fade"
+                    speed={1500}
+                    fadeEffect={{ crossFade: true }}
+                    autoplay={{
+                      delay: 3000,
+                      disableOnInteraction: true,
+                    }}
+                    className={styles.innerSwiper}
+                  >
+                    {card.images.map((imageSrc, imageIdx) => (
+                      <SwiperSlide key={imageIdx} className={styles.slide}>
+                        <section>
+                          <Image
+                            className={styles.projectImage}
+                            src={imageSrc}
+                            alt={`${card.title} - Imagem ${imageIdx + 1}`}
+                            width={1600}
+                            height={1200}
+                          />
+
+                          <div
+                            className={`${styles.footerContainer} ${styles.footerInCard}`}
+                          >
+                            <div className={styles.footer}>
+                              {card.techs.map((tech, techIdx) => (
+                                <span key={techIdx}>
+                                  {tech}
+                                  {techIdx < card.techs.length - 1 && (
+                                    <div className={styles.point}></div>
+                                  )}
+                                </span>
+                              ))}
+                            </div>
                           </div>
-                        </div>
-                      </section>
-                    </SwiperSlide>
-                  ))}
-                </Swiper>
+                        </section>
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>
+                </div>
               </div>
-            </div>
 
-            <div className={styles.text}>
-              <div className={styles.subTitle}>
-                <h2>{card.title}</h2>
-              </div>
-              <p className={styles.description}>{card.description}</p>
+              <div className={styles.containerText}>
+                <div className={styles.text}>
+                  <div className={styles.subTitle}>
+                    <h2>{card.title}</h2>
+                  </div>
 
-              <div className={styles.containerButton}>
-                <button className={styles.button}>Ver mais do projeto</button>
+                  <p className={styles.description}>{card.description}</p>
+
+                  <button className={styles.button}>Ver mais do projeto</button>
+
+                  <div
+                    className={`${styles.footerContainer} ${styles.footerInText}`}
+                  >
+                    <div className={styles.footer}>
+                      {card.techs.map((tech, techIdx) => (
+                        <span key={techIdx}>
+                          {tech}
+                          {techIdx < card.techs.length - 1 && (
+                            <div className={styles.point}></div>
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-          </section>
-        </SwiperSlide>
-      ))}
+            </section>
+          </SwiperSlide>
+        );
+      })}
     </Swiper>
   );
 }

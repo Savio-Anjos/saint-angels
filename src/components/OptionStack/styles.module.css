@@ -13,6 +13,12 @@
 
 .stackItem {
   width: 40rem;
+
+  transition: transform 0.25s ease;
+}
+
+.stackItem:hover {
+  transform: scale(1.03);
 }
 
 .header {
@@ -30,12 +36,6 @@
   box-shadow: 0 3px 10px var(--color-black-400);
 
   cursor: pointer;
-
-  transition: transform 0.25s ease;
-}
-
-.header:hover {
-  transform: scale(1.03);
 }
 
 .headerOpen {

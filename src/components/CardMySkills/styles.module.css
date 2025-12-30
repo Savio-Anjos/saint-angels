@@ -1,0 +1,40 @@
+.image {
+  width: 15rem;
+  height: 15rem;
+
+  cursor: pointer;
+
+  transition: transform 0.25s ease;
+}
+
+.image:hover {
+  transform: scale(1.1);
+}
+
+@media (min-width: 320px) and (max-width: 500px) {
+  .image {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@media (min-width: 500px) and (max-width: 700px) {
+  .image {
+    width: 9rem;
+    height: 9rem;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 900px) {
+  .image {
+    width: 13rem;
+    height: 13rem;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1200px) {
+  .image {
+    width: 8rem;
+    height: 8rem;
+  }
+}

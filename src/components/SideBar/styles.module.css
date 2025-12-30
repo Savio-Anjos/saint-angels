@@ -1,0 +1,220 @@
+.wrapper {
+  display: flex;
+}
+
+.container {
+  background: linear-gradient(
+    to left,
+    var(--color-blue-1000) 65%,
+    var(--color-blue-950) 100%
+  );
+  opacity: 0.95;
+  width: 25rem;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.35s ease;
+}
+
+.container.open {
+  transform: translateX(0);
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.component {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 2rem 0;
+}
+
+.containerPerfil {
+  display: flex;
+  justify-content: center;
+}
+
+.perfil {
+  width: 7rem;
+  height: 7rem;
+  border: 6px solid var(--color-blue-500);
+  border-radius: 50%;
+  margin: 2rem 0 1.3rem;
+}
+
+.perfilImagem {
+  width: 6.3rem;
+  height: 6.3rem;
+  border-radius: 50%;
+}
+
+.containerTitle {
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-family: var(--font-inter), sans-serif;
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+}
+
+.containerSocialMedia {
+  display: flex;
+  gap: 20px;
+  margin: 0 0 2rem 2rem;
+}
+
+.socialMedia {
+  width: 3.5rem;
+  height: 3.5rem;
+  background-color: var(--color-purple-100);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.icon {
+  color: var(--color-purple-500);
+  width: 2rem;
+  height: 2rem;
+}
+
+.active .icon {
+  color: var(--color-blue-500);
+}
+
+.active .description {
+  color: var(--color-white);
+}
+
+.description {
+  color: var(--color-purple-500);
+  font-size: var(--font-size-xxs);
+}
+
+.containerOptions {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  margin-right: 2rem;
+}
+
+.containerOptions > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 1rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.containerOptions > div:hover {
+  background: rgba(90, 165, 207, 0.2);
+  transform: translateX(4px);
+}
+
+.active {
+  background: rgba(90, 165, 207, 0.25);
+}
+
+.containerLogo {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  width: 10rem;
+  height: 10rem;
+
+  cursor: pointer;
+}
+
+.page {
+  width: calc(100% - 25rem);
+  margin-left: 25rem;
+  transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+@media (max-width: 900px) {
+  .container {
+    width: 17rem;
+    height: 51rem;
+
+    left: auto;
+    right: 0;
+    transform: translateX(100%);
+
+    opacity: 1.2;
+    border-radius: 3px;
+  }
+
+  .container.open {
+    transform: translateX(0);
+  }
+
+  .page {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .menuButton {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1000;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu,
+  .closed {
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-white);
+  }
+
+  .containerTitle {
+    display: none;
+  }
+
+  .containerLogo {
+    display: none;
+  }
+
+  .containerSocialMedia {
+    margin: 0 0 2rem 0.5rem;
+  }
+
+  .containerOptions {
+    margin-left: 0.5rem;
+  }
+}
+
+:global(*) {
+  scrollbar-width: none;
+}
+
+:global(*::-webkit-scrollbar) {
+  display: none;
+}

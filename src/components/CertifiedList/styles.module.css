@@ -1,0 +1,266 @@
+.containerList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+/* ================= DESKTOP (IGUAL AO ORIGINAL) ================= */
+.list {
+  background: linear-gradient(to right, #1b334d, #1e546e);
+  display: grid;
+  grid-template-columns: 12rem 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 0 1rem;
+  padding: 1.5rem;
+  border-radius: 4px;
+
+  width: 80rem;
+  cursor: pointer;
+  margin: 0 auto;
+}
+
+.platformNameList {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-blue-500);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 5.5rem;
+  height: 2rem;
+  margin-top: 0.4rem;
+}
+
+/* 🔴 ÚNICA CORREÇÃO REAL */
+.containerDescription {
+  grid-column: 2; /* antes invadia a coluna do ícone */
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+}
+
+.description {
+  font-size: var(--font-size-md);
+  color: var(--color-white);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.containerImageIcon {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.imageIcon {
+  width: 2rem;
+  margin-left: 2.3rem;
+}
+
+.iconBottom {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.iconTop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.list:hover .iconBottom {
+  opacity: 0;
+}
+
+.list:hover .iconTop {
+  opacity: 1;
+}
+
+.containerTimerList {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.3rem;
+  color: var(--color-blue-300);
+  font-size: var(--font-size-xs);
+}
+
+@media (min-width: 320px) and (max-width: 500px) {
+  .containerList {
+    gap: 2rem;
+
+    width: 100%;
+  }
+
+  .list {
+    height: 4rem;
+
+    max-width: 20rem;
+  }
+
+  .platformNameList {
+    font-size: var(--font-size-xss);
+
+    width: 5.5rem;
+    height: 2rem;
+    margin-top: -1rem;
+  }
+
+  .containerDescription {
+    transform: translate(-208px, 0px);
+  }
+
+  .description {
+    font-size: var(--font-size-mddd);
+
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .containerImageIcon {
+    transform: translate(-220px, -5px);
+  }
+
+  .containerTimerList {
+    font-size: var(--font-size-xxxs);
+    white-space: nowrap;
+
+    transform: translate(-194px, 0px);
+  }
+}
+
+@media (min-width: 500px) and (max-width: 900px) {
+  .containerList {
+    gap: 2rem;
+
+    width: 100%;
+  }
+
+  .list {
+    max-width: 30rem;
+  }
+
+  .platformNameList {
+    font-size: var(--font-size-xs);
+
+    width: 5.5rem;
+    height: 2rem;
+    margin-top: 0.4rem;
+  }
+
+  .containerDescription {
+    transform: translate(-208px, 0px);
+  }
+
+  .description {
+    font-size: var(--font-size-xxxs);
+
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .containerImageIcon {
+    transform: translate(-218px, 0px);
+  }
+
+  .containerTimerList {
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+
+    transform: translate(-218px, 0px);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1300px) {
+  .containerList {
+    gap: 2rem;
+
+    width: 100%;
+  }
+
+  .list {
+    max-width: 30rem;
+  }
+
+  .platformNameList {
+    font-size: var(--font-size-xs);
+
+    width: 5.5rem;
+    height: 2rem;
+    margin-top: 0.4rem;
+  }
+
+  .containerDescription {
+    transform: translate(-208px, 0px);
+  }
+
+  .description {
+    font-size: var(--font-size-xxxs);
+
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .containerImageIcon {
+    transform: translate(-218px, 0px);
+  }
+
+  .containerTimerList {
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+
+    transform: translate(-218px, 0px);
+  }
+}
+
+@media (min-width: 1300px) and (max-width: 2080px) {
+  .containerList {
+    width: 100%;
+  }
+
+  .list {
+    width: 100%;
+    max-width: 100rem;
+  }
+
+  .platformNameList {
+    font-size: var(--font-size-sm);
+
+    width: 5.5rem;
+    height: 2rem;
+  }
+
+  .containerDescription {
+    transform: translate(-209px, 0px);
+  }
+
+  .description {
+    font-size: var(--font-size-xs);
+
+    white-space: nowrap;
+  }
+
+  .imageIcon {
+    width: 2rem;
+    margin-left: 2.3rem;
+  }
+
+  .containerTimerList {
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+  }
+}

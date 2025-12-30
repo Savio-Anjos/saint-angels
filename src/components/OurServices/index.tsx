@@ -1,5 +1,7 @@
-import { ServiceCard } from "../ServiceCard";
+"use client";
+
 import styles from "./styles.module.css";
+import { ServiceCard } from "../ServiceCard";
 import { Airplay, Smartphone, Settings, AlertOctagon } from "react-feather";
 
 export function OurServices() {
@@ -13,7 +15,7 @@ export function OurServices() {
         <section className={styles.content}>
           <ServiceCard
             icon={Airplay}
-            title="Aplicações web"
+            title="Aplicações Web"
             description="Aplicações web modernas e escaláveis. Experiência do usuário excepcional em todos os dispositivos."
             items={[
               "Interface Moderna",
@@ -21,42 +23,46 @@ export function OurServices() {
               "Alta Conversão",
               "Cross-platform",
             ]}
+            direction="left"
           />
 
           <ServiceCard
             icon={Smartphone}
-            title="Landing pages"
-            description="Páginas otimizadas para conversão que transformam visitantes em clientes. Design responsivo e carregamento ultrarrápido."
+            title="Landing Pages"
+            description="Páginas otimizadas para conversão que transformam visitantes em clientes."
             items={[
               "Design Responsivo",
               "SEO Otimizado",
               "Alta Conversão",
               "Carregamento Rápido",
             ]}
+            direction="right"
           />
 
           <ServiceCard
             icon={Settings}
-            title="Atualização técnica"
-            description="Sempre atualizadas com as últimas tendências tecnológicas, garantindo soluções modernas, eficientes e competitivas."
+            title="Atualização Técnica"
+            description="Soluções sempre atualizadas com as últimas tendências tecnológicas."
             items={[
-              "Design Responsivo",
-              "SEO Otimizado",
-              "Alta Conversão",
-              "Carregamento Rápido",
+              "Tecnologia Moderna",
+              "Código Limpo",
+              "Alta Performance",
+              "Manutenção Contínua",
             ]}
+            direction="left"
           />
 
           <ServiceCard
             icon={AlertOctagon}
-            title="Correções de bugs"
-            description="Soluções rápidas e precisas para erros em produção, garantindo estabilidade e segurança em todos os projetos."
+            title="Correções de Bugs"
+            description="Correções rápidas e precisas para erros em produção."
             items={[
-              "Design Responsivo",
-              "SEO Otimizado",
-              "Alta Conversão",
-              "Carregamento Rápido",
+              "Diagnóstico Rápido",
+              "Correção Segura",
+              "Alta Estabilidade",
+              "Suporte Contínuo",
             ]}
+            direction="right"
           />
         </section>
       </div>
