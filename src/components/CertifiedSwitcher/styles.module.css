@@ -71,8 +71,8 @@
 @media (max-width: 900px) {
   .containerToggleButton {
     display: flex;
-    justify-content: flex-start; /* esquerda */
-    align-items: flex-start; /* topo */
+    justify-content: flex-start;
+    align-items: flex-start;
 
     margin-left: 4rem;
   }
