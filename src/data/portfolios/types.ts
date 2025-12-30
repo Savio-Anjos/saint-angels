@@ -33,7 +33,7 @@ export interface Experience {
   company: string;
   period: string;
   description: string;
-  stackType: "Front-End" | "Full-stack" | "Back-End";
+  stackType: "Front-End" | "Full-stack" | "Back-End" | "Design";
   technologies: string[];
 }
 

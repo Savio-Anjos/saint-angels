@@ -189,4 +189,124 @@ export const portfolios: PortfolioProfile[] = [
       },
     ],
   },
+
+  {
+    slug: "monica-anjos",
+
+    personal: {
+      name: "Mônica Anjos",
+      image: "/portfolios/ProfileImages/monica-anjos.jpeg",
+      profession: "UI/UX Designer",
+      experienceYears: "2+ anos de experiência",
+    },
+
+    socialLinks: [
+      {
+        type: "instagram",
+        url: "https://www.instagram.com/monicaanjos.dev/",
+      },
+      {
+        type: "linkedin",
+        url: "https://www.linkedin.com/in/monica-anjoss/",
+      },
+      {
+        type: "github",
+        url: "https://github.com/monica-anjos",
+      },
+    ],
+
+    hero: {
+      name: "Mônica Anjos",
+      role: "UI/UX Designer",
+      description:
+        "Olá, sou Mônica, Designer UI/UX focada em criar experiências digitais intuitivas, acessíveis e visualmente impactantes. Acredito que design vai além da estética — ele resolve problemas reais.",
+      highlight: "transformando ideias em experiências memoráveis.",
+      actions: [
+        { label: "Ver Projetos", action: "projects" },
+        { label: "Baixar Portfólio", action: "download-cv" },
+      ],
+    },
+
+    about: {
+      highlights: [
+        { text: "UI/UX Designer" },
+        { text: "2+ anos de experiência" },
+        { text: "Especialista em Design Systems" },
+        { text: "Experiência centrada no usuário" },
+      ],
+      technologies: [
+        { name: "Figma", category: "core" },
+        { name: "UX Research", category: "core" },
+        { name: "Design System", category: "core" },
+      ],
+    },
+
+    skills: [
+      { name: "Figma", icon: "/icons/figma.svg" },
+      { name: "UX Research", icon: "/icons/ux.svg" },
+      { name: "UI Design", icon: "/icons/ui.svg" },
+      { name: "Design System", icon: "/icons/design-system.svg" },
+      { name: "Prototyping", icon: "/icons/prototype.svg" },
+    ],
+
+    experiences: [
+      {
+        role: "UI/UX Designer",
+        company: "Freelance",
+        period: "jan de 2022 - atual",
+        description:
+          "Atuação em projetos digitais focados em experiência do usuário, interfaces modernas e acessibilidade.",
+        stackType: "Design",
+        technologies: ["Figma", "UX Research", "Design System"],
+      },
+      {
+        role: "UI/UX Designer",
+        company: "SaintAngels",
+        period: "mar de 2021 - dez de 2021 (10 meses)",
+        description:
+          "Criação de interfaces, protótipos interativos e colaboração com times de desenvolvimento.",
+        stackType: "Design",
+        technologies: ["Figma", "UI Design", "Prototipação"],
+      },
+    ],
+
+    projects: [
+      {
+        id: "composisound",
+        title: "ComposiSound",
+        description:
+          "Projeto visual focado em experiência imersiva, identidade visual moderna e navegação intuitiva para um site musical.",
+        banner: "/portfolios/ProjectBanners/banner-composisound.png",
+        technologies: ["Figma", "UX Design", "UI Design"],
+        link: "https://composisound.com",
+      },
+    ],
+
+    certificates: [
+      {
+        id: "ui-ux-figma",
+        platform: "Udemy",
+        title: "UI/UX Design com Figma",
+        workload: "20h",
+        image: "/portfolios/Certificates/MonicaAnjos/ui-ux-figma.jpg",
+        credentialUrl: "",
+      },
+      {
+        id: "design-system",
+        platform: "Rocketseat",
+        title: "Design System",
+        workload: "10h",
+        image: "/portfolios/Certificates/MonicaAnjos/design-system.png",
+        credentialUrl: "",
+      },
+      {
+        id: "ux-research",
+        platform: "Coursera",
+        title: "UX Research Fundamentals",
+        workload: "12h",
+        image: "/portfolios/Certificates/MonicaAnjos/ux-research.png",
+        credentialUrl: "",
+      },
+    ],
+  },
 ];
