@@ -62,6 +62,24 @@ export function Collaborators() {
   }, [isMobile]);
 
   useEffect(() => {
+    if (!isMobile || !carouselRef.current) return;
+
+    const container = carouselRef.current;
+    const half = container.scrollWidth / 2;
+
+    container.scrollLeft = 0;
+
+    const onScroll = () => {
+      if (container.scrollLeft >= half) {
+        container.scrollLeft -= half;
+      }
+    };
+
+    container.addEventListener("scroll", onScroll);
+    return () => container.removeEventListener("scroll", onScroll);
+  }, [isMobile]);
+
+  useEffect(() => {
     const elements = document.querySelectorAll(`.${styles.reveal}`);
 
     const observer = new IntersectionObserver(
@@ -80,30 +98,8 @@ export function Collaborators() {
     );
 
     elements.forEach((el) => observer.observe(el));
-
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!isMobile || !carouselRef.current) return;
-
-    const container = carouselRef.current;
-
-    const interval = setInterval(() => {
-      const cardWidth = container.firstElementChild?.clientWidth || 0;
-      container.scrollBy({ left: cardWidth, behavior: "smooth" });
-
-      const maxScroll = container.scrollWidth / 2 - container.clientWidth;
-
-      if (container.scrollLeft >= maxScroll) {
-        setTimeout(() => {
-          container.scrollLeft = 0;
-        }, 300);
-      }
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, [isMobile]);
 
   return (
     <section className={styles.container}>
@@ -127,7 +123,9 @@ export function Collaborators() {
                 }`}
                 data-index={index}
               >
-                <CollaboratorCard {...collaborator} />
+                <div className={styles.containerCard}>
+                  <CollaboratorCard {...collaborator} />
+                </div>
               </div>
             </div>
           );

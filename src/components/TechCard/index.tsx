@@ -1,5 +1,6 @@
 "use client";
 
+import { div } from "three/tsl";
 import styles from "./styles.module.css";
 
 export interface TechCardProps {
@@ -16,15 +17,17 @@ export function TechCard({
   border = "var(--color-blue-500)",
 }: TechCardProps) {
   return (
-    <p
-      className={styles.coreTechnologies}
-      style={{
-        backgroundColor: bg,
-        color: color,
-        border: `1px solid ${border}`,
-      }}
-    >
-      {label}
-    </p>
+    <div className={styles.containerTechnologies}>
+      <p
+        className={styles.coreTechnologies}
+        style={{
+          backgroundColor: bg,
+          color: color,
+          border: `1px solid ${border}`,
+        }}
+      >
+        {label}
+      </p>
+    </div>
   );
 }

@@ -21,9 +21,15 @@ export function CertifiedSliders() {
     const update = () => {
       const w = window.innerWidth;
 
-      if (w < 1450) setCardsPerView(1);
-      else if (w < 2300) setCardsPerView(2);
-      else setCardsPerView(3);
+      if (w < 1450) {
+        setCardsPerView(1);
+      } else if (w < 2300) {
+        setCardsPerView(2);
+      } else if (w < 2500) {
+        setCardsPerView(2);
+      } else {
+        setCardsPerView(3);
+      }
 
       setCurrentIndex(0);
     };

@@ -27,7 +27,7 @@
   gap: 5rem;
 }
 
-@media (min-width: 320px) and (max-width: 500px) {
+@media (min-width: 320px) and (max-width: 540px) {
   .title {
     margin-left: 12rem;
   }

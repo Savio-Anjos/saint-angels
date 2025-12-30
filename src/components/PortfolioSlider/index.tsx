@@ -63,7 +63,12 @@ export function PortfolioSlider() {
         <div className={styles.content}>
           <div className={styles.sliderContainer}>
             <button className={styles.arrowBtn} onClick={handlePrev}>
-              <ChevronLeft size={48} color="#27e7ec" strokeWidth={1.5} />
+              <ChevronLeft
+                size={48}
+                color="#27e7ec"
+                strokeWidth={1.5}
+                className={styles.left}
+              />
             </button>
 
             <div className={styles.cardWrapper}>
@@ -119,12 +124,16 @@ export function PortfolioSlider() {
                 </footer>
               </div>
             </div>
-
             <button
               className={`${styles.arrowBtn} ${styles.arrowBtnRight}`}
               onClick={handleNext}
             >
-              <ChevronRight size={48} color="#27e7ec" strokeWidth={1.5} />
+              <ChevronRight
+                size={48}
+                color="#27e7ec"
+                strokeWidth={1.5}
+                className={styles.arrowBtnRight}
+              />
             </button>
           </div>
         </div>

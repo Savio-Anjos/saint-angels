@@ -117,7 +117,42 @@
   transform: scale(1.1);
 }
 
-@media (max-width: 480px) {
+@media (min-width: 320px) and (max-width: 480px) {
+  .slide {
+    flex: 0 0 100%;
+  }
+
+  .containerCard {
+    width: 70vw;
+    min-height: auto;
+    margin: 0 auto;
+  }
+
+  .button {
+    width: 10rem;
+    height: 2.7rem;
+  }
+
+  .leftBtn {
+    left: 0.5rem;
+  }
+
+  .rightBtn {
+    right: 0.5rem;
+  }
+
+  .leftBtn svg,
+  .rightBtn svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .subTitle {
+    font-size: var(--font-size-xss);
+  }
+}
+
+@media (min-width: 480px) {
   .slide {
     flex: 0 0 100%;
   }
@@ -143,7 +178,7 @@
   }
 
   .subTitle {
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-xss);
   }
 }
 
@@ -173,11 +208,22 @@
   }
 
   .subTitle {
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-xss);
+  }
+
+  .button {
+    width: 12rem;
+    height: 2.7rem;
   }
 }
 
 @media (min-width: 701px) and (max-width: 1450px) {
+  .containerCard {
+    max-width: 22rem;
+    min-height: auto;
+    margin: 0 auto;
+  }
+
   .slide {
     flex: 0 0 100%;
   }
@@ -196,6 +242,10 @@
 }
 
 @media (min-width: 1451px) and (max-width: 2299px) {
+  .containerCard {
+    max-width: 22rem;
+  }
+
   .slide {
     flex: 0 0 50%;
   }
@@ -210,20 +260,28 @@
 }
 
 @media (min-width: 2300px) and (max-width: 2499px) {
+  .containerCard {
+    max-width: 22rem;
+  }
+
   .slide {
     flex: 0 0 50%;
   }
 
   .leftBtn {
-    left: -120px;
+    left: -60px;
   }
 
   .rightBtn {
-    right: -120px;
+    right: -60px;
   }
 }
 
 @media (min-width: 2500px) {
+  .containerCard {
+    max-width: 22rem;
+  }
+
   .slide {
     flex: 0 0 33.3333%;
   }

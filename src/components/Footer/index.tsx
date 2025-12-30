@@ -7,10 +7,25 @@ import instagram from "@/../public/Instagram.svg";
 import whatsApp from "@/../public/WhatsApp.svg";
 import linkedin from "@/../public/LinkedIn.svg";
 
+import { useCallback } from "react";
 import { useScreenWidth } from "@/Hook/hook";
 
 export function Footer() {
   const { ref, isVisible } = useScreenWidth(0);
+
+  const scrollToSection = useCallback((sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (!element) return;
+
+    const offset = -120;
+    const topPos =
+      element.getBoundingClientRect().top + window.pageYOffset + offset;
+
+    window.scrollTo({
+      top: topPos,
+      behavior: "smooth",
+    });
+  }, []);
 
   return (
     <div className={styles.container}>
@@ -43,14 +58,18 @@ export function Footer() {
             </h1>
 
             <div className={styles.menu}>
-              <h2>Sobre</h2>
-              <h2>Contato</h2>
-              <h2>Projetos</h2>
-              <h2>Tecnologias</h2>
-              <h2>Escolher</h2>
-              <h2>Fale conosco</h2>
-              <h2>Colaboradores</h2>
-              <h2>Trabalho</h2>
+              <h2 onClick={() => scrollToSection("sobre")}>Sobre</h2>
+              <h2 onClick={() => scrollToSection("contato")}>Contato</h2>
+              <h2 onClick={() => scrollToSection("projetos")}>Projetos</h2>
+              <h2 onClick={() => scrollToSection("tecnologias")}>
+                Tecnologias
+              </h2>
+              <h2 onClick={() => scrollToSection("servicos")}>Escolher</h2>
+              <h2 onClick={() => scrollToSection("contato")}>Fale conosco</h2>
+              <h2 onClick={() => scrollToSection("colaboradores")}>
+                Colaboradores
+              </h2>
+              <h2 onClick={() => scrollToSection("trabalho")}>Trabalho</h2>
             </div>
           </div>
 

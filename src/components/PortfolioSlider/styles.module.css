@@ -157,7 +157,6 @@
   box-shadow: 0 10px 25px rgba(39, 231, 236, 0.4);
 }
 
-/* ================= FOOTER DO CARD ================= */
 .cardFooter {
   height: 3rem;
   background: linear-gradient(
@@ -189,6 +188,73 @@
 }
 
 @media (min-width: 320px) and (max-width: 405px) {
+  .sliderContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .arrowBtnRight {
+    margin-left: -0rem;
+  }
+
+  .arrowBtnleft {
+    margin-right: -0rem;
+  }
+
+  .arrowBtn {
+    flex: 0;
+
+    width: 1.4rem;
+    height: 1.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.3s;
+
+    border: 2px solid red;
+  }
+
+  .sideBanner {
+    background-color: rgba(10, 30, 60, 0.97);
+    backdrop-filter: blur(8px);
+
+    display: flex;
+    flex-direction: column;
+    height: 12rem;
+
+    color: white;
+    text-align: center;
+
+    pointer-events: auto;
+  }
+
+  .cardFooter {
+    height: 2rem;
+    background: linear-gradient(
+      to right,
+      rgba(10, 30, 60, 0.98),
+      rgba(15, 45, 85, 0.98)
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--color-white);
+    z-index: 15;
+  }
+
+  .cardFooterText {
+    gap: 0.5rem;
+    font-size: var(--font-size-lgs);
+  }
+
   .overlay {
     display: flex;
     align-items: center;
@@ -197,16 +263,18 @@
   }
 
   .dynamicTitle {
-    font-size: var(--font-size-ssm);
+    font-size: var(--font-size-mdd);
 
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
+
+    margin-top: 4rem;
   }
 
   .cardFooterText {
-    gap: 0.5rem;
+    gap: 0.2rem;
     font-size: 4px;
 
     width: 100vw;
@@ -247,12 +315,12 @@
     justify-content: center;
     text-align: center;
 
-    font-size: var(--font-size-mddd);
+    font-size: var(--font-size-lgs);
   }
 
   .button {
     width: 6rem;
-    height: 1.5rem;
+    height: 1rem;
     font-size: var(--font-size-lgs);
     white-space: nowrap;
     padding: 0;
@@ -260,6 +328,24 @@
 }
 
 @media (min-width: 405px) and (max-width: 460px) {
+  .sideBanner {
+    background-color: rgba(10, 30, 60, 0.97);
+    backdrop-filter: blur(8px);
+
+    display: flex;
+    flex-direction: column;
+    height: 15rem;
+
+    padding: 3rem 2rem;
+
+    color: white;
+    text-align: center;
+
+    pointer-events: auto;
+
+    border: 2px solid red;
+  }
+
   .dynamicTitle {
     font-size: var(--font-size-ssm);
 
@@ -269,9 +355,27 @@
     text-align: center;
   }
 
+  .cardFooter {
+    height: 2rem;
+    background: linear-gradient(
+      to right,
+      rgba(10, 30, 60, 0.98),
+      rgba(15, 45, 85, 0.98)
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid yellow;
+
+    color: white;
+    z-index: 15;
+  }
+
   .cardFooterText {
     gap: 0.5rem;
-    font-size: 4px;
+    font-size: var(--font-size-lgs);
   }
 
   .cardFooterDot {
@@ -296,7 +400,7 @@
 
   .button {
     width: 9rem;
-    height: 2rem;
+    height: 1.6rem;
     font-size: var(--font-size-mddd);
     white-space: nowrap;
     padding: 0;

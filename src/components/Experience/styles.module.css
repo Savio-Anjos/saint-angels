@@ -105,7 +105,7 @@
   background-color: var(--color-blue-600);
 }
 
-@media (min-width: 320px) and (max-width: 500px) {
+@media (min-width: 320px) and (max-width: 540px) {
   .containerList {
     width: 30rem;
 
@@ -115,7 +115,7 @@
     text-align: center;
     flex-direction: row;
 
-    margin-left: 13rem;
+    margin-left: 14rem;
   }
 
   .differentialTitle {
@@ -150,7 +150,7 @@
   }
 }
 
-@media (min-width: 500px) and (max-width: 700px) {
+@media (min-width: 540px) and (max-width: 700px) {
   .containerList {
     width: 30rem;
 

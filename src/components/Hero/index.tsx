@@ -8,6 +8,7 @@ import { useScreenWidth } from "@/Hook/hook";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
 import styles from "./styles.module.css";
+import Head from "next/head";
 
 export function Hero() {
   const [showLogo, setShowLogo] = useState(false);

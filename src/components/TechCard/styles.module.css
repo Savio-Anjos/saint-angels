@@ -30,3 +30,45 @@
 .coreTechnologies:hover {
   transform: scale(1.1);
 }
+
+@media (min-width: 320px) and (max-width: 500px) {
+  .coreTechnologies {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 5rem;
+    height: 2rem;
+
+    font-family: var(--font-inter), sans-serif;
+    font-size: var(--font-size-mdd);
+
+    font-weight: 600;
+
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition: transform 0.25s ease;
+  }
+}
+
+@media (min-width: 500px) and (max-width: 900px) {
+  .coreTechnologies {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 8rem;
+    height: 2rem;
+
+    font-family: var(--font-inter), sans-serif;
+    font-size: var(--font-size-mdd);
+
+    font-weight: 600;
+
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition: transform 0.25s ease;
+  }
+}

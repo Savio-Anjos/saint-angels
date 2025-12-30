@@ -235,7 +235,7 @@
   }
 }
 
-@media (min-width: 900px) and (max-width: 1550px) {
+@media (min-width: 900px) and (max-width: 1050px) {
   .container {
     height: 100%;
   }
@@ -251,7 +251,51 @@
 
   .content {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+  }
+
+  .iconContainer {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .subTitle {
+    font-size: var(--font-size-lg);
+  }
+
+  .description {
+    width: 18rem;
+
+    font-size: var(--font-size-xs);
+  }
+
+  .containerEdit {
+    margin-bottom: 4rem;
+  }
+}
+
+@media (min-width: 1050px) and (max-width: 1400px) {
+  .container {
+    height: 100%;
+  }
+
+  .title {
+    margin-bottom: 3rem;
+    margin-top: 0rem;
+
+    width: 26rem;
+
+    font-size: var(--font-size-xxl);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: row;
   }
 
   .iconContainer {
@@ -270,6 +314,50 @@
 
   .description {
     width: 20rem;
+
+    font-size: var(--font-size-sm);
+  }
+
+  .containerEdit {
+    margin-bottom: 4rem;
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1600px) {
+  .container {
+    height: 100%;
+  }
+
+  .title {
+    margin-bottom: 3rem;
+    margin-top: 0rem;
+
+    width: 26rem;
+
+    font-size: var(--font-size-xxl);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .iconContainer {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .subTitle {
+    font-size: var(--font-size-lg);
+  }
+
+  .description {
+    width: 25rem;
 
     font-size: var(--font-size-sm);
   }
