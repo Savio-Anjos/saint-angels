@@ -27,6 +27,16 @@ interface SideBarProps {
   children: ReactNode;
 }
 
+const SECTIONS = [
+  "description",
+  "myskills",
+  "experiences",
+  "portfolio",
+  "training",
+  "certified",
+  "contact",
+];
+
 export default function SideBar({ children }: SideBarProps) {
   const router = useRouter();
   const [activeSection, setActiveSection] = useState("description");
@@ -65,22 +75,44 @@ export default function SideBar({ children }: SideBarProps) {
   const scrollToSection = useCallback(
     (id: string, offset: number = -120) => {
       const section = document.getElementById(id);
+      if (!section) return;
 
-      if (section) {
-        const topPos =
-          section.getBoundingClientRect().top + window.pageYOffset + offset;
+      const topPos =
+        section.getBoundingClientRect().top + window.pageYOffset + offset;
 
-        window.scrollTo({
-          top: topPos,
-          behavior: "smooth",
-        });
+      window.scrollTo({
+        top: topPos,
+        behavior: "smooth",
+      });
 
-        setActiveSection(id);
-        if (isMobile) setIsOpen(false);
-      }
+      setActiveSection(id);
+      if (isMobile) setIsOpen(false);
     },
     [isMobile]
   );
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: "-40% 0px -50% 0px",
+        threshold: 0,
+      }
+    );
+
+    SECTIONS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className={styles.wrapper}>

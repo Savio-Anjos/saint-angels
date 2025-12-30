@@ -216,8 +216,6 @@
     justify-content: center;
 
     transition: transform 0.3s;
-
-    border: 2px solid red;
   }
 
   .sideBanner {
@@ -226,7 +224,7 @@
 
     display: flex;
     flex-direction: column;
-    height: 12rem;
+    height: 14rem;
 
     color: white;
     text-align: center;
@@ -251,6 +249,16 @@
   }
 
   .cardFooterText {
+    gap: 0.2rem;
+    font-size: 4px;
+
+    width: 100vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
     gap: 0.5rem;
     font-size: var(--font-size-lgs);
   }
@@ -270,19 +278,7 @@
     justify-content: center;
     text-align: center;
 
-    margin-top: 4rem;
-  }
-
-  .cardFooterText {
-    gap: 0.2rem;
-    font-size: 4px;
-
-    width: 100vw;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    margin-top: 3rem;
   }
 
   .sideBanner {
@@ -304,8 +300,9 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    width: 6rem;
+    width: 11rem;
 
+    margin-top: -1rem;
     margin-left: 0rem;
   }
 
@@ -315,13 +312,13 @@
     justify-content: center;
     text-align: center;
 
-    font-size: var(--font-size-lgs);
+    font-size: var(--font-size-mdd);
   }
 
   .button {
-    width: 6rem;
-    height: 1rem;
-    font-size: var(--font-size-lgs);
+    width: 6.3rem;
+    height: 1.4rem;
+    font-size: 9px;
     white-space: nowrap;
     padding: 0;
   }
@@ -334,16 +331,16 @@
 
     display: flex;
     flex-direction: column;
-    height: 15rem;
+    height: 16.9rem;
 
     padding: 3rem 2rem;
 
-    color: white;
     text-align: center;
 
     pointer-events: auto;
 
-    border: 2px solid red;
+    align-items: center;
+    justify-content: center;
   }
 
   .dynamicTitle {
@@ -353,6 +350,8 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+
+    margin-top: 4rem;
   }
 
   .cardFooter {
@@ -367,9 +366,6 @@
     justify-content: center;
     align-items: center;
 
-    border: 2px solid yellow;
-
-    color: white;
     z-index: 15;
   }
 
@@ -384,18 +380,20 @@
   }
 
   .containerBannerText {
-    margin-left: 0.7rem;
-
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
+    width: 12rem;
   }
 
   .bannerText {
-    font-size: var(--font-size-mddd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 
-    width: 20rem;
+    font-size: var(--font-size-ssm);
   }
 
   .button {
@@ -408,6 +406,15 @@
 }
 
 @media (min-width: 460px) and (max-width: 650px) {
+  .sideBanner {
+    height: 16rem;
+
+    padding: 3rem 2rem;
+
+    align-items: center;
+    justify-content: center;
+  }
+
   .dynamicTitle {
     font-size: var(--font-size-xxxs);
 
@@ -415,6 +422,8 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+
+    margin-top: 4rem;
   }
 
   .cardFooterText {
@@ -422,13 +431,26 @@
     font-size: var(--font-size-mdd);
   }
 
+  .containerBannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 15.3rem;
+  }
+
   .bannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
     font-size: var(--font-size-ssm);
   }
 
   .button {
     width: 9rem;
-    height: 2rem;
+    height: 1rem;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -470,6 +492,16 @@
 
   .containerTitle {
     font-size: var(--font-size-xs);
+  }
+
+  .button {
+    width: 9rem;
+    height: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-mdd);
+    white-space: nowrap;
   }
 }
 
