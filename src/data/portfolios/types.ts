@@ -69,8 +69,8 @@ export interface PortfolioProfile {
     highlights: AboutItem[];
     technologies: Technology[];
   };
-  skills: Skill[];
-  experiences: Experience[];
-  projects: Project[];
-  certificates: Certificate[];
+  skills?: Skill[];
+  experiences?: Experience[];
+  projects?: Project[];
+  certificates?: Certificate[];
 }

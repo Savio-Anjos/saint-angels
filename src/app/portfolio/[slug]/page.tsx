@@ -1,8 +1,6 @@
 import { notFound } from "next/navigation";
 import styles from "./page.module.css";
 
-import { portfolios } from "@/data/portfolio/portfolios";
-
 import SideBar from "@/components/SideBar";
 import Description from "@/components/Description";
 import AboutMe from "@/components/AboutMe";
@@ -14,6 +12,7 @@ import { CertifiedSection } from "@/components/CertifiedSection";
 import ContactPortfolio from "@/components/ContactPortfolio";
 import FooterPortfolio from "@/components/FooterPortfolio";
 import { PortfolioProfile } from "@/data/portfolios/types";
+import { portfolios } from "@/data/portfolios/portfolios";
 
 interface PortfolioPageProps {
   params: {
@@ -22,7 +21,7 @@ interface PortfolioPageProps {
 }
 
 export default function PortfolioPage({ params }: PortfolioPageProps) {
-  const portfolio: PortfolioProfile = portfolios.find(
+  const portfolio: PortfolioProfile | undefined = portfolios.find(
     (portfolio: PortfolioProfile) => portfolio.slug === params.slug
   );
 
@@ -37,9 +36,11 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
           <Description data={portfolio.hero} social={portfolio.socialLinks} />
         </section>
 
-        <section id="aboutme">
-          <AboutMe data={portfolio.about} />
-        </section>
+        <AboutMe
+          personal={portfolio.personal}
+          highlights={portfolio.about.highlights}
+          technologies={portfolio.about.technologies}
+        />
 
         <section id="myskills">
           <MySkills skills={portfolio.skills} />
