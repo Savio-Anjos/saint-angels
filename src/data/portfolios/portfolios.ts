@@ -6,7 +6,7 @@ export const portfolios: PortfolioProfile[] = [
 
     personal: {
       name: "Sávio Anjos",
-      image: "/images/savio-anjos.jpeg",
+      image: "/portfolios/ProfileImages/savio-anjos.jpeg",
       profession: "Software Developer",
       experienceYears: "2+ anos de experiência",
     },
@@ -46,11 +46,9 @@ export const portfolios: PortfolioProfile[] = [
         { text: "Arquiteturas Escaláveis" },
       ],
       technologies: [
-        { name: "JavaScript", category: "core" },
         { name: "TypeScript", category: "core" },
         { name: "React", category: "core" },
         { name: "Node.js", category: "core" },
-        { name: "Angular", category: "secondary" },
       ],
     },
 
@@ -98,7 +96,7 @@ export const portfolios: PortfolioProfile[] = [
         title: "ComposiSound",
         description:
           "Site oficial que apresenta o universo musical do compositor Eliel Anjos. Reúne suas principais obras, influências, processo criativo e experimentações sonoras em uma experiência visual imersiva, moderna e totalmente responsiva.",
-        banner: "/images/projects/banner-composisound.png",
+        banner: "/portfolios/ProjectBanners/banner-composisound.png",
         technologies: ["TypeScript", "JavaScript", "NodeJS", "React"],
         link: "https://composisound.com",
       },
@@ -110,24 +108,84 @@ export const portfolios: PortfolioProfile[] = [
         platform: "Udemy",
         title: "Desenvolvimento Web",
         workload: "114.5h",
-        image: "/images/certificates/certificado.svg",
-        credentialUrl: "",
+        image:
+          "/portfolios/Certificates/SavioAnjos/desenvolvimento-web-completo.jpg",
+        credentialUrl:
+          "https://www.udemy.com/certificate/UC-20620d27-8c3c-49ad-b727-511f9041e8b2/",
       },
       {
-        id: "udemy-web-dev-2",
+        id: "git-e-github",
         platform: "Udemy",
-        title: "Desenvolvimento Web",
-        workload: "114.5h",
-        image: "/images/certificates/certificado.svg",
-        credentialUrl: "",
+        title: "Git e GitHub ",
+        workload: "8.5h",
+        image: "/portfolios/Certificates/SavioAnjos/git-e-github.jpg",
+        credentialUrl:
+          "https://www.udemy.com/certificate/UC-2120dd38-545e-4fe1-8a75-98486c1cbf96/",
       },
       {
-        id: "udemy-web-dev-3",
+        id: "projeto-node-react-typescript",
         platform: "Udemy",
-        title: "Desenvolvimento Web",
-        workload: "114.5h",
-        image: "/images/certificates/certificado.svg",
-        credentialUrl: "",
+        title: "Projeto Completo NodeJS, React, React Native, TypeScript",
+        workload: "23.5h",
+        image:
+          "/portfolios/Certificates/SavioAnjos/projeto-node-react-typescript.jpg",
+        credentialUrl:
+          "https://www.udemy.com/certificate/UC-3580cfd5-cfda-424e-b3c6-74e93a4eac76/",
+      },
+      {
+        id: "react-native",
+        platform: "Udemy",
+        title: "React Native",
+        workload: "25h",
+        image: "/portfolios/Certificates/SavioAnjos/react-native.jpg",
+        credentialUrl:
+          "https://www.udemy.com/certificate/UC-411d6404-4006-4521-bc3c-815eba058d3d/",
+      },
+
+      {
+        id: "angular",
+        platform: "Loiane Training",
+        title: "Angular",
+        workload: "28h",
+        image: "/portfolios/Certificates/SavioAnjos/angular.png",
+        credentialUrl:
+          "https://loiane.training/certificado/RZZFUjue8WbKejllRJ6R",
+      },
+      {
+        id: "minecurso-java",
+        platform: "Rocketseat",
+        title: "Curso de Java",
+        workload: "4h",
+        image: "/portfolios/Certificates/SavioAnjos/minecurso-java.png",
+        credentialUrl:
+          "https://app.rocketseat.com.br/certificates/12399283-5f6c-443e-ad8b-aa8404c9d5a8",
+      },
+      {
+        id: "nlw-expert-node",
+        platform: "Rocketseat",
+        title: "NLW Expert Trilha Node",
+        workload: "5h",
+        image: "/portfolios/Certificates/SavioAnjos/nlw-expert-node.png",
+        credentialUrl:
+          "https://app.rocketseat.com.br/certificates/6c25a220-542f-42ef-ac84-9b3d31a357dc",
+      },
+      {
+        id: "nlw-expert-react",
+        platform: "Rocketseat",
+        title: "NLW Expert Trilha React",
+        workload: "5h",
+        image: "/portfolios/Certificates/SavioAnjos/nlw-expert-react.png",
+        credentialUrl:
+          "https://app.rocketseat.com.br/certificates/093b971f-38da-4d56-b215-79dd8e0caf8d",
+      },
+      {
+        id: "fundamentos-do-react",
+        platform: "Rocketseat",
+        title: "Fundamentos do React",
+        workload: "6h",
+        image: "/portfolios/Certificates/SavioAnjos/fundamentos-do-react.png",
+        credentialUrl:
+          "https://app.rocketseat.com.br/certificates/7859b7e0-3f0a-494b-a2ec-1583b741390b",
       },
     ],
   },
