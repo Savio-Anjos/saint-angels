@@ -3,11 +3,10 @@
 import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 
-import skillIcon from "@/../public/javaScript.svg";
 import CardMySkills from "../CardMySkills";
+import { MySkillsProps } from "./types";
 
-export default function MySkills() {
-  const skills = Array.from({ length: 10 });
+export default function MySkills({ skills }: MySkillsProps) {
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -37,8 +36,12 @@ export default function MySkills() {
         }}
       >
         <div className={styles.content}>
-          {skills.map((_, index) => (
-            <CardMySkills key={index} image={skillIcon} alt="JavaScript" />
+          {skills.map((skill) => (
+            <CardMySkills
+              key={skill.name}
+              image={skill.icon}
+              alt={skill.name}
+            />
           ))}
         </div>
       </div>

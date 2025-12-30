@@ -1,15 +1,22 @@
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import styles from "./styles.module.css";
 
 type CardMySkillsProps = {
-  image: StaticImageData;
+  image: string;
   alt: string;
 };
 
 export default function CardMySkills({ image, alt }: CardMySkillsProps) {
   return (
     <div className={styles.Skill}>
-      <Image src={image} alt={alt} className={styles.image} priority />
+      <Image
+        src={image}
+        alt={alt}
+        className={styles.image}
+        width={64}
+        height={64}
+        priority
+      />
     </div>
   );
 }
