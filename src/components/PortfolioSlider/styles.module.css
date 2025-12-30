@@ -331,7 +331,7 @@
 
     display: flex;
     flex-direction: column;
-    height: 16.9rem;
+    height: 18rem;
 
     padding: 3rem 2rem;
 
@@ -339,6 +339,17 @@
 
     pointer-events: auto;
 
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arrowBtn {
+    flex: 0;
+
+    width: 1.4rem;
+    height: 1.4rem;
+
+    display: flex;
     align-items: center;
     justify-content: center;
   }
@@ -406,8 +417,21 @@
 }
 
 @media (min-width: 460px) and (max-width: 650px) {
+  .arrowBtn {
+    flex: 0;
+
+    width: 1.4rem;
+    height: 1.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.3s;
+  }
+
   .sideBanner {
-    height: 16rem;
+    height: 18rem;
 
     padding: 3rem 2rem;
 
@@ -494,6 +518,10 @@
     font-size: var(--font-size-xs);
   }
 
+  .dynamicTitle {
+    font-size: var(--font-size-sm);
+  }
+
   .button {
     width: 9rem;
     height: 2.5rem;
@@ -509,6 +537,19 @@
   .cardFooterText {
     gap: 1rem;
     font-size: var(--font-size-mddd);
+  }
+
+  .arrowBtn {
+    flex: 0;
+
+    width: 1.6rem;
+    height: 1.6rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.3s;
   }
 }
 
