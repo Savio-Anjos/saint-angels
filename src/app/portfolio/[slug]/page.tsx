@@ -13,6 +13,7 @@ import ContactPortfolio from "@/components/ContactPortfolio";
 import FooterPortfolio from "@/components/FooterPortfolio";
 import { PortfolioProfile } from "@/data/portfolios/types";
 import { portfolios } from "@/data/portfolios/portfolios";
+import { getPortfolioOrThrow } from "../../../../utils/getPortfolioOrThrow";
 
 interface PortfolioPageProps {
   params: {
@@ -21,13 +22,7 @@ interface PortfolioPageProps {
 }
 
 export default function PortfolioPage({ params }: PortfolioPageProps) {
-  const portfolio: PortfolioProfile | undefined = portfolios.find(
-    (portfolio: PortfolioProfile) => portfolio.slug === params.slug
-  );
-
-  if (!portfolio) {
-    notFound();
-  }
+  const portfolio = getPortfolioOrThrow(params.slug);
 
   return (
     <main className={styles.container}>
