@@ -4,33 +4,16 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowLeftCircle, ArrowRightCircle, ExternalLink } from "react-feather";
 import styles from "./styles.module.css";
-import certificado from "@/../public/certificado.svg";
+import { CertifiedSlidersProps } from "./types";
 
-export function CertifiedSliders() {
+export function CertifiedSliders({ certificates }: CertifiedSlidersProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(2);
-
-  const cards = Array(20).fill({
-    platform: "Udemy",
-    title: "Desenvolvimento Web",
-    time: "114.5h",
-    image: certificado,
-  });
 
   useEffect(() => {
     const update = () => {
       const w = window.innerWidth;
-
-      if (w < 1450) {
-        setCardsPerView(1);
-      } else if (w < 2300) {
-        setCardsPerView(2);
-      } else if (w < 2500) {
-        setCardsPerView(2);
-      } else {
-        setCardsPerView(3);
-      }
-
+      setCardsPerView(w < 1450 ? 1 : w < 2500 ? 2 : 3);
       setCurrentIndex(0);
     };
 
@@ -39,15 +22,10 @@ export function CertifiedSliders() {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  const maxIndex = cards.length - cardsPerView;
+  const maxIndex = certificates.length - cardsPerView;
 
-  const next = () => {
-    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-  };
-
-  const prev = () => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
-  };
+  const next = () => setCurrentIndex((p) => (p >= maxIndex ? 0 : p + 1));
+  const prev = () => setCurrentIndex((p) => (p <= 0 ? maxIndex : p - 1));
 
   return (
     <div className={styles.sliderContainer}>
@@ -62,35 +40,36 @@ export function CertifiedSliders() {
             transform: `translateX(-${currentIndex * (100 / cardsPerView)}%)`,
           }}
         >
-          {cards.map((card, index) => (
-            <div className={styles.slide} key={index}>
+          {certificates.map((cert) => (
+            <div className={styles.slide} key={cert.id}>
               <section className={styles.containerCard}>
                 <div className={styles.containerImage}>
                   <Image
-                    src={card.image}
-                    alt="Certificado"
+                    src={cert.image}
+                    alt={cert.title}
                     fill
                     className={styles.image}
                   />
                 </div>
 
                 <div className={styles.containerPlatformName}>
-                  {card.platform}
+                  {cert.platform}
                 </div>
 
-                <div className={styles.containerSubTitle}>
-                  <h1 className={styles.subTitle}>{card.title}</h1>
-                </div>
+                <h1 className={styles.subTitle}>{cert.title}</h1>
 
-                <div className={styles.containerTimer}>
-                  <p className={styles.timer}>{card.time}</p>
-                </div>
+                <p className={styles.timer}>{cert.workload}</p>
 
-                <div className={styles.containerButton}>
-                  <button className={styles.button}>
+                {cert.credentialUrl && (
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.button}
+                  >
                     Ver Credencial <ExternalLink size={18} />
-                  </button>
-                </div>
+                  </a>
+                )}
               </section>
             </div>
           ))}

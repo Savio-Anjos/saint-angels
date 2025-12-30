@@ -5,8 +5,9 @@ import { Shuffle } from "react-feather";
 import styles from "./styles.module.css";
 import { CertifiedSliders } from "../CertifiedSliders";
 import { CertifiedList } from "../CertifiedList";
+import { CertifiedSwitcherProps } from "./types";
 
-export function CertifiedSwitcher() {
+export function CertifiedSwitcher({ certificates }: CertifiedSwitcherProps) {
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
   const [showAll, setShowAll] = useState(false);
   const [animate, setAnimate] = useState(false);
@@ -41,7 +42,7 @@ export function CertifiedSwitcher() {
               transition: "opacity 0.8s ease, transform 0.8s ease",
             }}
           >
-            <CertifiedSliders />
+            <CertifiedSliders certificates={certificates} />
           </div>
         )}
 
@@ -53,7 +54,7 @@ export function CertifiedSwitcher() {
               transition: "opacity 0.8s ease, transform 0.8s ease",
             }}
           >
-            <CertifiedList showAll={showAll} />
+            <CertifiedList certificates={certificates} showAll={showAll} />
           </div>
         )}
       </section>
