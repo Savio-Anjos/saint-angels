@@ -26,7 +26,7 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
 
   return (
     <main className={styles.container}>
-      <SideBar>
+      <SideBar portfolio={portfolio}>
         <section id="description">
           <Description data={portfolio.hero} social={portfolio.socialLinks} />
         </section>

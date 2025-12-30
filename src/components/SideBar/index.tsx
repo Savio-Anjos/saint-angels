@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
-import fotoSavio from "@/../public/ProfileImages/savio-anjos.jpeg";
 
 import {
   Instagram,
@@ -23,8 +22,11 @@ import {
   Home,
 } from "react-feather";
 
+import { PortfolioProfile } from "@/data/portfolios/types";
+
 interface SideBarProps {
   children: ReactNode;
+  portfolio: PortfolioProfile;
 }
 
 const SECTIONS = [
@@ -37,7 +39,13 @@ const SECTIONS = [
   "contact",
 ];
 
-export default function SideBar({ children }: SideBarProps) {
+const socialIcons = {
+  instagram: Instagram,
+  linkedin: Linkedin,
+  github: GitHub,
+};
+
+export default function SideBar({ children, portfolio }: SideBarProps) {
   const router = useRouter();
   const [activeSection, setActiveSection] = useState("description");
   const [isMobile, setIsMobile] = useState(false);
@@ -138,45 +146,39 @@ export default function SideBar({ children }: SideBarProps) {
             <div className={styles.containerPerfil}>
               <div className={styles.perfil}>
                 <Image
-                  src={fotoSavio}
-                  alt="Sávio Anjos"
+                  src={portfolio.personal.image}
+                  alt={portfolio.personal.name}
                   className={styles.perfilImagem}
+                  width={160}
+                  height={160}
                   priority
                 />
               </div>
             </div>
 
             <div className={styles.containerTitle}>
-              <h2 className={styles.title}>Sávio Anjos</h2>
+              <h2 className={styles.title}>{portfolio.personal.name}</h2>
             </div>
 
             <div className={styles.containerSocialMedia}>
-              <a
-                href="https://www.instagram.com/savioanjos.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialMedia}
-              >
-                <Instagram />
-              </a>
+              {portfolio.socialLinks.map((social) => {
+                const Icon =
+                  socialIcons[social.type as keyof typeof socialIcons];
 
-              <a
-                href="https://www.linkedin.com/in/savio-anjos/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialMedia}
-              >
-                <Linkedin />
-              </a>
+                if (!Icon) return null;
 
-              <a
-                href="https://github.com/Savio-Anjos"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialMedia}
-              >
-                <GitHub />
-              </a>
+                return (
+                  <a
+                    key={social.type}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialMedia}
+                  >
+                    <Icon />
+                  </a>
+                );
+              })}
             </div>
 
             <div className={styles.containerOptions}>
