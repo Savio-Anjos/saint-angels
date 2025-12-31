@@ -66,7 +66,10 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
           />
         </section>
 
-        <FooterPortfolio />
+        <FooterPortfolio
+          name={portfolio.personal.name}
+          socialLinks={portfolio.socialLinks}
+        />
       </SideBar>
     </main>
   );
