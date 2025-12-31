@@ -5,6 +5,8 @@ import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
 import { CollaboratorCard } from "../ColaboratorCard";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { portfolios } from "@/data/portfolios/portfolios";
+import { PortfolioProfile } from "@/data/portfolios/types";
 
 interface Collaborator {
   name: string;
@@ -15,40 +17,27 @@ interface Collaborator {
   profileImage: string;
 }
 
+const mapPortfolioToCollaborator = (
+  portfolio: PortfolioProfile
+): Collaborator => ({
+  name: portfolio.personal.name,
+  username: portfolio.slug,
+  role: portfolio.hero.role,
+  description: `${portfolio.hero.description} ${portfolio.hero.highlight}`,
+  link: "#",
+  profileImage: portfolio.personal.image,
+});
+
 export function Collaborators() {
   const router = useRouter();
   const carouselRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [visibleItems, setVisibleItems] = useState<number[]>([]);
 
-  const collaborators: Collaborator[] = [
-    {
-      name: "Sávio Anjos",
-      username: "savioanjos",
-      role: "Desenvolvedor full-stack",
-      description:
-        "Sávio Anjos é um Desenvolvedor Full Stack altamente dedicado, com uma paixão inabalável pela tecnologia e inovação.",
-      link: "#",
-      profileImage: "/ProfileImages/savio-anjos.jpeg",
-    },
-    {
-      name: "Mônica Anjos",
-      username: "monicaanjos",
-      role: "UI/UX Designer",
-      description: "Mônica Anjos é uma Designer UI/UX talentosa e visionária.",
-      link: "#",
-      profileImage: "/ProfileImages/monica-anjos.jpeg",
-    },
-    {
-      name: "Eduardo Anjos",
-      username: "eduardoanjos",
-      role: "Desenvolvedor Front-end",
-      description:
-        "Olá, sou Eduardo Cauã, Desenvolvedor Front-end apaixonado por criar interfaces digitais incríveis.",
-      link: "#",
-      profileImage: "/ProfileImages/eduardo-anjos.jpeg",
-    },
-  ];
+  const collaborators: Collaborator[] = useMemo(
+    () => portfolios.map(mapPortfolioToCollaborator),
+    []
+  );
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 1150);
@@ -59,7 +48,7 @@ export function Collaborators() {
 
   const carouselData = useMemo(() => {
     return isMobile ? [...collaborators, ...collaborators] : collaborators;
-  }, [isMobile]);
+  }, [isMobile, collaborators]);
 
   useEffect(() => {
     if (!isMobile || !carouselRef.current) return;
