@@ -4,6 +4,7 @@ import styles from "./stylers.module.css";
 import { useEffect, useMemo, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadStarsPreset } from "@tsparticles/preset-stars";
+
 import { DescriptionProps } from "./types";
 
 export default function Description({ data, social }: DescriptionProps) {
@@ -120,7 +121,7 @@ export default function Description({ data, social }: DescriptionProps) {
           </button>
 
           <a
-            href="/cv/savio-anjos-cv.pdf"
+            href="/curriculo-eduardo-caua.pdf"
             download
             className={styles.buttonDownload}
           >
