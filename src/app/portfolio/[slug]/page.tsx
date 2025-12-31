@@ -50,7 +50,10 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
         </section>
 
         <section id="experiences">
-          <ExperiencesSection experiences={portfolio.experiences} />
+          <ExperiencesSection
+            experiences={portfolio.experiences}
+            themeColors={portfolio.themeColors}
+          />
         </section>
 
         <section id="portfolio">
