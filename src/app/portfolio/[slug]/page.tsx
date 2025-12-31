@@ -43,7 +43,10 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
         />
 
         <section id="myskills">
-          <MySkills skills={portfolio.skills} />
+          <MySkills
+            skills={portfolio.skills}
+            themeColors={portfolio.themeColors}
+          />
         </section>
 
         <section id="experiences">
