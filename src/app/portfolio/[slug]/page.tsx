@@ -39,6 +39,7 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
           personal={portfolio.personal}
           highlights={portfolio.about.highlights}
           technologies={portfolio.about.technologies}
+          themeColors={portfolio.themeColors}
         />
 
         <section id="myskills">

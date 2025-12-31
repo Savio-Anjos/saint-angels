@@ -1,4 +1,4 @@
-import { AboutItem, Technology } from "@/data/portfolios/types";
+import { AboutItem, Technology, ThemeColors } from "@/data/portfolios/types";
 
 export type AboutMeProps = {
   personal: {
@@ -9,4 +9,5 @@ export type AboutMeProps = {
   };
   highlights: AboutItem[];
   technologies: Technology[];
+  themeColors?: ThemeColors;
 };

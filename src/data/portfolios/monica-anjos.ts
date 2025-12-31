@@ -29,7 +29,7 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
     name: "Mônica Anjos",
     role: "UI/UX Designer",
     description:
-      "Olá, sou Mônica, Designer UI/UX focada em criar experiências digitais intuitivas, acessíveis e visualmente impactantes. Acredito que design vai além da estética — ele resolve problemas reais.",
+      "Olá, sou Mônica, Designer UI/UX focada em criar experiências digitais intuitivas, acessíveis e visualmente impactantes. Acredito que design vai além da estética — ele resolve problemas reais, ",
     highlight: "transformando ideias em experiências memoráveis.",
     actions: [
       { label: "Ver Projetos", action: "projects" },
