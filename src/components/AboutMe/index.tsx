@@ -18,7 +18,7 @@ export default function AboutMe({
   highlights,
   technologies,
   themeColors,
-}: AboutMeProps & { themeColors?: any }) {
+}: AboutMeProps) {
   const [showRobot, setShowRobot] = useState(false);
   const [animate, setAnimate] = useState(false);
   const [buttonHover, setButtonHover] = useState(false);
@@ -114,7 +114,7 @@ export default function AboutMe({
                   />
                   <directionalLight position={[5, 8, 5]} intensity={1.2} />
                   <group position={[0, -0.2, 0]}>
-                    <VoxelRobot />
+                    <VoxelRobot themeColors={themeColors} />
                   </group>
                   <OrbitControls enableZoom={false} enablePan={false} />
                 </Canvas>
