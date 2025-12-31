@@ -43,7 +43,7 @@ export function CollaboratorCard(props: CollaboratorCardProps) {
           <a
             className={styles.add}
             href={props.link}
-            onClick={() => router.push(`/portfolios/${props.username}`)}
+            onClick={() => router.push(`/portfolio/${props.username}`)}
           >
             Saiba mais
           </a>

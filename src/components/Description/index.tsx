@@ -4,8 +4,9 @@ import styles from "./stylers.module.css";
 import { useEffect, useMemo, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadStarsPreset } from "@tsparticles/preset-stars";
+import { DescriptionProps } from "./types";
 
-export default function Description() {
+export default function Description({ data, social }: DescriptionProps) {
   const [init, setInit] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -91,21 +92,17 @@ export default function Description() {
         }}
       >
         <div className={styles.containerTitle}>
-          <h1 className={styles.title}>Sávio Anjos</h1>
+          <h1 className={styles.title}>{data.name}</h1>
         </div>
 
         <div className={styles.subTitleContainer}>
-          <h2 className={styles.subTitle}>Desenvolvedor Full-Stack</h2>
+          <h2 className={styles.subTitle}>{data.role}</h2>
         </div>
 
         <div className={styles.containerText}>
           <p className={styles.text}>
-            Olá, sou Sávio, Desenvolvedor Full Stack apaixonado por tecnologia e
-            inovação. A programação é mais do que um trabalho para mim — é a
-            forma como transformo ideias em realidade,{" "}
-            <span className={styles.differential}>
-              escrevendo o futuro a cada linha.
-            </span>
+            {data.description}
+            <span className={styles.differential}>{data.highlight}</span>
           </p>
         </div>
 

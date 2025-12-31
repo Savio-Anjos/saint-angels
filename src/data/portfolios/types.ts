@@ -1,0 +1,96 @@
+export interface SocialLink {
+  type: "instagram" | "linkedin" | "github";
+  url: string;
+}
+
+export interface HeroSection {
+  name: string;
+  role: string;
+  description: string;
+  highlight: string;
+  actions: {
+    label: string;
+    action: "projects" | "download-cv";
+  }[];
+}
+
+export interface AboutItem {
+  text: string;
+}
+
+export interface Technology {
+  name: string;
+  category: "core" | "secondary";
+}
+
+export interface Skill {
+  name: string;
+  icon: string;
+}
+
+export interface Experience {
+  role: string;
+  company: string;
+  period: string;
+  description: string;
+  stackType: "Front-End" | "Full-stack" | "Back-End" | "Design";
+  technologies: string[];
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  banner: string;
+  technologies: string[];
+  link?: string;
+}
+
+export interface TrainingCourse {
+  name: string;
+}
+
+export interface Training {
+  degree: string;
+  institution: string;
+  status: string;
+  period: string;
+  logo: string;
+  courses: TrainingCourse[];
+}
+
+export interface Certificate {
+  id: string;
+  platform: string;
+  title: string;
+  workload: string;
+  image: string;
+  credentialUrl?: string;
+}
+
+export interface ContactInfo {
+  email: string;
+  phone: string;
+}
+
+export interface PortfolioProfile {
+  slug: string;
+  personal: {
+    name: string;
+    image: string;
+    profession: string;
+    experienceYears: string;
+  };
+  socialLinks: SocialLink[];
+  hero: HeroSection;
+  about: {
+    highlights: AboutItem[];
+    technologies: Technology[];
+  };
+  skills: Skill[];
+  experiences: Experience[];
+  projects: Project[];
+  certificates: Certificate[];
+  training?: Training[];
+  contact: ContactInfo;
+}

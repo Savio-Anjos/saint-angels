@@ -4,8 +4,12 @@ import { useState, useEffect } from "react";
 import styles from "./styles.module.css";
 import { Mail, Phone, Instagram, Linkedin, GitHub } from "react-feather";
 import { useScreenWidth } from "@/Hook/hook";
+import { ContactProps } from "./types";
 
-export default function ContactPortfolio() {
+export default function ContactPortfolio({
+  contact,
+  socialLinks,
+}: ContactProps) {
   const { isMatch } = useScreenWidth(1600);
 
   const [animate, setAnimate] = useState(false);
@@ -62,6 +66,10 @@ export default function ContactPortfolio() {
     setGeneralError("");
   };
 
+  const instagram = socialLinks.find((s) => s.type === "instagram");
+  const linkedin = socialLinks.find((s) => s.type === "linkedin");
+  const github = socialLinks.find((s) => s.type === "github");
+
   return (
     <main className={styles.container}>
       <div className={styles.containerTitle}>
@@ -79,56 +87,68 @@ export default function ContactPortfolio() {
             transition: "opacity 0.8s ease, transform 0.8s ease",
           }}
         >
+          {/* EMAIL */}
           <div className={styles.containerEmail}>
             <div className={styles.containerTitleEmail}>
               <h3 className={styles.titleEmail}>Email</h3>
             </div>
             <div className={styles.email}>
               <Mail />
-              <p>savioanjos2020@gmail.com</p>
+              <p>{contact.email}</p>
             </div>
           </div>
 
-          <div className={styles.containerPhone}>
-            <div className={styles.containerTitleWhatsApp}>
-              <h3>WhatsApp</h3>
+          {/* PHONE */}
+          {contact.phone && (
+            <div className={styles.containerPhone}>
+              <div className={styles.containerTitleWhatsApp}>
+                <h3>WhatsApp</h3>
+              </div>
+              <div className={styles.whatsApp}>
+                <Phone />
+                <p>{contact.phone}</p>
+              </div>
             </div>
-            <div className={styles.whatsApp}>
-              <Phone />
-              <p>99999999999999</p>
-            </div>
-          </div>
+          )}
 
+          {/* SOCIAL */}
           {isMatch && (
             <div className={styles.socialMedia}>
               <h3 className={styles.titleSocial}>Minhas Redes</h3>
               <div className={styles.containerSocial}>
-                <a
-                  href="https://github.com/Savio-Anjos"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <GitHub className={styles.social} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/savio-anjos/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Linkedin className={styles.social} />
-                </a>
-                <a
-                  href="https://www.instagram.com/savioanjos.dev/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Instagram className={styles.social} />
-                </a>
+                {github && (
+                  <a
+                    href={github.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <GitHub className={styles.social} />
+                  </a>
+                )}
+                {linkedin && (
+                  <a
+                    href={linkedin.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Linkedin className={styles.social} />
+                  </a>
+                )}
+                {instagram && (
+                  <a
+                    href={instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Instagram className={styles.social} />
+                  </a>
+                )}
               </div>
             </div>
           )}
         </div>
 
+        {/* FORM */}
         <div
           className={styles.cardContact}
           style={{

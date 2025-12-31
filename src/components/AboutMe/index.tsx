@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 import Image from "next/image";
 
-import fotoSavio from "@/../public/ProfileImages/savio-anjos.jpeg";
-
 import { Code } from "react-feather";
 import VoxelRobot from "@/components/Three/VoxelRobot";
 import { TechCard } from "@/components/TechCard";
@@ -13,7 +11,13 @@ import { TechCard } from "@/components/TechCard";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 
-export default function AboutMe() {
+import { AboutMeProps } from "./types";
+
+export default function AboutMe({
+  personal,
+  highlights,
+  technologies,
+}: AboutMeProps) {
   const [showRobot, setShowRobot] = useState(false);
   const [animate, setAnimate] = useState(false);
 
@@ -72,21 +76,23 @@ export default function AboutMe() {
             >
               <div className={styles.user}>
                 <Image
-                  src={fotoSavio}
-                  alt="Sávio Anjos"
+                  src={personal.image}
+                  alt={personal.name}
                   className={styles.perfilImage}
+                  width={220}
+                  height={220}
                   priority
                 />
               </div>
 
-              <h2 className={styles.subTitle}>Sávio Anjos</h2>
+              <h2 className={styles.subTitle}>{personal.name}</h2>
 
               <div className={styles.containerBarSubTitle}>
                 <div className={styles.barSubTitle} />
               </div>
 
               <div className={styles.profession}>
-                <h3>Software Developer</h3>
+                <h3>{personal.profession}</h3>
               </div>
 
               <div className={styles.containerBarProfession}>
@@ -94,25 +100,12 @@ export default function AboutMe() {
               </div>
 
               <div className={styles.containerList}>
-                <div className={styles.list}>
-                  <Code className={styles.icon} />
-                  <p>Full-Stack Developer</p>
-                </div>
-
-                <div className={styles.list}>
-                  <Code className={styles.icon} />
-                  <p>2+ anos de experiência</p>
-                </div>
-
-                <div className={styles.list}>
-                  <Code className={styles.icon} />
-                  <p>Especialista em React & Node.js</p>
-                </div>
-
-                <div className={styles.list}>
-                  <Code className={styles.icon} />
-                  <p>Arquiteturas Escaláveis</p>
-                </div>
+                {highlights.map((item, index) => (
+                  <div key={index} className={styles.list}>
+                    <Code className={styles.icon} />
+                    <p>{item.text}</p>
+                  </div>
+                ))}
               </div>
 
               <div className={styles.titleTechnologies}>
@@ -121,16 +114,9 @@ export default function AboutMe() {
               </div>
 
               <div className={styles.containerOptionsTechnologies}>
-                <TechCard label="JavaScript" />
-
-                <TechCard
-                  label="JavaScript"
-                  bg="#D4B45C4D"
-                  color="#D4B45C"
-                  border="#D4B45C"
-                />
-
-                <TechCard label="React" />
+                {technologies.map((tech) => (
+                  <TechCard key={tech.name} label={tech.name} />
+                ))}
               </div>
 
               <div className={styles.containerBarTechnologies}>

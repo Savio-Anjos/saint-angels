@@ -2,8 +2,11 @@
 
 import { CertifiedContainer } from "../CertifiedContainer";
 import styles from "./styles.module.css";
+import { CertifiedSectionProps } from "./types";
 
-export function CertifiedSection() {
+export function CertifiedSection({ certificates }: CertifiedSectionProps) {
+  if (!certificates.length) return null;
+
   return (
     <main className={styles.main}>
       <div className={styles.inner}>
@@ -11,7 +14,7 @@ export function CertifiedSection() {
           <h1>Licenças e Certificados</h1>
         </div>
 
-        <CertifiedContainer />
+        <CertifiedContainer certificates={certificates} />
       </div>
     </main>
   );
