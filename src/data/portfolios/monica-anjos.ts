@@ -144,5 +144,6 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
     color14: "#200F42",
     color15: "#7844DF",
     color16: "#0B011C",
+    color17: "#0b011c",
   },
 };

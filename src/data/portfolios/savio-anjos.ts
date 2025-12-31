@@ -266,6 +266,7 @@ export const savioAnjosPortfolio: PortfolioProfile = {
     color13: "#1B334D",
     color14: "#00142C59",
     color15: "#3495C4",
-    color16: "#07111B",
+    color16: "#040C16",
+    color17: "#07111B",
   },
 };

@@ -40,7 +40,8 @@ export default function AboutMe({
   }, []);
 
   const componentStyle = {
-    backgroundColor: themeColors?.color3 || "#0F1A27",
+    backgroundColor: themeColors?.color16 || "#040c16",
+    //  backgroundColor: themeColors?.color3 || "#0f1a27",
   };
 
   const skillsStyle = {
@@ -128,6 +129,7 @@ export default function AboutMe({
                 opacity: animate ? 1 : 0,
                 transform: animate ? "translateX(0)" : "translateX(80px)",
                 transition: "opacity 0.8s ease, transform 0.8s ease",
+                backgroundColor: themeColors?.color3 || "#0F1A27",
               }}
             >
               <div className={styles.user}>
