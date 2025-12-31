@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import styles from "./styles.module.css";
 import Image from "next/image";
-import logoanhanguerra from "@/../public/logo-anhanguera.webp";
+import styles from "./styles.module.css";
+import { TrainingProps } from "./types";
 
-export function Training() {
+export function Training({ training }: TrainingProps) {
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -27,51 +27,46 @@ export function Training() {
           <h1 className={styles.title}>Formações</h1>
         </div>
 
-        <section className={styles.components}>
-          <div className={styles.cube}>
-            <Image
-              src={logoanhanguerra}
-              alt="Logo"
-              className={styles.image}
-              priority
-            />
-          </div>
-
-          <div>
-            <div className={styles.containerSubTitle}>
-              <h2 className={styles.subTitle}>Engenharia de Software</h2>
+        {training.map((item, index) => (
+          <section className={styles.components} key={index}>
+            <div className={styles.cube}>
+              <Image
+                src={item.logo}
+                alt={item.institution}
+                className={styles.image}
+                width={120}
+                height={120}
+              />
             </div>
 
-            <div className={styles.containerFaculty}>
-              <h3 className={styles.faculty}>Universidade Anhanguera</h3>
-            </div>
-
-            <div className={styles.containerStudying}>
-              <h3 className={styles.studying}>Cursando - 3º Semestre</h3>
-            </div>
-
-            <div className={styles.containerDate}>
-              <p className={styles.date}>2023 - 2025</p>
-            </div>
-
-            <div className={styles.containerCourse}>
-              <div className={styles.course}>
-                <div className={styles.circle}></div>
-                <p className={styles.nameCourse}>Desenvolvimento de Software</p>
+            <div>
+              <div className={styles.containerSubTitle}>
+                <h2 className={styles.subTitle}>{item.degree}</h2>
               </div>
 
-              <div className={styles.course}>
-                <div className={styles.circle}></div>
-                <p className={styles.nameCourse}>Desenvolvimento de Software</p>
+              <div className={styles.containerFaculty}>
+                <h3 className={styles.faculty}>{item.institution}</h3>
               </div>
 
-              <div className={styles.course}>
-                <div className={styles.circle}></div>
-                <p className={styles.nameCourse}>Desenvolvimento de Software</p>
+              <div className={styles.containerStudying}>
+                <h3 className={styles.studying}>{item.status}</h3>
+              </div>
+
+              <div className={styles.containerDate}>
+                <p className={styles.date}>{item.period}</p>
+              </div>
+
+              <div className={styles.containerCourse}>
+                {item.courses.map((course, i) => (
+                  <div className={styles.course} key={i}>
+                    <div className={styles.circle} />
+                    <p className={styles.nameCourse}>{course.name}</p>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ))}
       </div>
     </main>
   );

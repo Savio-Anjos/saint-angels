@@ -49,9 +49,11 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
           <PortfolioSlider projects={portfolio.projects} />
         </section>
 
-        <section id="training">
-          <Training />
-        </section>
+        {portfolio.training?.length && (
+          <section id="training">
+            <Training training={portfolio.training} />
+          </section>
+        )}
 
         <section id="certified">
           <CertifiedSection certificates={portfolio.certificates} />

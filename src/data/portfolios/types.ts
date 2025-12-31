@@ -46,6 +46,19 @@ export interface Project {
   link?: string;
 }
 
+export interface TrainingCourse {
+  name: string;
+}
+
+export interface Training {
+  degree: string;
+  institution: string;
+  status: string;
+  period: string;
+  logo: string;
+  courses: TrainingCourse[];
+}
+
 export interface Certificate {
   id: string;
   platform: string;
@@ -73,4 +86,5 @@ export interface PortfolioProfile {
   experiences: Experience[];
   projects: Project[];
   certificates: Certificate[];
+  training?: Training[];
 }
