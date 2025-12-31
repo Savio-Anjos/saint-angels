@@ -21,6 +21,8 @@ export default function AboutMe({
   const [showRobot, setShowRobot] = useState(false);
   const [animate, setAnimate] = useState(false);
 
+  console.log(technologies);
+
   useEffect(() => {
     const handleResize = () => {
       setShowRobot(window.innerWidth >= 1500);
@@ -115,7 +117,13 @@ export default function AboutMe({
 
               <div className={styles.containerOptionsTechnologies}>
                 {technologies.map((tech) => (
-                  <TechCard key={tech.name} label={tech.name} />
+                  <TechCard
+                    key={tech.name}
+                    label={tech.name}
+                    color={tech.color}
+                    background={tech.background}
+                    borderColor={tech.borderColor}
+                  />
                 ))}
               </div>
 

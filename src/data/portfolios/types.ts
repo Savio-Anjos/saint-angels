@@ -21,6 +21,9 @@ export interface AboutItem {
 export interface Technology {
   name: string;
   category: "core" | "secondary";
+  background: string;
+  color: string;
+  borderColor: string;
 
   buttonStyle?: {
     bg?: string;
