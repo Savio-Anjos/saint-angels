@@ -68,6 +68,11 @@ export interface Certificate {
   credentialUrl?: string;
 }
 
+export interface ContactInfo {
+  email: string;
+  phone: string;
+}
+
 export interface PortfolioProfile {
   slug: string;
   personal: {
@@ -87,4 +92,5 @@ export interface PortfolioProfile {
   projects: Project[];
   certificates: Certificate[];
   training?: Training[];
+  contact: ContactInfo;
 }

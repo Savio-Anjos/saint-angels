@@ -60,7 +60,10 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
         </section>
 
         <section id="contact">
-          <ContactPortfolio />
+          <ContactPortfolio
+            contact={portfolio.contact}
+            socialLinks={portfolio.socialLinks}
+          />
         </section>
 
         <FooterPortfolio />

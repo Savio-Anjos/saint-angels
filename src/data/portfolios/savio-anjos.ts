@@ -246,4 +246,8 @@ export const savioAnjosPortfolio: PortfolioProfile = {
         "https://app.rocketseat.com.br/certificates/7859b7e0-3f0a-494b-a2ec-1583b741390b",
     },
   ],
+  contact: {
+    email: "savioanjos2020@gmail.com",
+    phone: "73 9903-1924",
+  },
 };

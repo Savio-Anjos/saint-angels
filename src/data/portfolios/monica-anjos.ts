@@ -123,4 +123,8 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
       credentialUrl: "",
     },
   ],
+  contact: {
+    email: "monicaanjossantos4@gmail.com",
+    phone: "73 9861-7529",
+  },
 };
