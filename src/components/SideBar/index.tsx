@@ -131,7 +131,7 @@ export default function SideBar({
         style={{
           background: `linear-gradient(to left, ${
             themeColors?.color16 || "#07111B"
-          } 80%, ${themeColors?.color14 || "#00142C59"} 100% )`,
+          } 65%, ${themeColors?.color14 || "#00142C59"} 100% )`,
         }}
       >
         <section className={styles.content}>
