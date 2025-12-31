@@ -35,7 +35,7 @@ export function PortfolioSlider({ projects }: PortfolioSliderProps) {
   const activeProject = projects[textIndex];
 
   return (
-    <main className={styles.container}>
+    <main id="projects" className={styles.container}>
       <div className={styles.containerTitle}>
         <h1 className={styles.title}>Projetos realizados</h1>
       </div>
@@ -109,12 +109,14 @@ export function PortfolioSlider({ projects }: PortfolioSliderProps) {
                 <footer className={styles.cardFooter}>
                   <div className={styles.cardFooterText}>
                     {activeProject.technologies.map((tech, index) => (
-                      <span key={tech}>
-                        {tech}
+                      <div key={tech} className={styles.techItem}>
+                        <span className={styles.circle} />
+                        <span className={styles.techText}>{tech}</span>
+
                         {index < activeProject.technologies.length - 1 && (
                           <span className={styles.cardFooterDot} />
                         )}
-                      </span>
+                      </div>
                     ))}
                   </div>
                 </footer>

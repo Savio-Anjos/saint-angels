@@ -78,38 +78,42 @@
   width: fit-content;
 }
 
-.containerSubTitle {
-  margin-left: 2rem;
-}
-
 .subTitle {
   font-size: var(--font-size-sm);
   color: white;
   margin-bottom: 0.6rem;
-}
-
-.containerTimer {
-  margin: 0 0 6rem 2rem;
+  margin-left: 2.1rem;
 }
 
 .timer {
   color: var(--color-blue-300);
+
+  margin: 0 0 3rem 2.1rem;
 }
 
 .containerButton {
   margin-top: auto;
-  display: flex;
-  justify-content: center;
-  padding-bottom: 2rem;
 }
 
 .button {
   background-color: var(--color-blue-700);
+
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 0 2rem 2rem;
+
   width: 18rem;
   height: 3rem;
+
   border-radius: 10px;
   border: none;
+
   cursor: pointer;
+
   transition: 0.3s;
 }
 

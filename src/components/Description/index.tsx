@@ -26,6 +26,11 @@ export default function Description({ data, social }: DescriptionProps) {
     return () => clearTimeout(timer);
   }, [init]);
 
+  const handleScrollToProjects = () => {
+    const section = document.getElementById("projects");
+    section?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const particlesOptions = useMemo(
     () => ({
       preset: "stars",
@@ -107,8 +112,20 @@ export default function Description({ data, social }: DescriptionProps) {
         </div>
 
         <div className={styles.containerButtons}>
-          <button className={styles.buttonProjects}>Ver Projetos</button>
-          <button className={styles.buttonDownload}>Baixar CV</button>
+          <button
+            className={styles.buttonProjects}
+            onClick={handleScrollToProjects}
+          >
+            Ver Projetos
+          </button>
+
+          <a
+            href="/cv/savio-anjos-cv.pdf"
+            download
+            className={styles.buttonDownload}
+          >
+            Baixar CV
+          </a>
         </div>
       </section>
     </main>

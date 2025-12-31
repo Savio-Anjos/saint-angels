@@ -21,6 +21,12 @@ export interface AboutItem {
 export interface Technology {
   name: string;
   category: "core" | "secondary";
+
+  buttonStyle?: {
+    bg?: string;
+    color?: string;
+    border?: string;
+  };
 }
 
 export interface Skill {

@@ -8,7 +8,7 @@ type CardMySkillsProps = {
 
 export default function CardMySkills({ image, alt }: CardMySkillsProps) {
   return (
-    <div className={styles.Skill}>
+    <div className={styles.skill}>
       <Image
         src={image}
         alt={alt}

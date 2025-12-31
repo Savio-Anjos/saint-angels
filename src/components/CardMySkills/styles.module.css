@@ -1,10 +1,18 @@
+.skill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .image {
-  width: 15rem;
-  height: 15rem;
+  width: 12rem;
+  height: 12rem;
 
   cursor: pointer;
 
   transition: transform 0.25s ease;
+
+  padding: 1rem;
 }
 
 .image:hover {

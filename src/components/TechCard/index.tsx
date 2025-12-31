@@ -1,6 +1,5 @@
 "use client";
 
-import { div } from "three/tsl";
 import styles from "./styles.module.css";
 
 export interface TechCardProps {
