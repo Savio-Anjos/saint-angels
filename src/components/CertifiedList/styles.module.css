@@ -8,7 +8,6 @@
   padding-inline: 1rem;
 }
 
-/* ================= DESKTOP (IGUAL AO ORIGINAL) ================= */
 .list {
   background: linear-gradient(to right, #1b334d, #1e546e);
   display: grid;
@@ -39,9 +38,8 @@
   margin-top: 0.4rem;
 }
 
-/* 🔴 ÚNICA CORREÇÃO REAL */
 .containerDescription {
-  grid-column: 2; /* antes invadia a coluna do ícone */
+  grid-column: 2;
   grid-row: 2;
   display: flex;
   align-items: center;

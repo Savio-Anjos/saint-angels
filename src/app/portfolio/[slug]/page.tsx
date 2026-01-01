@@ -26,27 +26,41 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
 
   return (
     <main className={styles.container}>
-      <SideBar portfolio={portfolio}>
+      <SideBar portfolio={portfolio} themeColors={portfolio.themeColors}>
         <section id="description">
-          <Description data={portfolio.hero} social={portfolio.socialLinks} />
+          <Description
+            data={portfolio.hero}
+            social={portfolio.socialLinks}
+            themeColors={portfolio.themeColors}
+          />
         </section>
 
         <AboutMe
           personal={portfolio.personal}
           highlights={portfolio.about.highlights}
           technologies={portfolio.about.technologies}
+          themeColors={portfolio.themeColors}
         />
 
         <section id="myskills">
-          <MySkills skills={portfolio.skills} />
+          <MySkills
+            skills={portfolio.skills}
+            themeColors={portfolio.themeColors}
+          />
         </section>
 
         <section id="experiences">
-          <ExperiencesSection experiences={portfolio.experiences} />
+          <ExperiencesSection
+            experiences={portfolio.experiences}
+            themeColors={portfolio.themeColors}
+          />
         </section>
 
         <section id="portfolio">
-          <PortfolioSlider projects={portfolio.projects} />
+          <PortfolioSlider
+            projects={portfolio.projects}
+            themeColors={portfolio.themeColors}
+          />
         </section>
 
         {portfolio.training?.length && (
@@ -56,19 +70,24 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
         )}
 
         <section id="certified">
-          <CertifiedSection certificates={portfolio.certificates} />
+          <CertifiedSection
+            certificates={portfolio.certificates}
+            themeColors={portfolio.themeColors}
+          />
         </section>
 
         <section id="contact">
           <ContactPortfolio
             contact={portfolio.contact}
             socialLinks={portfolio.socialLinks}
+            themeColors={portfolio.themeColors}
           />
         </section>
 
         <FooterPortfolio
           name={portfolio.personal.name}
           socialLinks={portfolio.socialLinks}
+          themeColors={portfolio.themeColors}
         />
       </SideBar>
     </main>

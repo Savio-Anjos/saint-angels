@@ -4,13 +4,13 @@ import styles from "./styles.module.css";
 import { Experience } from "@/data/portfolios/types";
 import { Experience as ExperienceItem } from "../Experience";
 import { CardTechnologies } from "../CardTechnologies";
+import { ExperienceContainerProps } from "./types";
 
-interface Props {
-  experience: Experience;
-  isLast?: boolean;
-}
-
-export function ExperienceContainer({ experience, isLast }: Props) {
+export function ExperienceContainer({
+  experience,
+  isLast,
+  themeColors,
+}: ExperienceContainerProps) {
   return (
     <main className={styles.container}>
       <div className={styles.item}>
@@ -20,12 +20,14 @@ export function ExperienceContainer({ experience, isLast }: Props) {
           date={experience.period}
           description={experience.description}
           isLast={isLast}
+          themeColors={themeColors}
         />
 
         <div className={styles.techCard}>
           <CardTechnologies
             title={experience.stackType}
             technologies={experience.technologies}
+            themeColors={themeColors}
           />
         </div>
       </div>

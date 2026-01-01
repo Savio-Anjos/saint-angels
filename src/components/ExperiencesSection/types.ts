@@ -1,5 +1,6 @@
-import { Experience } from "@/data/portfolios/types";
+import { Experience, ThemeColors } from "@/data/portfolios/types";
 
 export interface ExperiencesSectionProps {
   experiences: Experience[];
+  themeColors?: ThemeColors;
 }

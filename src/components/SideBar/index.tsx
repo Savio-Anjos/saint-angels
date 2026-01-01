@@ -1,12 +1,9 @@
 "use client";
-
 import { ReactNode, useEffect, useState, useRef, useCallback } from "react";
 import styles from "./styles.module.css";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
-
 import {
   Instagram,
   Linkedin,
@@ -21,13 +18,7 @@ import {
   X,
   Home,
 } from "react-feather";
-
-import { PortfolioProfile } from "@/data/portfolios/types";
-
-interface SideBarProps {
-  children: ReactNode;
-  portfolio: PortfolioProfile;
-}
+import { SideBarProps } from "./types";
 
 const SECTIONS = [
   "description",
@@ -45,7 +36,11 @@ const socialIcons = {
   github: GitHub,
 };
 
-export default function SideBar({ children, portfolio }: SideBarProps) {
+export default function SideBar({
+  children,
+  portfolio,
+  themeColors,
+}: SideBarProps) {
   const router = useRouter();
   const [activeSection, setActiveSection] = useState("description");
   const [isMobile, setIsMobile] = useState(false);
@@ -58,7 +53,6 @@ export default function SideBar({ children, portfolio }: SideBarProps) {
       setIsMobile(mobile);
       if (!mobile) setIsOpen(false);
     };
-
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -75,7 +69,6 @@ export default function SideBar({ children, portfolio }: SideBarProps) {
         setIsOpen(false);
       }
     };
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isMobile, isOpen]);
@@ -84,15 +77,12 @@ export default function SideBar({ children, portfolio }: SideBarProps) {
     (id: string, offset: number = -120) => {
       const section = document.getElementById(id);
       if (!section) return;
-
       const topPos =
         section.getBoundingClientRect().top + window.pageYOffset + offset;
-
       window.scrollTo({
         top: topPos,
         behavior: "smooth",
       });
-
       setActiveSection(id);
       if (isMobile) setIsOpen(false);
     },
@@ -113,12 +103,10 @@ export default function SideBar({ children, portfolio }: SideBarProps) {
         threshold: 0,
       }
     );
-
     SECTIONS.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
-
     return () => observer.disconnect();
   }, []);
 
@@ -128,6 +116,7 @@ export default function SideBar({ children, portfolio }: SideBarProps) {
         <button
           className={styles.menuButton}
           onClick={() => setIsOpen(!isOpen)}
+          style={{ color: themeColors?.color8 || "#F6F6F6" }}
         >
           {isOpen ? (
             <X className={styles.closed} />
@@ -136,15 +125,24 @@ export default function SideBar({ children, portfolio }: SideBarProps) {
           )}
         </button>
       )}
-
       <aside
         ref={sidebarRef}
         className={`${styles.container} ${isOpen ? styles.open : ""}`}
+        style={{
+          background: `linear-gradient(to left, ${
+            themeColors?.color17 || "#07111B"
+          } 65%, ${themeColors?.color14 || "#00142C3"} 100% )`,
+        }}
       >
         <section className={styles.content}>
           <section className={styles.component}>
             <div className={styles.containerPerfil}>
-              <div className={styles.perfil}>
+              <div
+                className={styles.perfil}
+                style={{
+                  border: `6px solid ${themeColors?.color1 || "#27E7EC"}`,
+                }}
+              >
                 <Image
                   src={portfolio.personal.image}
                   alt={portfolio.personal.name}
@@ -155,18 +153,14 @@ export default function SideBar({ children, portfolio }: SideBarProps) {
                 />
               </div>
             </div>
-
             <div className={styles.containerTitle}>
               <h2 className={styles.title}>{portfolio.personal.name}</h2>
             </div>
-
             <div className={styles.containerSocialMedia}>
               {portfolio.socialLinks.map((social) => {
                 const Icon =
                   socialIcons[social.type as keyof typeof socialIcons];
-
                 if (!Icon) return null;
-
                 return (
                   <a
                     key={social.type}
@@ -174,70 +168,289 @@ export default function SideBar({ children, portfolio }: SideBarProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.socialMedia}
+                    style={{
+                      backgroundColor: `${themeColors?.color2 || "#7072A2"}80`,
+                    }}
                   >
-                    <Icon />
+                    <Icon style={{ color: themeColors?.color2 || "#7072A2" }} />
                   </a>
                 );
               })}
             </div>
-
             <div className={styles.containerOptions}>
               <div
                 className={activeSection === "description" ? styles.active : ""}
                 onClick={() => scrollToSection("description")}
+                style={
+                  activeSection === "description"
+                    ? {
+                        background: `rgba(${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(1, 3),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(3, 5),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(5, 7),
+                          16
+                        )}, 0.25)`,
+                      }
+                    : {}
+                }
               >
-                <Home className={styles.icon} />
-                <p className={styles.description}>Sobre mim</p>
+                <Home
+                  className={styles.icon}
+                  style={
+                    activeSection === "description"
+                      ? { color: themeColors?.color1 || "#27E7EC" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                />
+                <p
+                  className={styles.description}
+                  style={
+                    activeSection === "description"
+                      ? { color: themeColors?.color8 || "#F6F6F6" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                >
+                  Sobre mim
+                </p>
               </div>
-
               <div
                 className={activeSection === "myskills" ? styles.active : ""}
                 onClick={() => scrollToSection("myskills")}
+                style={
+                  activeSection === "myskills"
+                    ? {
+                        background: `rgba(${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(1, 3),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(3, 5),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(5, 7),
+                          16
+                        )}, 0.25)`,
+                      }
+                    : {}
+                }
               >
-                <Code className={styles.icon} />
-                <p className={styles.description}>Skills</p>
+                <Code
+                  className={styles.icon}
+                  style={
+                    activeSection === "myskills"
+                      ? { color: themeColors?.color1 || "#27E7EC" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                />
+                <p
+                  className={styles.description}
+                  style={
+                    activeSection === "myskills"
+                      ? { color: themeColors?.color8 || "#F6F6F6" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                >
+                  Skills
+                </p>
               </div>
-
               <div
                 className={activeSection === "experiences" ? styles.active : ""}
                 onClick={() => scrollToSection("experiences")}
+                style={
+                  activeSection === "experiences"
+                    ? {
+                        background: `rgba(${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(1, 3),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(3, 5),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(5, 7),
+                          16
+                        )}, 0.25)`,
+                      }
+                    : {}
+                }
               >
-                <FileText className={styles.icon} />
-                <p className={styles.description}>Experiências</p>
+                <FileText
+                  className={styles.icon}
+                  style={
+                    activeSection === "experiences"
+                      ? { color: themeColors?.color1 || "#27E7EC" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                />
+                <p
+                  className={styles.description}
+                  style={
+                    activeSection === "experiences"
+                      ? { color: themeColors?.color8 || "#F6F6F6" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                >
+                  Experiências
+                </p>
               </div>
-
               <div
                 className={activeSection === "portfolio" ? styles.active : ""}
                 onClick={() => scrollToSection("portfolio")}
+                style={
+                  activeSection === "portfolio"
+                    ? {
+                        background: `rgba(${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(1, 3),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(3, 5),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(5, 7),
+                          16
+                        )}, 0.25)`,
+                      }
+                    : {}
+                }
               >
-                <Map className={styles.icon} />
-                <p className={styles.description}>Projetos</p>
+                <Map
+                  className={styles.icon}
+                  style={
+                    activeSection === "portfolio"
+                      ? { color: themeColors?.color1 || "#27E7EC" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                />
+                <p
+                  className={styles.description}
+                  style={
+                    activeSection === "portfolio"
+                      ? { color: themeColors?.color8 || "#F6F6F6" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                >
+                  Projetos
+                </p>
               </div>
-
               <div
                 className={activeSection === "training" ? styles.active : ""}
                 onClick={() => scrollToSection("training")}
+                style={
+                  activeSection === "training"
+                    ? {
+                        background: `rgba(${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(1, 3),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(3, 5),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(5, 7),
+                          16
+                        )}, 0.25)`,
+                      }
+                    : {}
+                }
               >
-                <BookOpen className={styles.icon} />
-                <p className={styles.description}>Formações</p>
+                <BookOpen
+                  className={styles.icon}
+                  style={
+                    activeSection === "training"
+                      ? { color: themeColors?.color1 || "#27E7EC" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                />
+                <p
+                  className={styles.description}
+                  style={
+                    activeSection === "training"
+                      ? { color: themeColors?.color8 || "#F6F6F6" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                >
+                  Formações
+                </p>
               </div>
-
               <div
                 className={activeSection === "certified" ? styles.active : ""}
                 onClick={() => scrollToSection("certified")}
+                style={
+                  activeSection === "certified"
+                    ? {
+                        background: `rgba(${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(1, 3),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(3, 5),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(5, 7),
+                          16
+                        )}, 0.25)`,
+                      }
+                    : {}
+                }
               >
-                <CheckSquare className={styles.icon} />
-                <p className={styles.description}>Certificados</p>
+                <CheckSquare
+                  className={styles.icon}
+                  style={
+                    activeSection === "certified"
+                      ? { color: themeColors?.color1 || "#27E7EC" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                />
+                <p
+                  className={styles.description}
+                  style={
+                    activeSection === "certified"
+                      ? { color: themeColors?.color8 || "#F6F6F6" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                >
+                  Certificados
+                </p>
               </div>
-
               <div
                 className={activeSection === "contact" ? styles.active : ""}
                 onClick={() => scrollToSection("contact")}
+                style={
+                  activeSection === "contact"
+                    ? {
+                        background: `rgba(${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(1, 3),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(3, 5),
+                          16
+                        )}, ${parseInt(
+                          (themeColors?.color12 || "#5AA5CF").slice(5, 7),
+                          16
+                        )}, 0.25)`,
+                      }
+                    : {}
+                }
               >
-                <User className={styles.icon} />
-                <p className={styles.description}>Contato</p>
+                <User
+                  className={styles.icon}
+                  style={
+                    activeSection === "contact"
+                      ? { color: themeColors?.color1 || "#27E7EC" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                />
+                <p
+                  className={styles.description}
+                  style={
+                    activeSection === "contact"
+                      ? { color: themeColors?.color8 || "#F6F6F6" }
+                      : { color: themeColors?.color2 || "#7072A2" }
+                  }
+                >
+                  Contato
+                </p>
               </div>
-
               <section
                 className={styles.containerLogo}
                 onClick={() => router.push("/")}
@@ -253,7 +466,6 @@ export default function SideBar({ children, portfolio }: SideBarProps) {
           </section>
         </section>
       </aside>
-
       <main className={styles.page}>{children}</main>
     </div>
   );

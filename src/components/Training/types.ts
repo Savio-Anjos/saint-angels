@@ -1,5 +1,6 @@
-import { Training } from "@/data/portfolios/types";
+import { ThemeColors, Training } from "@/data/portfolios/types";
 
 export interface TrainingProps {
   training: Training[];
+  themeColors?: ThemeColors;
 }
