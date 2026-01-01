@@ -4,6 +4,7 @@ import styles from "./stylers.module.css";
 import { useEffect, useMemo, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadStarsPreset } from "@tsparticles/preset-stars";
+
 import { DescriptionProps } from "./types";
 
 export default function Description({
@@ -31,6 +32,11 @@ export default function Description({
     }, 100);
     return () => clearTimeout(timer);
   }, [init]);
+
+  const handleScrollToProjects = () => {
+    const section = document.getElementById("projects");
+    section?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const particlesOptions = useMemo(
     () => ({
@@ -137,6 +143,20 @@ export default function Description({
         <div className={styles.containerButtons}>
           <button
             className={styles.buttonProjects}
+
+            onClick={handleScrollToProjects}
+          >
+            Ver Projetos
+          </button>
+
+          <a
+            href="/curriculo-eduardo-caua.pdf"
+            download
+            className={styles.buttonDownload}
+          >
+            Baixar CV
+          </a>
+
             onMouseEnter={() => setProjectsHover(true)}
             onMouseLeave={() => setProjectsHover(false)}
             style={{
@@ -172,6 +192,7 @@ export default function Description({
           >
             Baixar CV
           </button>
+
         </div>
       </section>
     </main>

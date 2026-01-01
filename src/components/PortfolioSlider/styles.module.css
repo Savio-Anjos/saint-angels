@@ -167,7 +167,10 @@
 
   display: flex;
   justify-content: center;
+  text-align: center;
   align-items: center;
+
+  flex-direction: row;
 
   color: white;
   z-index: 15;
@@ -176,7 +179,7 @@
 .cardFooterText {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+
   font-weight: 600;
 }
 
@@ -185,6 +188,16 @@
   height: 8px;
   background-color: #27e7ec;
   border-radius: 50%;
+}
+
+.techItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.techText {
+  white-space: nowrap;
 }
 
 @media (min-width: 320px) and (max-width: 405px) {
@@ -249,7 +262,6 @@
   }
 
   .cardFooterText {
-    gap: 0.2rem;
     font-size: 4px;
 
     width: 100vw;
@@ -259,8 +271,12 @@
     justify-content: center;
     text-align: center;
 
-    gap: 0.5rem;
+    gap: 0.1rem;
     font-size: var(--font-size-lgs);
+  }
+
+  .techItem {
+    gap: 0.4rem;
   }
 
   .overlay {
@@ -388,6 +404,8 @@
   .cardFooterDot {
     width: 4px;
     height: 4px;
+
+    background-color: #27e7ec;
   }
 
   .containerBannerText {
@@ -555,7 +573,7 @@
 
 @media (min-width: 1400px) and (max-width: 1770px) {
   .cardFooterText {
-    gap: 1rem;
+    gap: 0.2rem;
     font-size: var(--font-size-xxs);
   }
 }

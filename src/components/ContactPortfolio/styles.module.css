@@ -216,7 +216,7 @@ textarea:focus {
 
 .button {
   background: linear-gradient(
-    to left,
+    to right,
     var(--color-blue-500),
     var(--color-blue-600)
   );

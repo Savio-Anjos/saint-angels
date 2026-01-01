@@ -18,6 +18,7 @@
   border-radius: 4px;
 
   width: 80rem;
+
   cursor: pointer;
   margin: 0 auto;
 }
@@ -30,12 +31,12 @@
   color: var(--color-blue-500);
 
   display: flex;
+  justify-content: flex-start;
   align-items: center;
-  justify-content: center;
 
-  width: 5.5rem;
-  height: 2rem;
   margin-top: 0.4rem;
+
+  white-space: nowrap;
 }
 
 .containerDescription {
@@ -97,131 +98,146 @@
   font-size: var(--font-size-xs);
 }
 
-@media (min-width: 320px) and (max-width: 500px) {
-  .containerList {
-    gap: 2rem;
+.description,
+.platformNameList {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-    width: 100%;
-  }
-
+@media (max-width: 500px) {
   .list {
-    height: 4rem;
+    width: 100%;
+    padding: 0.8rem;
 
-    max-width: 20rem;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0.4rem 0.8rem;
   }
 
   .platformNameList {
-    font-size: var(--font-size-xss);
+    grid-column: 1;
+    grid-row: 1;
 
-    width: 5.5rem;
-    height: 2rem;
-    margin-top: -1rem;
+    font-size: var(--font-size-xss);
+    margin-top: 0;
   }
 
   .containerDescription {
-    transform: translate(-208px, 0px);
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .description {
-    font-size: var(--font-size-mddd);
-
-    font-weight: 700;
-    white-space: nowrap;
+    font-size: var(--font-size-xxxs);
+    white-space: normal;
   }
 
   .containerImageIcon {
-    transform: translate(-220px, -5px);
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+
+    margin-right: 2rem;
   }
 
   .containerTimerList {
-    font-size: var(--font-size-xxxs);
-    white-space: nowrap;
+    grid-column: 2;
+    grid-row: 2;
 
-    transform: translate(-194px, 0px);
+    font-size: var(--font-size-ssm);
+    justify-content: flex-end;
+    margin-top: 1rem;
   }
 }
 
 @media (min-width: 500px) and (max-width: 900px) {
-  .containerList {
-    gap: 2rem;
-
-    width: 100%;
-  }
-
   .list {
-    max-width: 30rem;
+    width: 100%;
+    padding: 1rem;
+
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0.6rem 1rem;
   }
 
   .platformNameList {
-    font-size: var(--font-size-xs);
+    grid-column: 1;
+    grid-row: 1;
 
-    width: 5.5rem;
-    height: 2rem;
-    margin-top: 0.4rem;
+    font-size: var(--font-size-xxs);
+    margin-top: 0;
   }
 
   .containerDescription {
-    transform: translate(-208px, 0px);
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .description {
-    font-size: var(--font-size-xxxs);
-
-    font-weight: 700;
-    white-space: nowrap;
+    font-size: var(--font-size-xss);
+    white-space: normal;
   }
 
   .containerImageIcon {
-    transform: translate(-218px, 0px);
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+    margin-right: 1.5rem;
   }
 
   .containerTimerList {
-    font-size: var(--font-size-xs);
-    white-space: nowrap;
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: flex-end;
 
-    transform: translate(-218px, 0px);
+    font-size: var(--font-size-ssm);
+    margin-top: 0.8rem;
   }
 }
 
 @media (min-width: 900px) and (max-width: 1300px) {
-  .containerList {
-    gap: 2rem;
-
-    width: 100%;
-  }
-
   .list {
-    max-width: 30rem;
+    width: 100%;
+    padding: 0.8rem;
+
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0.4rem 0.8rem;
   }
 
   .platformNameList {
-    font-size: var(--font-size-xs);
+    grid-column: 1;
+    grid-row: 1;
 
-    width: 5.5rem;
-    height: 2rem;
-    margin-top: 0.4rem;
+    font-size: var(--font-size-xss);
+    margin-top: 0;
   }
 
   .containerDescription {
-    transform: translate(-208px, 0px);
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .description {
     font-size: var(--font-size-xxxs);
-
-    font-weight: 700;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .containerImageIcon {
-    transform: translate(-218px, 0px);
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+
+    margin-right: 2rem;
   }
 
   .containerTimerList {
-    font-size: var(--font-size-xs);
-    white-space: nowrap;
+    grid-column: 2;
+    grid-row: 2;
 
-    transform: translate(-218px, 0px);
+    font-size: var(--font-size-ssm);
+    justify-content: flex-end;
+    margin-top: 1rem;
   }
 }
 
@@ -237,9 +253,6 @@
 
   .platformNameList {
     font-size: var(--font-size-sm);
-
-    width: 5.5rem;
-    height: 2rem;
   }
 
   .containerDescription {

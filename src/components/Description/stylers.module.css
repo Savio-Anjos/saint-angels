@@ -77,6 +77,10 @@
   transition: 1s ease;
 }
 
+.buttonProjects:focus {
+  background-color: var(--color-green-250);
+}
+
 .buttonProjects:hover {
   background: linear-gradient(
     to left,
@@ -90,6 +94,12 @@
 .buttonDownload {
   background-color: var(--color-blue-1100);
   color: var(--color-gray-400);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 
   width: 20rem;
   height: 3.5rem;

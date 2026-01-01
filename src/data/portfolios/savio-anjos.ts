@@ -45,9 +45,28 @@ export const savioAnjosPortfolio: PortfolioProfile = {
       { text: "Arquiteturas Escaláveis" },
     ],
     technologies: [
-      { name: "TypeScript", category: "core" },
-      { name: "React", category: "core" },
-      { name: "Node.js", category: "core" },
+      {
+        name: "TypeScript",
+        category: "core",
+        background: "#1b334d",
+        color: "#19a4b7",
+        borderColor: "#19a4b7",
+      },
+
+      {
+        name: "React",
+        category: "core",
+        background: "#19a4b74d",
+        color: "#19a4b7",
+        borderColor: "#27e7ec",
+      },
+      {
+        name: "Node.js",
+        category: "core",
+        background: "#1683864d",
+        color: "#168386",
+        borderColor: "#139a8d",
+      },
     ],
   },
 

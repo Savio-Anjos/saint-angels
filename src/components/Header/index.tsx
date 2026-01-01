@@ -23,7 +23,6 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
-  /* ================= RESPONSIVO ================= */
   useEffect(() => {
     const checkWidth = () => {
       const desktop = window.innerWidth >= 1050;
@@ -36,7 +35,6 @@ export function Header() {
     return () => window.removeEventListener("resize", checkWidth);
   }, []);
 
-  /* ================= SCROLL PARA SEÇÃO ================= */
   const scrollToSection = useCallback(
     (sectionId: string, offset: number = -120) => {
       const element = document.getElementById(sectionId);
@@ -57,7 +55,6 @@ export function Header() {
     []
   );
 
-  /* ================= SCROLL SPY ================= */
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {

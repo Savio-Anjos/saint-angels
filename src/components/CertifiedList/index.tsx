@@ -1,6 +1,8 @@
 "use client";
 
+
 import { useState } from "react";
+
 import Image from "next/image";
 import styles from "./styles.module.css";
 import arrowtop from "@/../public/arrow-top.svg";
@@ -16,6 +18,22 @@ export function CertifiedList({
 
   return (
     <section className={styles.containerList}>
+
+      {visible.map((cert) =>
+        cert.credentialUrl ? (
+          <a
+            key={cert.id}
+            href={cert.credentialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.list}
+          >
+            <p className={styles.platformNameList}>{cert.platform}</p>
+
+            <div className={styles.containerDescription}>
+              <p className={styles.description}>{cert.title}</p>
+            </div>
+
       {visible.map((cert) => (
         <div
           className={styles.list}
@@ -46,10 +64,29 @@ export function CertifiedList({
             </p>
           </div>
 
-          <div className={styles.containerImageIcon}>
-            <Image src={arrowbottom} alt="" className={styles.iconBottom} />
-            <Image src={arrowtop} alt="" className={styles.iconTop} />
-          </div>
+
+            <div className={styles.containerImageIcon}>
+              <Image src={arrowbottom} alt="" className={styles.iconBottom} />
+              <Image src={arrowtop} alt="" className={styles.iconTop} />
+            </div>
+
+            <div className={styles.containerTimerList}>
+              <p>{cert.workload}</p>
+            </div>
+          </a>
+        ) : (
+          <div key={cert.id} className={styles.list}>
+            <p className={styles.platformNameList}>{cert.platform}</p>
+
+            <div className={styles.containerDescription}>
+              <p className={styles.description}>{cert.title}</p>
+            </div>
+
+            <div className={styles.containerImageIcon}>
+              <Image src={arrowbottom} alt="" className={styles.iconBottom} />
+              <Image src={arrowtop} alt="" className={styles.iconTop} />
+            </div>
+
 
           <div className={styles.containerTimerList}>
             <p
@@ -59,9 +96,10 @@ export function CertifiedList({
             >
               {cert.workload}
             </p>
+
           </div>
-        </div>
-      ))}
+        )
+      )}
     </section>
   );
 }
