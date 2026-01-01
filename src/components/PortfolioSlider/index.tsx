@@ -39,7 +39,6 @@ export function PortfolioSlider({
 
   const containerStyle = {
     backgroundColor: themeColors?.color15 || "#040C16",
-    opacity: 0.9,
   };
 
   const titleStyle = {
