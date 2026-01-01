@@ -101,6 +101,7 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
       banner: "/portfolios/ProjectBanners/banner-composisound.png",
       technologies: ["Figma", "UX Design", "UI Design"],
       link: "https://composisound.com",
+      circleColor: "#966fe3",
     },
   ],
 

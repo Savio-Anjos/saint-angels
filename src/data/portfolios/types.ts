@@ -53,6 +53,7 @@ export interface Project {
   banner: string;
   technologies: string[];
   link?: string;
+  circleColor?: string;
 }
 
 export interface TrainingCourse {

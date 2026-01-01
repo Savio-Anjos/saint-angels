@@ -207,7 +207,15 @@ export function PortfolioSlider({
                   <div className={styles.cardFooterText}>
                     {activeProject.technologies.map((tech, index) => (
                       <div key={tech} className={styles.techItem}>
-                        <span className={styles.circle} />
+                        <span
+                          className={styles.circle}
+                          style={{
+                            backgroundColor:
+                              activeProject.circleColor ||
+                              themeColors?.color1 ||
+                              "#27E7EC",
+                          }}
+                        />
 
                         <span
                           key={tech}
