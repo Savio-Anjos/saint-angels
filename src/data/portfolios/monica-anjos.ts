@@ -29,7 +29,7 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
     name: "Mônica Anjos",
     role: "UI/UX Designer",
     description:
-      "Olá, sou Mônica, Designer UI/UX focada em criar experiências digitais intuitivas, acessíveis e visualmente impactantes. Acredito que design vai além da estética — ele resolve problemas reais.",
+      "Olá, sou Mônica, Designer UI/UX focada em criar experiências digitais intuitivas, acessíveis e visualmente impactantes. Acredito que design vai além da estética — ele resolve problemas reais, ",
     highlight: "transformando ideias em experiências memoráveis.",
     actions: [
       { label: "Ver Projetos", action: "projects" },
@@ -126,5 +126,24 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
   contact: {
     email: "monicaanjossantos4@gmail.com",
     phone: "73 9861-7529",
+  },
+  themeColors: {
+    color1: "#966fe3",
+    color2: "#4D4274",
+    color3: "#10002B",
+    color4: "#855ED0",
+    color5: "#BCB2DF",
+    color6: "#6F93E3",
+    color7: "#CFD0D0",
+    color8: "#F6F6F6",
+    color9: "#98A3A9",
+    color10: "#362062",
+    color11: "#7843E0",
+    color12: "#7650C2",
+    color13: "#231342",
+    color14: "#200F42",
+    color15: "#7844DF",
+    color16: "#0B011C",
+    color17: "#0b011c",
   },
 };

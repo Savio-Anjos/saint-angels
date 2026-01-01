@@ -7,7 +7,8 @@ import { ExperiencesSectionProps } from "./types";
 
 export default function ExperiencesSection({
   experiences,
-}: ExperiencesSectionProps) {
+  themeColors,
+}: ExperiencesSectionProps & { themeColors?: any }) {
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -16,7 +17,12 @@ export default function ExperiencesSection({
   }, []);
 
   return (
-    <main className={styles.container}>
+    <main
+      className={styles.container}
+      style={{
+        backgroundColor: themeColors?.color3 || "#0F1A27",
+      }}
+    >
       <div
         className={styles.componente}
         style={{
@@ -33,7 +39,14 @@ export default function ExperiencesSection({
             transition: "opacity 0.8s ease, transform 0.8s ease",
           }}
         >
-          <h1 className={styles.title}>Experiências</h1>
+          <h1
+            className={styles.title}
+            style={{
+              color: themeColors?.color8 || "#F6F6F6",
+            }}
+          >
+            Experiências
+          </h1>
         </div>
 
         <section className={styles.component}>
@@ -50,6 +63,7 @@ export default function ExperiencesSection({
                 key={`${experience.company}-${index}`}
                 experience={experience}
                 isLast={index === experiences.length - 1}
+                themeColors={themeColors}
               />
             ))}
           </section>

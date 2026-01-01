@@ -1,7 +1,8 @@
 import { ReactNode } from "react";
-import { PortfolioProfile } from "@/data/portfolios/types";
+import { PortfolioProfile, ThemeColors } from "@/data/portfolios/types";
 
 export interface SideBarProps {
   children: ReactNode;
-  portfolio: Pick<PortfolioProfile, "personal" | "socialLinks">;
+  portfolio: PortfolioProfile;
+  themeColors: ThemeColors | undefined;
 }

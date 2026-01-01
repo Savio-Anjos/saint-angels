@@ -6,7 +6,7 @@ import styles from "./styles.module.css";
 import CardMySkills from "../CardMySkills";
 import { MySkillsProps } from "./types";
 
-export default function MySkills({ skills }: MySkillsProps) {
+export default function MySkills({ skills, themeColors }: MySkillsProps) {
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -14,11 +14,20 @@ export default function MySkills({ skills }: MySkillsProps) {
     return () => clearTimeout(t);
   }, []);
 
+  const containerStyle = {
+    backgroundColor: themeColors?.color3 || "#0F1A27",
+  };
+
+  const titleStyle = {
+    color: themeColors?.color8 || "#F6F6F6",
+  };
+
   return (
-    <section className={styles.container}>
+    <section className={styles.container} style={containerStyle}>
       <div
         className={styles.containerTitle}
         style={{
+          ...titleStyle,
           opacity: animate ? 1 : 0,
           transform: animate ? "translateY(0)" : "translateY(60px)",
           transition: "opacity 0.8s ease, transform 0.8s ease",

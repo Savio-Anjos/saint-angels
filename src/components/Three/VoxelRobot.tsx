@@ -4,19 +4,23 @@ import { Float, MeshDistortMaterial } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
+import { VoxelRobotProps } from "./types";
 
-const COLORS = {
-  primary: "#2a6ba5",
-  secondary: "#3a7bb5",
-  accent: "#4a8bc5",
-  neon: "#00FFFF",
-  metal: "#5a9bd5",
-  dark: "#1a5b95",
-  light: "#6aabd5",
-  emissive: "#0088ff",
-} as const;
+const RobotHead: React.FC<VoxelRobotProps> = ({ themeColors }) => {
+  const COLORS = useMemo(
+    () => ({
+      primary: themeColors?.color10 || "#1E546E",
+      secondary: themeColors?.color4 || "#19A4B7",
+      accent: themeColors?.color12 || "#5AA5CF",
+      neon: themeColors?.color1 || "#27E7EC",
+      metal: themeColors?.color15 || "#3495C4",
+      dark: themeColors?.color13 || "#1B334D",
+      light: themeColors?.color12 || "#5AA5CF",
+      emissive: themeColors?.color4 || "#19A4B7",
+    }),
+    [themeColors]
+  );
 
-const RobotHead: React.FC = () => {
   return (
     <group position={[0, 0.85, 0]}>
       {/* Cabeça Principal */}
@@ -105,9 +109,24 @@ const RobotHead: React.FC = () => {
   );
 };
 
-const RobotBody: React.FC<{ pulseRef: React.RefObject<THREE.Mesh | null> }> = ({
-  pulseRef,
-}) => {
+const RobotBody: React.FC<{
+  pulseRef: React.RefObject<THREE.Mesh | null>;
+  themeColors?: any;
+}> = ({ pulseRef, themeColors }) => {
+  const COLORS = useMemo(
+    () => ({
+      primary: themeColors?.color10 || "#1E546E",
+      secondary: themeColors?.color4 || "#19A4B7",
+      accent: themeColors?.color12 || "#5AA5CF",
+      neon: themeColors?.color1 || "#27E7EC",
+      metal: themeColors?.color15 || "#3495C4",
+      dark: themeColors?.color13 || "#1B334D",
+      light: themeColors?.color12 || "#5AA5CF",
+      emissive: themeColors?.color4 || "#19A4B7",
+    }),
+    [themeColors]
+  );
+
   return (
     <group position={[0, -0.1, 0]}>
       {/* Torso Principal */}
@@ -199,36 +218,42 @@ const RobotBody: React.FC<{ pulseRef: React.RefObject<THREE.Mesh | null> }> = ({
   );
 };
 
-const ParticleField: React.FC = () => {
+const ParticleField: React.FC<VoxelRobotProps> = ({ themeColors }) => {
   const pointsRef = useRef<THREE.Points>(null);
   const count = 120;
 
-  const { positions, colors } = useMemo(() => {
+  const positions = useMemo(() => {
     const positionsArray = new Float32Array(count * 3);
-    const colorsArray = new Float32Array(count * 3);
 
     for (let i = 0; i < count; i++) {
       // Posições
       positionsArray[i * 3 + 0] = (Math.random() - 0.5) * 3.2;
       positionsArray[i * 3 + 1] = Math.random() * 2.0 - 0.8;
       positionsArray[i * 3 + 2] = -0.8 - Math.random() * 1.3;
+    }
 
-      const color = new THREE.Color();
-      const hue = 0.55 + Math.random() * 0.1;
-      const saturation = 0.7 + Math.random() * 0.3;
-      const lightness = 0.6 + Math.random() * 0.3;
-      color.setHSL(hue, saturation, lightness);
+    return positionsArray;
+  }, [count]);
+
+  const { colors } = useMemo(() => {
+    const colorsArray = new Float32Array(count * 3);
+
+    for (let i = 0; i < count; i++) {
+      const color = new THREE.Color(themeColors?.color1 || "#27E7EC"); // Baseado no neon do tema
+      const variation = 0.1;
+      color.offsetHSL(
+        variation * (Math.random() - 0.5),
+        variation * (Math.random() - 0.5),
+        variation * (Math.random() - 0.5)
+      );
 
       colorsArray[i * 3 + 0] = color.r;
       colorsArray[i * 3 + 1] = color.g;
       colorsArray[i * 3 + 2] = color.b;
     }
 
-    return {
-      positions: positionsArray,
-      colors: colorsArray,
-    };
-  }, [count]);
+    return { colors: colorsArray };
+  }, [count, themeColors]);
 
   useFrame(({ clock }) => {
     if (!pointsRef.current) return;
@@ -268,10 +293,24 @@ const ParticleField: React.FC = () => {
   );
 };
 
-export const VoxelRobot: React.FC = () => {
+export const VoxelRobot: React.FC<VoxelRobotProps> = ({ themeColors }) => {
   const groupRef = useRef<THREE.Group>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
   const rimRef = useRef<THREE.Mesh>(null);
+
+  const COLORS = useMemo(
+    () => ({
+      primary: themeColors?.color10 || "#1E546E",
+      secondary: themeColors?.color4 || "#19A4B7",
+      accent: themeColors?.color12 || "#5AA5CF",
+      neon: themeColors?.color1 || "#27E7EC",
+      metal: themeColors?.color15 || "#3495C4",
+      dark: themeColors?.color13 || "#1B334D",
+      light: themeColors?.color12 || "#5AA5CF",
+      emissive: themeColors?.color4 || "#19A4B7",
+    }),
+    [themeColors]
+  );
 
   useFrame((state) => {
     if (!groupRef.current) return;
@@ -309,7 +348,7 @@ export const VoxelRobot: React.FC = () => {
       <group ref={groupRef} scale={0.9} position={[0, -0.05, 0]}>
         {/* Campo de Partículas */}
         <group position={[0, 0.2, -0.7]}>
-          <ParticleField />
+          <ParticleField themeColors={themeColors} />
         </group>
 
         {/* Efeito de Borda */}
@@ -327,8 +366,8 @@ export const VoxelRobot: React.FC = () => {
 
         {/* Robô Principal */}
         <group>
-          <RobotHead />
-          <RobotBody pulseRef={pulseRef} />
+          <RobotHead themeColors={themeColors} />
+          <RobotBody pulseRef={pulseRef} themeColors={themeColors} />
 
           {/* Braços */}
           <mesh position={[-0.75, -0.15, 0]}>
