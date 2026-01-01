@@ -39,7 +39,7 @@ export function Training({ training, themeColors }: TrainingProps) {
   };
 
   const studyingStyle = {
-    color: themeColors?.color12 || "#5AA5CF",
+    color: themeColors?.color14 || "#3495C4",
   };
 
   const dateStyle = {

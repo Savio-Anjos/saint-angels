@@ -185,7 +185,7 @@ export const savioAnjosPortfolio: PortfolioProfile = {
   training: [
     {
       degree: "Engenharia de Software",
-      institution: "Universidade Anhanguera",
+      institution: "Universidade UNOPAR",
       status: "Cursando - 4º Semestre",
       period: "2023 - 2025",
       logo: "/portfolios/Training/logo-unopar.png",
