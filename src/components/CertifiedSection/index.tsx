@@ -14,7 +14,7 @@ export function CertifiedSection({
     <main
       className={styles.main}
       style={{
-        backgroundColor: themeColors?.color3 || "#0F1A27",
+        backgroundColor: themeColors?.color15 || "#040C16",
       }}
     >
       <div className={styles.inner}>

@@ -150,6 +150,24 @@ export const savioAnjosPortfolio: PortfolioProfile = {
       stackType: "Full-stack",
       technologies: ["Angular", "ReactJS", "TypeScript"],
     },
+    {
+      role: "Desenvolvedor Full-Stack Pleno",
+      company: "Saludii",
+      period: "mar de 2025 - jun de 2025 (4 meses)",
+      description:
+        "Atuação como Desenvolvedor Full-stack em projetos escaláveis utilizando o ecossistema RedwoodJS, com foco em performance, segurança e boa experiência do usuário.",
+      stackType: "Full-stack",
+      technologies: ["Typescript", "NodeJS", "ReactJS"],
+    },
+    {
+      role: "Desenvolvedor Full-Stack Pleno",
+      company: "GameGather",
+      period: "jun de 2025 - jan de 2026 (7 meses)",
+      description:
+        "Atuação como Desenvolvedor Full-stack, focando na criação de soluções inovadoras para a comunidade gamer, utilizando tecnologias modernas para garantir alta performance e escalabilidade.",
+      stackType: "Full-stack",
+      technologies: ["Typescript", "ReactJS", "Python"],
+    },
   ],
 
   projects: [
@@ -286,7 +304,6 @@ export const savioAnjosPortfolio: PortfolioProfile = {
     color14: "#3495C4",
     color15: "#040C16",
     color16: "#07111B",
-    color17: "#07111B",
   },
 };
 
@@ -311,26 +328,6 @@ export const savioAnjosPortfolio: PortfolioProfile = {
 // },
 
 // themeColors: {
-//   color1: "#FFD84D",
-//   color2: "#BFAF6A",
-//   color3: "#1A1605",
-//   color4: "#FFC933",
-//   color5: "#C9A227",
-//   color6: "#E0B84A",
-//   color7: "#EDE3C7",
-//   color8: "#FFFBEA",
-//   color9: "#B8AE8A",
-//   color10: "#4A3F12",
-//   color11: "#FFE27A",
-//   color12: "#2E2608",
-//   color13: "#120E02",
-//   color14: "#FFD84D",
-//   color15: "#0A0801",
-//   color16: "#1A1605",
-//   color17: "#1A1605",
-// },
-
-// themeColors: {
 //   color1: "#FF4D4F",
 //   color2: "#B87A7A",
 //   color3: "#1A0505",
@@ -348,4 +345,24 @@ export const savioAnjosPortfolio: PortfolioProfile = {
 //   color15: "#0A0202",
 //   color16: "#1A0505",
 //   color17: "#1A0505",
+// },
+
+// themeColors: {
+//   color1: "#FFD84D",
+//   color2: "#BFAF6A",
+//   color3: "#1A1605",
+//   color4: "#FFC933",
+//   color5: "#C9A227",
+//   color6: "#E0B84A",
+//   color7: "#EDE3C7",
+//   color8: "#FFFBEA",
+//   color9: "#B8AE8A",
+//   color10: "#4A3F12",
+//   color11: "#FFE27A",
+//   color12: "#2E2608",
+//   color13: "#120E02",
+//   color14: "#FFD84D",
+//   color15: "#0A0801",
+//   color16: "#1A1605",
+//   color17: "#1A1605",
 // },

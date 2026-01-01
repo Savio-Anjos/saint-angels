@@ -78,7 +78,7 @@ export default function Description({
   );
 
   const containerStyle = {
-    backgroundColor: themeColors?.color3 || "#0f1a27",
+    backgroundColor: themeColors?.color15 || "#040C16",
   };
 
   if (!init) {
@@ -173,7 +173,7 @@ export default function Description({
             style={{
               backgroundColor: downloadHover
                 ? themeColors?.color13 || "#1b334d"
-                : themeColors?.color3 || "#0f1a27",
+                : "transparent",
               color: themeColors?.color7 || "#cfd0d0",
               border: `1px solid ${themeColors?.color2 || "#7072a2"}`,
               transform: downloadHover ? "scale(1.1)" : "scale(1)",

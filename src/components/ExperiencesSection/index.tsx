@@ -20,7 +20,7 @@ export default function ExperiencesSection({
     <main
       className={styles.container}
       style={{
-        backgroundColor: themeColors?.color3 || "#0F1A27",
+        backgroundColor: themeColors?.color15 || "#040C16",
       }}
     >
       <div

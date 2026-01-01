@@ -45,9 +45,27 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
       { text: "Experiência centrada no usuário" },
     ],
     technologies: [
-      { name: "Figma", category: "core" },
-      { name: "UX Research", category: "core" },
-      { name: "Design System", category: "core" },
+      {
+        name: "Figma",
+        category: "core",
+        background: "#BC6FE330",
+        color: "#BC6FE3",
+        borderColor: "#BC6FE3",
+      },
+      {
+        name: "UX Research",
+        category: "core",
+        background: "#6F93E330",
+        color: "#6F93E3",
+        borderColor: "#6F93E3",
+      },
+      {
+        name: "Design System",
+        category: "core",
+        background: "#BCB2DF30",
+        color: "#BCB2DF",
+        borderColor: "#BCB2DF",
+      },
     ],
   },
 
@@ -140,10 +158,9 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
     color10: "#362062",
     color11: "#885CDF",
     color12: "#361E66",
-    color13: "#200F42",
+    color13: "#130332",
     color14: "#7844DF",
     color15: "#080416",
     color16: "#0B011C",
-    color17: "#0b011c",
   },
 };

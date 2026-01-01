@@ -14,7 +14,7 @@ export function Training({ training, themeColors }: TrainingProps) {
   }, []);
 
   const containerStyle = {
-    backgroundColor: themeColors?.color3 || "#0F1A27",
+    backgroundColor: themeColors?.color15 || "#040C16",
   };
 
   const titleStyle = {

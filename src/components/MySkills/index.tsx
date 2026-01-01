@@ -15,7 +15,7 @@ export default function MySkills({ skills, themeColors }: MySkillsProps) {
   }, []);
 
   const containerStyle = {
-    backgroundColor: themeColors?.color3 || "#0F1A27",
+    backgroundColor: themeColors?.color15 || "#040C16",
   };
 
   const titleStyle = {

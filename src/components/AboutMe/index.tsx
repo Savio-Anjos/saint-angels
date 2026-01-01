@@ -42,8 +42,7 @@ export default function AboutMe({
   }, []);
 
   const componentStyle = {
-    backgroundColor: themeColors?.color16 || "#040c16",
-    //  backgroundColor: themeColors?.color3 || "#0f1a27",
+    backgroundColor: themeColors?.color15 || "#040C16",
   };
 
   const skillsStyle = {

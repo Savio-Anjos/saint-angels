@@ -15,7 +15,7 @@ export default function FooterPortfolio({
   const currentYear = new Date().getFullYear();
 
   const containerStyle = {
-    backgroundColor: themeColors?.color3 || "#0F1A27",
+    backgroundColor: themeColors?.color15 || "#040C16",
     borderTop: `1px solid ${themeColors?.color2 || "#7072A2"}`,
   };
 

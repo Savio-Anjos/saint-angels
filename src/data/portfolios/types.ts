@@ -99,7 +99,6 @@ export interface ThemeColors {
   color14: string;
   color15: string;
   color16: string;
-  color17: string;
 }
 
 export interface PortfolioProfile {

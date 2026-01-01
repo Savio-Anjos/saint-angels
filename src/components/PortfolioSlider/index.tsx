@@ -38,7 +38,7 @@ export function PortfolioSlider({
   const activeProject = projects[textIndex];
 
   const containerStyle = {
-    backgroundColor: themeColors?.color3 || "#0F1A27",
+    backgroundColor: themeColors?.color15 || "#040C16",
     opacity: 0.9,
   };
 

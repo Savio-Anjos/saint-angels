@@ -54,7 +54,7 @@ export function CertifiedSliders({
               <section
                 className={styles.containerCard}
                 style={{
-                  backgroundColor: themeColors?.color14 || "#00142C59",
+                  backgroundColor: themeColors?.color3 || "#0F1A27",
                   opacity: 0.75,
                 }}
               >
