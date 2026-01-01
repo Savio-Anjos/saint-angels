@@ -8,7 +8,7 @@ import { ExperiencesSectionProps } from "./types";
 export default function ExperiencesSection({
   experiences,
   themeColors,
-}: ExperiencesSectionProps & { themeColors?: any }) {
+}: ExperiencesSectionProps) {
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
