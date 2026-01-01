@@ -1,4 +1,4 @@
-import { ContactInfo } from "@/data/portfolios/types";
+import { ContactInfo, ThemeColors } from "@/data/portfolios/types";
 
 export interface ContactProps {
   contact: ContactInfo;
@@ -6,4 +6,5 @@ export interface ContactProps {
     type: "github" | "linkedin" | "instagram";
     url: string;
   }[];
+  themeColors?: ThemeColors;
 }

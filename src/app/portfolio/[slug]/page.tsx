@@ -80,6 +80,7 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
           <ContactPortfolio
             contact={portfolio.contact}
             socialLinks={portfolio.socialLinks}
+            themeColors={portfolio.themeColors}
           />
         </section>
 
