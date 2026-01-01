@@ -7,13 +7,16 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "react-feather";
-
 import { PortfolioSliderProps } from "./types";
 
-export function PortfolioSlider({ projects }: PortfolioSliderProps) {
+export function PortfolioSlider({
+  projects,
+  themeColors,
+}: PortfolioSliderProps) {
   const swiperRef = useRef<any>(null);
   const [textIndex, setTextIndex] = useState(0);
   const [animate, setAnimate] = useState(false);
+  const [buttonHover, setButtonHover] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => setAnimate(true), 100);
@@ -34,10 +37,91 @@ export function PortfolioSlider({ projects }: PortfolioSliderProps) {
 
   const activeProject = projects[textIndex];
 
+  const containerStyle = {
+    backgroundColor: themeColors?.color3 || "#0F1A27",
+    opacity: 0.9,
+  };
+
+  const titleStyle = {
+    color: themeColors?.color8 || "#F6F6F6",
+  };
+
+  const sideBannerStyle = {
+    backgroundColor: `rgba(${parseInt(
+      (themeColors?.color3 || "#0F1A27").slice(1, 3),
+      16
+    )}, ${parseInt(
+      (themeColors?.color3 || "#0F1A27").slice(3, 5),
+      16
+    )}, ${parseInt((themeColors?.color3 || "#0F1A27").slice(5, 7), 16)}, 0.97)`,
+    color: themeColors?.color8 || "#F6F6F6",
+  };
+
+  const dynamicTitleStyle = {
+    color: themeColors?.color1 || "#27E7EC",
+  };
+
+  const bannerTextStyle = {
+    color: themeColors?.color8 || "#F6F6F6",
+  };
+
+  const buttonStyle = {
+    backgroundColor: themeColors?.color1 || "#27E7EC",
+    color: themeColors?.color3 || "#0F1A27",
+  };
+
+  const buttonHoverStyle = {
+    transform: buttonHover ? "translateY(-4px)" : "translateY(0)",
+    boxShadow: buttonHover
+      ? `0 10px 25px rgba(${parseInt(
+          (themeColors?.color1 || "#27E7EC").slice(1, 3),
+          16
+        )}, ${parseInt(
+          (themeColors?.color1 || "#27E7EC").slice(3, 5),
+          16
+        )}, ${parseInt(
+          (themeColors?.color1 || "#27E7EC").slice(5, 7),
+          16
+        )}, 0.4)`
+      : "none",
+  };
+
+  const cardFooterStyle = {
+    background: `linear-gradient(to right, rgba(${parseInt(
+      (themeColors?.color3 || "#0F1A27").slice(1, 3),
+      16
+    )}, ${parseInt(
+      (themeColors?.color3 || "#0F1A27").slice(3, 5),
+      16
+    )}, ${parseInt(
+      (themeColors?.color3 || "#0F1A27").slice(5, 7),
+      16
+    )}, 0.98), rgba(${parseInt(
+      (themeColors?.color13 || "#1B334D").slice(1, 3),
+      16
+    )}, ${parseInt(
+      (themeColors?.color13 || "#1B334D").slice(3, 5),
+      16
+    )}, ${parseInt(
+      (themeColors?.color13 || "#1B334D").slice(5, 7),
+      16
+    )}, 0.98))`,
+    color: themeColors?.color8 || "#F6F6F6",
+  };
+
+  const cardFooterDotStyle = {
+    backgroundColor: themeColors?.color1 || "#27E7EC",
+    width: "8px",
+    height: "8px",
+    borderRadius: "50%",
+  };
+
   return (
-    <main className={styles.container}>
+    <main className={styles.container} style={containerStyle}>
       <div className={styles.containerTitle}>
-        <h1 className={styles.title}>Projetos realizados</h1>
+        <h1 className={styles.title} style={titleStyle}>
+          Projetos realizados
+        </h1>
       </div>
 
       <div
@@ -51,7 +135,11 @@ export function PortfolioSlider({ projects }: PortfolioSliderProps) {
         <div className={styles.content}>
           <div className={styles.sliderContainer}>
             <button className={styles.arrowBtn} onClick={handlePrev}>
-              <ChevronLeft size={48} strokeWidth={1.5} />
+              <ChevronLeft
+                size={48}
+                strokeWidth={1.5}
+                style={{ color: themeColors?.color8 || "#F6F6F6" }}
+              />
             </button>
 
             <div className={styles.cardWrapper}>
@@ -83,11 +171,13 @@ export function PortfolioSlider({ projects }: PortfolioSliderProps) {
               </Swiper>
 
               <div className={styles.overlay}>
-                <div className={styles.sideBanner}>
-                  <h2 className={styles.dynamicTitle}>{activeProject.title}</h2>
+                <div className={styles.sideBanner} style={sideBannerStyle}>
+                  <h2 className={styles.dynamicTitle} style={dynamicTitleStyle}>
+                    {activeProject.title}
+                  </h2>
 
                   <div className={styles.containerBannerText}>
-                    <p className={styles.bannerText}>
+                    <p className={styles.bannerText} style={bannerTextStyle}>
                       {activeProject.description}
                     </p>
                   </div>
@@ -99,6 +189,13 @@ export function PortfolioSlider({ projects }: PortfolioSliderProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.button}
+                        style={{
+                          ...buttonStyle,
+                          ...buttonHoverStyle,
+                          transition: "all 0.3s",
+                        }}
+                        onMouseEnter={() => setButtonHover(true)}
+                        onMouseLeave={() => setButtonHover(false)}
                       >
                         Ver mais do projeto
                       </a>
@@ -106,13 +203,16 @@ export function PortfolioSlider({ projects }: PortfolioSliderProps) {
                   )}
                 </div>
 
-                <footer className={styles.cardFooter}>
+                <footer className={styles.cardFooter} style={cardFooterStyle}>
                   <div className={styles.cardFooterText}>
                     {activeProject.technologies.map((tech, index) => (
-                      <span key={tech}>
+                      <span
+                        key={tech}
+                        style={{ color: themeColors?.color8 || "#F6F6F6" }}
+                      >
                         {tech}
                         {index < activeProject.technologies.length - 1 && (
-                          <span className={styles.cardFooterDot} />
+                          <span style={cardFooterDotStyle} />
                         )}
                       </span>
                     ))}
@@ -125,7 +225,11 @@ export function PortfolioSlider({ projects }: PortfolioSliderProps) {
               className={`${styles.arrowBtn} ${styles.arrowBtnRight}`}
               onClick={handleNext}
             >
-              <ChevronRight size={48} strokeWidth={1.5} />
+              <ChevronRight
+                size={48}
+                strokeWidth={1.5}
+                style={{ color: themeColors?.color8 || "#F6F6F6" }}
+              />
             </button>
           </div>
         </div>
