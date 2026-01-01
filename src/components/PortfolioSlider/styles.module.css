@@ -178,9 +178,14 @@
   align-items: center;
 
   font-weight: 600;
+  gap: 1rem;
 }
 
-.cardFooterDot {
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 8px;
   height: 8px;
   background-color: #27e7ec;
@@ -335,6 +340,12 @@
     white-space: nowrap;
     padding: 0;
   }
+
+  .circle {
+    width: 3px;
+    height: 3px;
+    margin: 0 0.2rem 0 0.2rem;
+  }
 }
 
 @media (min-width: 405px) and (max-width: 460px) {
@@ -429,6 +440,13 @@
     white-space: nowrap;
     padding: 0;
   }
+
+  .circle {
+    width: 5px;
+    height: 5px;
+
+    margin: 0 -0.4rem 0 0rem;
+  }
 }
 
 @media (min-width: 460px) and (max-width: 650px) {
@@ -495,6 +513,13 @@
     align-items: center;
     font-size: var(--font-size-mdd);
     white-space: nowrap;
+  }
+
+  .circle {
+    width: 6px;
+    height: 6px;
+
+    margin: 0 -0.3rem 0 0rem;
   }
 }
 
@@ -570,7 +595,6 @@
 
 @media (min-width: 1400px) and (max-width: 1770px) {
   .cardFooterText {
-    gap: 0.2rem;
     font-size: var(--font-size-xxs);
   }
 }
