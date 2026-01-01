@@ -143,20 +143,7 @@ export default function Description({
         <div className={styles.containerButtons}>
           <button
             className={styles.buttonProjects}
-
             onClick={handleScrollToProjects}
-          >
-            Ver Projetos
-          </button>
-
-          <a
-            href="/curriculo-eduardo-caua.pdf"
-            download
-            className={styles.buttonDownload}
-          >
-            Baixar CV
-          </a>
-
             onMouseEnter={() => setProjectsHover(true)}
             onMouseLeave={() => setProjectsHover(false)}
             style={{
@@ -176,7 +163,10 @@ export default function Description({
           >
             Ver Projetos
           </button>
-          <button
+
+          <a
+            href="/curriculo-eduardo-caua.pdf"
+            download
             className={styles.buttonDownload}
             onMouseEnter={() => setDownloadHover(true)}
             onMouseLeave={() => setDownloadHover(false)}
@@ -191,8 +181,7 @@ export default function Description({
             }}
           >
             Baixar CV
-          </button>
-
+          </a>
         </div>
       </section>
     </main>

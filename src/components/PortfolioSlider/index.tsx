@@ -117,9 +117,7 @@ export function PortfolioSlider({
   };
 
   return (
-
     <main id="projects" className={styles.container} style={containerStyle}>
-
       <div className={styles.containerTitle}>
         <h1 className={styles.title} style={titleStyle}>
           Projetos realizados
@@ -208,21 +206,19 @@ export function PortfolioSlider({
                 <footer className={styles.cardFooter} style={cardFooterStyle}>
                   <div className={styles.cardFooterText}>
                     {activeProject.technologies.map((tech, index) => (
-
                       <div key={tech} className={styles.techItem}>
                         <span className={styles.circle} />
-                 
 
+                        <span
+                          key={tech}
+                          style={{ color: themeColors?.color8 || "#F6F6F6" }}
+                        >
+                          {tech}
 
-                      <span
-                        key={tech}
-                        style={{ color: themeColors?.color8 || "#F6F6F6" }}
-                      >
-                        {tech}
-
-                        {index < activeProject.technologies.length - 1 && (
-                          <span style={cardFooterDotStyle} />
-                        )}
+                          {index < activeProject.technologies.length - 1 && (
+                            <span style={cardFooterDotStyle} />
+                          )}
+                        </span>
                       </div>
                     ))}
                   </div>
