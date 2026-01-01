@@ -87,6 +87,7 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
         <FooterPortfolio
           name={portfolio.personal.name}
           socialLinks={portfolio.socialLinks}
+          themeColors={portfolio.themeColors}
         />
       </SideBar>
     </main>

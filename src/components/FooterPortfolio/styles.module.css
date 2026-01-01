@@ -18,6 +18,7 @@
 }
 
 /* ================= ICONES ================= */
+
 .containerIcon {
   grid-area: icon;
   display: flex;
