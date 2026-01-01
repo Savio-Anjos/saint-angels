@@ -50,6 +50,7 @@ export default function MySkills({ skills, themeColors }: MySkillsProps) {
               key={skill.name}
               image={skill.icon}
               alt={skill.name}
+              themeColors={themeColors}
             />
           ))}
         </div>
