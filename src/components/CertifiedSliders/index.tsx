@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowLeftCircle, ArrowRightCircle, ExternalLink } from "react-feather";
 import styles from "./styles.module.css";
 import { CertifiedSlidersProps } from "./types";
 
-export function CertifiedSliders({ certificates }: CertifiedSlidersProps) {
+export function CertifiedSliders({
+  certificates,
+  themeColors,
+}: CertifiedSlidersProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(2);
+  const [buttonHover, setButtonHover] = useState(false);
 
   useEffect(() => {
     const update = () => {
@@ -30,7 +34,12 @@ export function CertifiedSliders({ certificates }: CertifiedSlidersProps) {
   return (
     <div className={styles.sliderContainer}>
       <button className={styles.leftBtn} onClick={prev}>
-        <ArrowLeftCircle strokeWidth={0.5} />
+        <ArrowLeftCircle
+          strokeWidth={0.5}
+          style={{
+            color: themeColors?.color2 || "#7072A2",
+          }}
+        />
       </button>
 
       <div className={styles.sliderWrapper}>
@@ -42,7 +51,13 @@ export function CertifiedSliders({ certificates }: CertifiedSlidersProps) {
         >
           {certificates.map((cert) => (
             <div className={styles.slide} key={cert.id}>
-              <section className={styles.containerCard}>
+              <section
+                className={styles.containerCard}
+                style={{
+                  backgroundColor: themeColors?.color14 || "#00142C59",
+                  opacity: 0.75,
+                }}
+              >
                 <div className={styles.containerImage}>
                   <Image
                     src={cert.image}
@@ -52,13 +67,33 @@ export function CertifiedSliders({ certificates }: CertifiedSlidersProps) {
                   />
                 </div>
 
-                <div className={styles.containerPlatformName}>
+                <div
+                  className={styles.containerPlatformName}
+                  style={{
+                    color: themeColors?.color1 || "#27E7EC",
+                    border: `1px solid ${themeColors?.color2 || "#7072A2"}`,
+                  }}
+                >
                   {cert.platform}
                 </div>
 
-                <h1 className={styles.subTitle}>{cert.title}</h1>
+                <h1
+                  className={styles.subTitle}
+                  style={{
+                    color: themeColors?.color8 || "#F6F6F6",
+                  }}
+                >
+                  {cert.title}
+                </h1>
 
-                <p className={styles.timer}>{cert.workload}</p>
+                <p
+                  className={styles.timer}
+                  style={{
+                    color: themeColors?.color2 || "#7072A2",
+                  }}
+                >
+                  {cert.workload}
+                </p>
 
                 {cert.credentialUrl && (
                   <a
@@ -66,6 +101,11 @@ export function CertifiedSliders({ certificates }: CertifiedSlidersProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.button}
+                    style={{
+                      backgroundColor: themeColors?.color10 || "#1E546E",
+                    }}
+                    onMouseEnter={() => setButtonHover(true)}
+                    onMouseLeave={() => setButtonHover(false)}
                   >
                     Ver Credencial <ExternalLink size={18} />
                   </a>
@@ -77,7 +117,12 @@ export function CertifiedSliders({ certificates }: CertifiedSlidersProps) {
       </div>
 
       <button className={styles.rightBtn} onClick={next}>
-        <ArrowRightCircle strokeWidth={0.5} />
+        <ArrowRightCircle
+          strokeWidth={0.5}
+          style={{
+            color: themeColors?.color2 || "#7072A2",
+          }}
+        />
       </button>
     </div>
   );

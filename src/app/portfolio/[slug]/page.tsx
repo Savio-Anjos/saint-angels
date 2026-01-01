@@ -70,7 +70,10 @@ export default function PortfolioPage({ params }: PortfolioPageProps) {
         )}
 
         <section id="certified">
-          <CertifiedSection certificates={portfolio.certificates} />
+          <CertifiedSection
+            certificates={portfolio.certificates}
+            themeColors={portfolio.themeColors}
+          />
         </section>
 
         <section id="contact">
