@@ -93,7 +93,7 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
     {
       role: "UI/UX Designer",
       company: "Freelance",
-      period: "jan de 2022 - atual",
+      startDate: "2022-01",
       description:
         "Atuação em projetos digitais focados em experiência do usuário, interfaces modernas e acessibilidade.",
       stackType: "Design",
@@ -102,7 +102,8 @@ export const monicaAnjosPortfolio: PortfolioProfile = {
     {
       role: "UI/UX Designer",
       company: "SaintAngels",
-      period: "mar de 2021 - dez de 2021 (10 meses)",
+      startDate: "2021-03",
+      endDate: "2021-12",
       description:
         "Criação de interfaces, protótipos interativos e colaboração com times de desenvolvimento.",
       stackType: "Design",

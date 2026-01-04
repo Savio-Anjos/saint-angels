@@ -126,16 +126,18 @@ export const savioAnjosPortfolio: PortfolioProfile = {
     {
       role: "Desenvolvedor Full-Stack",
       company: "Freelance",
-      period: "jan de 2023 - ago de 2023 (8 meses)",
+      startDate: "2023-01",
+      endDate: "2023-08",
       description:
-        "Durante este período, atuei no desenvolvimento de projetos profissionais, colaborando tanto individualmente quanto em equipe.",
+        "Durante este período, atuei no desenvolvimento de projetos profissionais.",
       stackType: "Full-stack",
       technologies: ["ReactJS", "NodeJS", "TypeScript"],
     },
     {
       role: "Desenvolvedor Front-End",
       company: "H1 Software House",
-      period: "ago de 2023 - dez de 2023 (5 meses)",
+      startDate: "2023-08",
+      endDate: "2023-12",
       description:
         "Construção de soluções focadas em performance, qualidade e experiência do usuário.",
       stackType: "Front-End",
@@ -144,7 +146,8 @@ export const savioAnjosPortfolio: PortfolioProfile = {
     {
       role: "Desenvolvedor Full-Stack",
       company: "Elasticmind",
-      period: "abr de 2024 - mar de 2025 (1 ano)",
+      startDate: "2024-04",
+      endDate: "2025-03",
       description:
         "Atuação em soluções escaláveis, unindo arquitetura sólida, performance e alto padrão de código.",
       stackType: "Full-stack",
@@ -153,18 +156,19 @@ export const savioAnjosPortfolio: PortfolioProfile = {
     {
       role: "Desenvolvedor Full-Stack Pleno",
       company: "Saludii",
-      period: "mar de 2025 - jun de 2025 (4 meses)",
+      startDate: "2025-03",
+      endDate: "2025-06",
       description:
-        "Atuação como Desenvolvedor Full-stack em projetos escaláveis utilizando o ecossistema RedwoodJS, com foco em performance, segurança e boa experiência do usuário.",
+        "Atuação como Desenvolvedor Full-stack em projetos escaláveis utilizando RedwoodJS.",
       stackType: "Full-stack",
       technologies: ["Typescript", "NodeJS", "ReactJS"],
     },
     {
       role: "Desenvolvedor Full-Stack Pleno",
       company: "GameGather",
-      period: "jun de 2025 - jan de 2026 (7 meses)",
+      startDate: "2025-07",
       description:
-        "Atuação como Desenvolvedor Full-stack, focando na criação de soluções inovadoras para a comunidade gamer, utilizando tecnologias modernas para garantir alta performance e escalabilidade.",
+        "Atuação como Desenvolvedor Full-stack, focando na criação de soluções inovadoras.",
       stackType: "Full-stack",
       technologies: ["Typescript", "ReactJS", "Python"],
     },

@@ -1,10 +1,11 @@
 import { ThemeColors } from "@/data/portfolios/types";
 
-export type ExperienceProps = {
+export interface ExperienceProps {
   title: string;
   company: string;
-  date: string;
+  startDate: string;
+  endDate?: string;
   description: string;
   isLast?: boolean;
   themeColors?: ThemeColors;
-};
+}

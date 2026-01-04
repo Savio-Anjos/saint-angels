@@ -40,7 +40,10 @@ export interface Skill {
 export interface Experience {
   role: string;
   company: string;
-  period: string;
+
+  startDate: string; // formato: "YYYY-MM"
+  endDate?: string; // se não existir = atual
+
   description: string;
   stackType: "Front-End" | "Full-stack" | "Back-End" | "Design";
   technologies: string[];

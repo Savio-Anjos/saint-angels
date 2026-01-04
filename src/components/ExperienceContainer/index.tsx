@@ -1,8 +1,8 @@
 "use client";
 
 import styles from "./styles.module.css";
-import { Experience } from "@/data/portfolios/types";
-import { Experience as ExperienceItem } from "../Experience";
+import { Experience as ExperienceType } from "@/data/portfolios/types";
+import { Experience } from "../Experience";
 import { CardTechnologies } from "../CardTechnologies";
 import { ExperienceContainerProps } from "./types";
 
@@ -14,10 +14,11 @@ export function ExperienceContainer({
   return (
     <main className={styles.container}>
       <div className={styles.item}>
-        <ExperienceItem
+        <Experience
           title={experience.role}
           company={experience.company}
-          date={experience.period}
+          startDate={experience.startDate}
+          endDate={experience.endDate}
           description={experience.description}
           isLast={isLast}
           themeColors={themeColors}

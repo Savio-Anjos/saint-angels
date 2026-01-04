@@ -1,14 +1,65 @@
 import styles from "./styles.module.css";
 import { ExperienceProps } from "./types";
 
+function calculateDuration(startDate: string, endDate?: string): string {
+  const start = new Date(`${startDate}-01`);
+  const end = endDate ? new Date(`${endDate}-01`) : new Date();
+
+  let totalMonths =
+    (end.getFullYear() - start.getFullYear()) * 12 +
+    (end.getMonth() - start.getMonth()) +
+    1;
+
+  if (totalMonths <= 0) totalMonths = 1;
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  if (years === 0) {
+    return `${months} ${months === 1 ? "mês" : "meses"}`;
+  }
+
+  if (months === 0) {
+    return `${years} ${years === 1 ? "ano" : "anos"}`;
+  }
+
+  return `${years} ${years === 1 ? "ano" : "anos"} e ${months} ${
+    months === 1 ? "mês" : "meses"
+  }`;
+}
+
+function formatPeriod(startDate: string, endDate?: string) {
+  const duration = calculateDuration(startDate, endDate);
+
+  const startFormatted = new Date(`${startDate}-01`).toLocaleDateString(
+    "pt-BR",
+    {
+      month: "short",
+      year: "numeric",
+    }
+  );
+
+  const endFormatted = endDate
+    ? new Date(`${endDate}-01`).toLocaleDateString("pt-BR", {
+        month: "short",
+        year: "numeric",
+      })
+    : "atual";
+
+  return `${startFormatted} - ${endFormatted} (${duration})`;
+}
+
 export function Experience({
   title,
   company,
-  date,
+  startDate,
+  endDate,
   description,
   isLast,
   themeColors,
 }: ExperienceProps) {
+  const period = formatPeriod(startDate, endDate);
+
   return (
     <main className={styles.containerList}>
       <div
@@ -29,6 +80,7 @@ export function Experience({
               backgroundColor: themeColors?.color1 || "#27E7EC",
             }}
           />
+
           <h2
             className={styles.subTitle}
             style={{
@@ -57,7 +109,7 @@ export function Experience({
               color: themeColors?.color7 || "#CFD0D0",
             }}
           >
-            {date}
+            {period}
           </p>
         </div>
 
