@@ -39,6 +39,7 @@ const stacksData = [
 
 export default function WorkWithUs() {
   const showForm = useScreenWidth(1200);
+  const showStacksTitle = useScreenWidth(1500); // ← aqui definimos que o título só aparece acima de 1500px
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -49,7 +50,6 @@ export default function WorkWithUs() {
   const [summary, setSummary] = useState("");
 
   const [hasSelectedRole, setHasSelectedRole] = useState(false);
-
   const [generalError, setGeneralError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -148,7 +148,9 @@ export default function WorkWithUs() {
           <section className={styles.content}>
             <section className={styles.cardOption}>
               <div className={styles.containerTitleOpition}>
-                <h1 className={styles.titleOpition}>Nossas Stacks</h1>
+                {showStacksTitle && (
+                  <h1 className={styles.titleOpition}>Nossas Stacks</h1>
+                )}
               </div>
 
               <OptionStack stacks={stacksData} />
@@ -209,11 +211,22 @@ export default function WorkWithUs() {
                     <option value="" disabled={hasSelectedRole}>
                       Cargo desejado
                     </option>
-                    <option value="ui/ux-design">UI/UX Design</option>
-                    <option value="desenvolvedor-front-end">
+                    <option
+                      className={styles.responsibility}
+                      value="ui/ux-design"
+                    >
+                      UI/UX Design
+                    </option>
+                    <option
+                      className={styles.responsibility}
+                      value="desenvolvedor-front-end"
+                    >
                       Desenvolvedor Front-End
                     </option>
-                    <option value="desenvolvedor-back-end">
+                    <option
+                      className={styles.responsibility}
+                      value="desenvolvedor-back-end"
+                    >
                       Desenvolvedor Back-End
                     </option>
                   </select>
@@ -287,13 +300,15 @@ export default function WorkWithUs() {
                   />
                 </div>
 
-                <button
-                  className={styles.button}
-                  onClick={handleSubmit}
-                  disabled={!isFormComplete}
-                >
-                  Enviar
-                </button>
+                <div className={styles.containerButton}>
+                  <button
+                    className={styles.button}
+                    onClick={handleSubmit}
+                    disabled={!isFormComplete}
+                  >
+                    Enviar
+                  </button>
+                </div>
               </section>
             )}
           </section>
