@@ -300,26 +300,56 @@ input::placeholder {
     text-align: center;
   }
 
+  .containerLogo {
+    height: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    margin-left: 2rem;
+
+    transition: 1s;
+  }
+
+  .containerLogo:hover {
+    scale: 1.1;
+  }
+
+  .logo {
+    width: 5rem;
+    height: 5rem;
+  }
+
   .content {
     display: flex;
     flex-direction: column;
+
+    margin-top: 2rem;
   }
 
-  .cardList,
+  .cardList {
+    width: 17rem;
+
+    height: 48rem;
+  }
+
   .cardOption {
     width: 17rem;
 
-    height: 40rem;
-  }
-
-  .cardOption {
     order: 2;
 
-    height: 25rem;
+    height: 100%;
+    max-height: 25rem;
+
+    border-radius: 5px;
   }
 
   .cardList {
     order: 1;
+
+    border-top-right-radius: 0px;
+    border-top-left-radius: 0;
   }
 
   .titleOpition {
@@ -342,14 +372,16 @@ input::placeholder {
     font-size: var(--font-size-sm);
   }
 
-  .design,
-  .front,
-  .back {
-    color: white;
-    font-family: var(--font-roboto);
-    font-weight: 400;
+  .containerTitleOpition {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 1rem 0 1rem 0;
+  }
+
+  .titleOpition {
     font-size: var(--font-size-sm);
-    margin-left: 1rem;
   }
 
   .containerList {
@@ -417,6 +449,22 @@ input::placeholder {
     display: flex;
     align-items: center;
   }
+
+  .fieldError {
+    display: block;
+    width: 90%;
+    margin: -0.8rem 0 -0.6rem 0.2rem;
+
+    text-align: left;
+  }
+
+  .errorBox {
+    width: 80%;
+    margin: 1.5rem auto 1rem auto;
+    padding: 0.8rem 1.2rem;
+
+    text-align: center;
+  }
 }
 
 @media (min-width: 700px) and (max-width: 1000px) {
@@ -429,6 +477,27 @@ input::placeholder {
   .content {
     display: flex;
     flex-direction: column;
+
+    margin-top: 1rem;
+  }
+
+  .containerLogo {
+    height: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    margin-left: 2rem;
+    transition: 1s;
+  }
+
+  .containerLogo:hover {
+    scale: 1.1;
+  }
+  .logo {
+    width: 7rem;
+    height: 7rem;
   }
 
   .cardList,
@@ -446,6 +515,18 @@ input::placeholder {
 
   .cardList {
     order: 1;
+  }
+
+  .containerTitleOpition {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 1rem 0 1rem 0;
+  }
+
+  .titleOpition {
+    font-size: var(--font-size-md);
   }
 
   .containerTitleList {
@@ -548,6 +629,23 @@ input::placeholder {
   .content {
     display: flex;
     flex-direction: column;
+
+    margin-top: 1rem;
+  }
+
+  .containerLogo {
+    height: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    margin-left: 2rem;
+  }
+
+  .logo {
+    width: 8rem;
+    height: 8rem;
   }
 
   .cardList,
@@ -565,6 +663,18 @@ input::placeholder {
 
   .cardList {
     order: 1;
+  }
+
+  .containerTitleOpition {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 1rem 0 1rem 0;
+  }
+
+  .titleOpition {
+    font-size: var(--font-size-md);
   }
 
   .containerTitleList {
@@ -657,8 +767,8 @@ input::placeholder {
   }
 }
 
-@media screen and (max-width: 1500px) {
-  .titleOpition {
+@media (min-width: 1051px) {
+  .containerLogo {
     display: none;
   }
 }

@@ -5,6 +5,9 @@ import { OptionStack } from "@/components/OptionStack";
 import styles from "./page.module.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import Image from "next/image";
+import Link from "next/link";
+import logoSaintAngels from "@/../public/logo-saintangels.svg";
 import { useScreenWidth } from "@/Hook/hook";
 
 const stacksData = [
@@ -39,7 +42,7 @@ const stacksData = [
 
 export default function WorkWithUs() {
   const showForm = useScreenWidth(1200);
-  const showStacksTitle = useScreenWidth(1500); // ← aqui definimos que o título só aparece acima de 1500px
+  const showStacksTitle = useScreenWidth(1500);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -65,56 +68,60 @@ export default function WorkWithUs() {
   const validateField = (field: string, value: any) => {
     setErrors((prev) => {
       const updated = { ...prev };
+
       switch (field) {
         case "name":
           value
             ? delete updated.name
             : (updated.name = "O nome é obrigatório.");
           break;
+
         case "email":
-          if (!value) {
-            updated.email = "O email é obrigatório.";
-          } else if (!/\S+@\S+\.\S+/.test(value)) {
+          if (!value) updated.email = "O email é obrigatório.";
+          else if (!/\S+@\S+\.\S+/.test(value))
             updated.email = "Digite um email válido.";
-          } else {
-            delete updated.email;
-          }
+          else delete updated.email;
           break;
+
         case "role":
           value
             ? delete updated.role
             : (updated.role = "Informe o cargo desejado.");
           break;
+
         case "linkedin":
           value
             ? delete updated.linkedin
             : (updated.linkedin = "Informe seu LinkedIn.");
           break;
+
         case "portfolio":
           value
             ? delete updated.portfolio
             : (updated.portfolio = "Informe o link do portfólio ou GitHub.");
           break;
+
         case "resume":
           value
             ? delete updated.resume
             : (updated.resume = "Envie seu currículo.");
           break;
+
         case "summary":
           value
             ? delete updated.summary
             : (updated.summary = "Escreva um resumo das qualificações.");
           break;
       }
+
       return updated;
     });
+
     if (generalError) setGeneralError("");
   };
 
   const handleRoleChange = (value: string) => {
-    if (value !== "") {
-      setHasSelectedRole(true);
-    }
+    if (value !== "") setHasSelectedRole(true);
     setRole(value);
     validateField("role", value);
   };
@@ -124,8 +131,6 @@ export default function WorkWithUs() {
       setGeneralError("Preencha todos os campos do formulário.");
       return;
     }
-
-    console.log({ name, email, role, linkedin, portfolio, resume, summary });
 
     setName("");
     setEmail("");
@@ -143,6 +148,15 @@ export default function WorkWithUs() {
     <>
       <main className={styles.containerHeader}>
         <Header />
+
+        <Link href="/" className={styles.containerLogo}>
+          <Image
+            className={styles.logo}
+            src={logoSaintAngels}
+            alt="logo-saint-angels"
+            priority
+          />
+        </Link>
 
         <main className={styles.container} id="workwithus">
           <section className={styles.content}>
@@ -211,22 +225,11 @@ export default function WorkWithUs() {
                     <option value="" disabled={hasSelectedRole}>
                       Cargo desejado
                     </option>
-                    <option
-                      className={styles.responsibility}
-                      value="ui/ux-design"
-                    >
-                      UI/UX Design
-                    </option>
-                    <option
-                      className={styles.responsibility}
-                      value="desenvolvedor-front-end"
-                    >
+                    <option value="ui/ux-design">UI/UX Design</option>
+                    <option value="desenvolvedor-front-end">
                       Desenvolvedor Front-End
                     </option>
-                    <option
-                      className={styles.responsibility}
-                      value="desenvolvedor-back-end"
-                    >
+                    <option value="desenvolvedor-back-end">
                       Desenvolvedor Back-End
                     </option>
                   </select>
