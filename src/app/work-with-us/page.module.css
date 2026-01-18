@@ -2,11 +2,13 @@
   display: flex;
   justify-content: center;
   text-align: center;
+  padding: 1rem;
 }
 
 .content {
   display: flex;
-  margin-bottom: 2rem;
+  width: 100%;
+  max-width: 1200px;
   align-items: stretch;
 }
 
@@ -14,10 +16,21 @@
   background-color: var(--color-blue-800);
 }
 
+.containerLogo {
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin-left: 2rem;
+}
+
 .cardOption,
 .cardList {
-  width: 50rem;
-  height: 52rem;
+  flex: 1;
+  width: 100%;
+  max-width: 50rem;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 
@@ -25,12 +38,15 @@
   background-color: var(--color-blue-700);
   border-top-left-radius: 4px;
   border-bottom-left-radius: 4px;
+  order: 1;
 }
 
 .cardList {
   background-color: var(--color-blue-600);
   border-top-right-radius: 4px;
   border-bottom-right-radius: 4px;
+  min-height: 52rem;
+  order: 2;
 }
 
 .content:has(.fieldError),
@@ -42,52 +58,53 @@
 .content:has(.fieldError) .cardList,
 .content:has(.errorBox) .cardOption,
 .content:has(.errorBox) .cardList {
+  min-height: unset;
   height: auto;
-  min-height: 52rem;
   overflow: visible;
 }
 
-.containerOpition {
+.containerTitleOpition {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  margin: 2rem 0 2rem 2rem;
+
+  text-shadow: 0 1px 1px var(--color-black-400);
+}
+
+.containerTitleList {
   display: flex;
   justify-content: center;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  text-shadow: 0 1px 1px var(--color-black-400);
+}
+
+.titleOpition,
+.titleList {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3vw, var(--font-size-xl));
+  color: white;
+}
+
+.containerOpition {
+  flex: 1;
+  display: flex;
   align-items: center;
   flex-direction: column;
-  gap: 40px;
+  gap: 2.5rem;
   margin-top: 3.5rem;
+  padding: 0 1rem;
 }
 
 .opition {
   display: flex;
   justify-content: space-between;
-  width: 40rem;
-  height: 4.2rem;
-}
-
-.containerTitleOpition {
-  display: flex;
-  margin-top: 2rem;
-  margin-left: 5.3rem;
-  text-shadow: 0 1px 1px var(--color-black-400);
-}
-
-.titleOpition {
-  font-family: var(--font-inter);
-  font-weight: 500;
-  font-size: var(--font-size-xl);
-  color: white;
-}
-
-.containerTitleList {
-  display: flex;
-  margin-top: 2rem;
-  margin-left: 6.4rem;
-  text-shadow: 0 1px 1px var(--color-black-400);
-}
-
-.titleList {
-  font-family: var(--font-inter);
-  font-weight: 500;
-  font-size: var(--font-size-xl);
+  width: 100%;
+  max-width: 40rem;
+  height: clamp(3.5rem, 5vw, 4.2rem);
 }
 
 .containerDesign {
@@ -121,31 +138,31 @@
   color: white;
   font-family: var(--font-roboto);
   font-weight: 400;
-  font-size: var(--font-size-sm);
-  margin-left: 1rem;
-}
-
-.chevron {
-  width: 2.5rem;
-  height: 2.5rem;
 }
 
 .containerList {
+  flex: 1;
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  gap: 1.25rem;
   margin-top: 1.5rem;
+  padding: 0 1rem;
+}
+
+.list,
+.responsibility,
+.fakeFileInput {
+  width: 100%;
+  max-width: 40rem;
 }
 
 .list {
   background-color: var(--color-blue-700);
   border-radius: 5px;
   border: 1px solid var(--color-blue-400);
-  width: 40rem;
-  height: 3rem;
-  padding-left: 1rem;
+  min-height: 3rem;
+  padding: 0 1rem;
   font-family: var(--font-roboto);
   font-size: var(--font-size-xxs);
   cursor: pointer;
@@ -155,15 +172,20 @@
 .responsibility {
   background-color: var(--color-blue-700);
   border-radius: 5px;
-  outline: none;
   border: 2px solid var(--color-blue-400);
-  width: 100%;
-
-  padding-left: 1rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
   font-family: var(--font-roboto);
   font-size: var(--font-size-xxs);
-  cursor: pointer;
-  transition: transform 0.25s ease;
+}
+
+.inputText {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+select.list {
+  color: white;
 }
 
 select.list:invalid,
@@ -177,26 +199,21 @@ select.list option:disabled {
   opacity: 0.7;
 }
 
-select.list {
-  color: white;
-}
-
-.list:hover {
-  transform: scale(1.03);
-}
-
+.list:hover,
 .list:focus {
-  outline: 2px solid var(--color-blue-500);
   transform: scale(1.03);
+  outline: 2px solid var(--color-blue-500);
 }
 
 input::placeholder {
   color: var(--color-white);
 }
 
-.inputText {
-  height: 8rem;
-  padding-bottom: 5rem;
+.containerButton {
+  margin-top: auto;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
 }
 
 .button {
@@ -204,11 +221,10 @@ input::placeholder {
   color: var(--color-black-500);
   font-size: var(--font-size-xs);
   font-family: var(--font-roboto);
-  width: 30rem;
+  width: 100%;
+  max-width: 30rem;
   height: 3rem;
-  border: 1px solid var(--color-blue-400);
   border-radius: 6px;
-  box-shadow: 2px 3px 15px -4px var(--color-black-500);
   margin-top: 4rem;
   cursor: pointer;
   transition: transform 0.25s ease;
@@ -222,14 +238,7 @@ input::placeholder {
 
 .button:disabled {
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
   opacity: 0.6;
-}
-
-.button:disabled:hover {
-  background-color: var(--color-blue-700);
-  transform: none;
 }
 
 .fakeFileInput {
@@ -237,20 +246,14 @@ input::placeholder {
   color: var(--color-white);
   border-radius: 5px;
   border: 1px solid var(--color-blue-400);
-  width: 40rem;
-  height: 3rem;
-  padding-left: 1rem;
+  min-height: 3rem;
+  padding: 0 1rem;
   font-family: var(--font-roboto);
   font-size: var(--font-size-xxs);
   display: flex;
   align-items: center;
   position: relative;
   cursor: pointer;
-  transition: transform 0.25s ease;
-}
-
-.fakeFileInput:hover {
-  transform: scale(1.03);
 }
 
 .realFileInput {
@@ -260,25 +263,26 @@ input::placeholder {
   cursor: pointer;
 }
 
-.fakeFileInput:focus-within {
-  outline: 2px solid var(--color-blue-500);
-}
-
 .fieldError {
-  display: block;
-  width: 90%;
-  margin: -0.8rem 0 -0.6rem 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 
-  border-radius: 10px;
+  width: 100%;
+  max-width: 40rem;
+
+  margin: 0 0 -0.8rem 0;
+  padding: 0 0.5rem;
+
   color: var(--color-red-200);
   font-size: var(--font-size-ssm);
   text-align: left;
 }
 
 .errorBox {
-  width: 80%;
-  margin: 1.5rem auto 1rem auto;
-  padding: 0.8rem 1.2rem;
+  width: 90%;
+  margin: 1.5rem auto;
+  padding: 1rem;
   background: rgba(255, 77, 79, 0.15);
   border: 1px solid var(--color-red-800);
   border-radius: 6px;
@@ -289,11 +293,49 @@ input::placeholder {
 
 .inputError {
   border: 1px solid var(--color-red-800) !important;
-  box-shadow: inset 3px 3px 5px rgba(255, 77, 79, 0.35),
+  box-shadow:
+    inset 3px 3px 5px rgba(255, 77, 79, 0.35),
     inset -3px -3px 5px rgba(255, 77, 79, 0.15);
 }
 
-@media (min-width: 320px) and (max-width: 700px) {
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .cardList {
+    border-radius: 4px 4px 0 0;
+    order: 1;
+  }
+
+  .cardOption {
+    border-radius: 0 0 4px 4px;
+    order: 2;
+    height: 26rem;
+    overflow: hidden;
+  }
+
+  .cardOption:has(.descriptionOpen),
+  .cardOption:has(.stackItemOpen),
+  .cardOption:has(.headerOpen) {
+    height: auto;
+    overflow: visible;
+  }
+
+  .containerOpition {
+    height: 26rem;
+    overflow: hidden;
+  }
+
+  .cardOption:has(.descriptionOpen) .containerOpition,
+  .cardOption:has(.stackItemOpen) .containerOpition,
+  .cardOption:has(.headerOpen) .containerOpition {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+/* @media (min-width: 320px) and (max-width: 700px) {
   .container {
     display: flex;
     justify-content: center;
@@ -771,4 +813,4 @@ input::placeholder {
   .containerLogo {
     display: none;
   }
-}
+} */

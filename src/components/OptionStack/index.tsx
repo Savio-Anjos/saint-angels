@@ -46,13 +46,15 @@ export function OptionStack({ stacks = [], only }: OptionStackProps) {
             >
               <h2 className={stack.textClass}>{stack.title}</h2>
 
-              <ChevronDown
-                className={localStyles.chevron}
-                style={{
-                  transform:
-                    openId === stack.id ? "rotate(180deg)" : "rotate(0deg)",
-                }}
-              />
+              <div className={localStyles.containerChevron}>
+                <ChevronDown
+                  className={localStyles.chevron}
+                  style={{
+                    transform:
+                      openId === stack.id ? "rotate(180deg)" : "rotate(0deg)",
+                  }}
+                />
+              </div>
             </div>
 
             <div
