@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 
-import { Header } from "../Header";
+import { Header } from "../header";
 import { useScreenWidth } from "@/Hook/hook";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
@@ -40,7 +40,7 @@ export function Hero() {
         });
       }
     },
-    []
+    [],
   );
 
   return (
