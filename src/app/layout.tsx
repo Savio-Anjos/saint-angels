@@ -6,9 +6,15 @@ import {
   Krona_One,
   Inter,
   Instrument_Sans,
+  Roboto,
+  Montaga,
 } from "next/font/google";
 import "./globals.css";
 import "../styles/theme.css";
+
+import "swiper/css";
+import "swiper/css/effect-fade";
+import "swiper/css/autoplay";
 
 const InstrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
@@ -41,6 +47,18 @@ const kronaOne = Krona_One({
 const inter = Inter({
   variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+});
+
+const roboto = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin"],
+  weight: ["100", "300", "400", "500", "700", "900"],
+});
+
+const montaga = Montaga({
+  variable: "--font-montaga",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -93,9 +111,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${montserrat.variable} ${kronaOne.variable} ${inter.variable} ${InstrumentSans.variable}`}
+        className={`
+          ${geistSans.variable}
+          ${geistMono.variable}
+          ${montserrat.variable}
+          ${kronaOne.variable}
+          ${inter.variable}
+          ${InstrumentSans.variable}
+          ${roboto.variable}
+          ${montaga.variable}
+        `}
       >
         {children}
       </body>

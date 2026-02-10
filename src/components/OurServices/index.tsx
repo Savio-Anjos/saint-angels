@@ -1,7 +1,8 @@
+"use client";
+
 import styles from "./styles.module.css";
-import Image from "next/image";
-import { AlertOctagon, Smartphone, Settings, Airplay } from "react-feather";
-import bar from "@/../public/bar.svg";
+import { ServiceCard } from "../ServiceCard";
+import { Airplay, Smartphone, Settings, AlertOctagon } from "react-feather";
 
 export function OurServices() {
   return (
@@ -12,185 +13,57 @@ export function OurServices() {
         </div>
 
         <section className={styles.content}>
-          <div className={styles.card}>
-            <div className={styles.containerBar}>
-              <Image
-                className={styles.bar}
-                src={bar}
-                alt="image-logo"
-                priority
-              />
-            </div>
+          <ServiceCard
+            icon={Airplay}
+            title="Aplicações Web"
+            description="Aplicações web modernas e escaláveis. Experiência do usuário excepcional em todos os dispositivos."
+            items={[
+              "Interface Moderna",
+              "Performance Otimizada",
+              "Alta Conversão",
+              "Cross-platform",
+            ]}
+            direction="left"
+          />
 
-            <Airplay className={styles.airplay} />
-            <div className={styles.subTitle}>
-              <h2>Aplicações web</h2>
-            </div>
+          <ServiceCard
+            icon={Smartphone}
+            title="Landing Pages"
+            description="Páginas otimizadas para conversão que transformam visitantes em clientes."
+            items={[
+              "Design Responsivo",
+              "SEO Otimizado",
+              "Alta Conversão",
+              "Carregamento Rápido",
+            ]}
+            direction="right"
+          />
 
-            <div className={styles.textContainer}>
-              <p className={styles.text}>
-                Aplicações web modernas e escaláveis. Experiência do usuário
-                excepcional em todos os dispositivos.
-              </p>
-            </div>
+          <ServiceCard
+            icon={Settings}
+            title="Atualização Técnica"
+            description="Soluções sempre atualizadas com as últimas tendências tecnológicas."
+            items={[
+              "Tecnologia Moderna",
+              "Código Limpo",
+              "Alta Performance",
+              "Manutenção Contínua",
+            ]}
+            direction="left"
+          />
 
-            <div className={styles.ability}>
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Interface Moderna</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Performance Otimizada</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Alta Conversão</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Cross-platform</p>
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.containerBar}>
-              <Image
-                className={styles.bar}
-                src={bar}
-                alt="image-logo"
-                priority
-              />
-            </div>
-
-            <Smartphone className={styles.smartphone} />
-            <div className={styles.subTitle}>
-              <h2>Landing pages</h2>
-            </div>
-
-            <div className={styles.textContainer}>
-              <p className={`${styles.text} ${styles.emphasis}`}>
-                Páginas otimizadas para conversão que transformam visitantes em
-                clientes. Design responsivo e carregamento ultrarrápido.
-              </p>
-            </div>
-
-            <div className={styles.ability}>
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Design Responsivo</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>SEO Otimizado</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Alta Conversão</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Carregamento Rápido</p>
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.containerBar}>
-              <Image
-                className={styles.bar}
-                src={bar}
-                alt="image-logo"
-                priority
-              />
-            </div>
-
-            <Settings className={styles.settings} />
-            <div className={styles.subTitle}>
-              <h2>Atualização técnica</h2>
-            </div>
-
-            <div className={styles.textContainer}>
-              <p className={styles.text}>
-                Sempre atualizadas com as últimas tendências tecnológicas,
-                garantindo soluções modernas, eficientes e competitivas.
-              </p>
-            </div>
-
-            <div className={styles.ability}>
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Design Responsivo</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>SEO Otimizado</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Alta Conversão</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Carregamento Rápido</p>
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <div className={styles.containerBar}>
-              <Image
-                className={styles.bar}
-                src={bar}
-                alt="image-logo"
-                priority
-              />
-            </div>
-
-            <AlertOctagon className={styles.alertOctagon} />
-            <div className={styles.subTitle}>
-              <h2>Correções de bugs</h2>
-            </div>
-
-            <div className={styles.textContainer}>
-              <p className={`${styles.text} ${styles.emphasis}`}>
-                Soluções rápidas e precisas para erros em produção, garantindo
-                estabilidade e segurança em todos os projetos.
-              </p>
-            </div>
-
-            <div className={styles.ability}>
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Design Responsivo</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>SEO Otimizado</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Alta Conversão</p>
-              </div>
-
-              <div className={styles.itens}>
-                <div className={styles.point}></div>
-                <p>Carregamento Rápido</p>
-              </div>
-            </div>
-          </div>
+          <ServiceCard
+            icon={AlertOctagon}
+            title="Correções de Bugs"
+            description="Correções rápidas e precisas para erros em produção."
+            items={[
+              "Diagnóstico Rápido",
+              "Correção Segura",
+              "Alta Estabilidade",
+              "Suporte Contínuo",
+            ]}
+            direction="right"
+          />
         </section>
       </div>
     </main>

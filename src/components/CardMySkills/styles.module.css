@@ -1,0 +1,116 @@
+.skill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.bar {
+  width: 1rem;
+  height: 3rem;
+
+  background-color: var(--color-green-350);
+
+  margin: -6rem 0 0 0.2rem;
+}
+
+.containerImage {
+  width: 13rem;
+  height: 9rem;
+  background-color: var(--color-blue-1050);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 4px;
+
+  margin-bottom: 2rem;
+
+  box-shadow: 6px 6px 12px 0px var(--color-gray-800);
+}
+
+.image {
+  width: 8rem;
+  height: 8rem;
+
+  cursor: pointer;
+
+  transition: transform 0.25s ease;
+
+  padding: 1rem;
+}
+
+.image:hover {
+  transform: scale(1.1);
+}
+
+@media (min-width: 320px) and (max-width: 500px) {
+  .bar {
+    width: 0.7rem;
+    height: 1.6rem;
+
+    margin: -4.3rem 0 0 0.2rem;
+  }
+
+  .containerImage {
+    width: 7rem;
+    height: 4.6rem;
+
+    margin-bottom: 2rem;
+  }
+
+  .image {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+@media (min-width: 500px) and (max-width: 700px) {
+  .bar {
+    width: 0.7rem;
+    height: 1.6rem;
+
+    margin: -4.3rem 0 0 0.2rem;
+  }
+
+  .containerImage {
+    width: 7rem;
+    height: 4.6rem;
+
+    margin-bottom: 2rem;
+  }
+
+  .image {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 900px) {
+  .bar {
+    width: 0.7rem;
+    height: 1.6rem;
+
+    margin: -4.3rem 0 0 0.2rem;
+  }
+
+  .containerImage {
+    width: 11rem;
+    height: 7rem;
+
+    margin-bottom: 2rem;
+  }
+
+  .image {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1200px) {
+  .image {
+    width: 8rem;
+    height: 8rem;
+  }
+}

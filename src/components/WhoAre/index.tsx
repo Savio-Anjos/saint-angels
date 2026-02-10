@@ -1,13 +1,24 @@
+"use client";
+
 import styles from "./styles.module.css";
+import { useScreenWidth } from "@/Hook/hook";
 
 export function WhoAre() {
+  const { ref, isVisible } = useScreenWidth(0);
+
   return (
-    <div className={styles.container}>
+    <section
+      ref={ref}
+      className={`reveal from-left ${isVisible ? "show" : ""} ${
+        styles.container
+      }`}
+    >
       <div className={styles.box}>
         <h2>
           Quem somos <span>?</span>
         </h2>
-        <p>
+
+        <p className={styles.description}>
           <span className={styles.name}>Saint Angels</span> é uma empresa
           inovadora no desenvolvimento de software, dedicada a transformar
           ideias em soluções tecnológicas que impulsionam o futuro. Com foco na
@@ -16,6 +27,6 @@ export function WhoAre() {
           alta performance.
         </p>
       </div>
-    </div>
+    </section>
   );
 }

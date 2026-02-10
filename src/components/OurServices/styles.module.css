@@ -10,7 +10,7 @@
   text-align: center;
   justify-content: center;
 
-  margin-bottom: 8rem;
+  margin-bottom: 4.5rem;
 
   font-family: "Instrument Sans", sans-serif;
   font-weight: 400;
@@ -20,101 +20,27 @@
 .content {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 7rem;
-  margin-bottom: 20rem;
+  gap: 3rem;
+  margin-bottom: 10rem;
 }
 
-.card {
-  background-color: var(--color-blue-800);
-  width: 39rem;
-  height: 22.4rem;
-  border-radius: 6px;
-  padding-top: 1rem;
-}
+@media (min-width: 320px) and (max-width: 1330px) {
+  .title {
+    display: flex;
+    text-align: center;
+    justify-content: center;
 
-.containerBar {
-  display: flex;
-  position: relative;
-}
+    margin-bottom: 4.5rem;
 
-.bar {
-  width: 4rem;
-  height: 4rem;
-  margin-top: -1.8rem;
-  margin-left: -1.1rem;
-  border-radius: 8px;
-  z-index: 10;
-}
+    font-family: "Instrument Sans", sans-serif;
+    font-weight: 400;
+    font-size: var(--font-size-md);
+  }
 
-.airplay,
-.smartphone,
-.settings,
-.alertOctagon {
-  color: var(--color-blue-500);
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
-  font-weight: 100;
-  width: 3rem;
-  height: 3rem;
-  margin-left: 1.5rem;
-  stroke-width: 1;
-  fill: none;
-  z-index: 1;
-}
+  .content {
+    display: grid;
+    grid-template-columns: 1fr;
 
-.subTitle {
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
-  margin-left: 5.4rem;
-  margin-top: -2.5rem;
-  padding-bottom: 1rem;
-}
-
-.textContainer {
-  width: 37rem;
-  padding-left: 5.4rem;
-  padding-bottom: 2rem;
-}
-
-.text {
-  color: var(--color-gray-700);
-  text-align: left;
-  font-size: var(--font-size-xs);
-}
-
-.ability {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  justify-items: start;
-  padding-left: 5.4rem;
-  font-size: var(--font-size-xs);
-  margin-top: 0.8rem;
-}
-
-.abilityItem {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.point {
-  background-color: var(--color-blue-500);
-  width: 10px;
-  height: 10px;
-  border-radius: 8px;
-  margin-top: 0.4rem;
-  margin-right: 0.4rem;
-}
-
-.itens {
-  display: flex;
-  flex-direction: row;
-}
-
-.emphasis {
-  line-height: 2.4;
-  letter-spacing: 0.5px;
+    margin-bottom: 10rem;
+  }
 }

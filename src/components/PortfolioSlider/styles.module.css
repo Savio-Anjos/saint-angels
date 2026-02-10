@@ -1,0 +1,635 @@
+.container {
+  background-color: var(--color-blue-850);
+  width: 100%;
+  min-height: 100vh;
+}
+
+.componente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  width: 100%;
+  max-width: 100rem;
+}
+.containerTitle {
+  padding-top: 4rem;
+  text-align: center;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.sliderContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 2rem;
+  padding: 3rem 2rem;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.arrowBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  flex: 0 0 3.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 0.3s;
+}
+
+.arrowBtn:hover {
+  transform: scale(1.15);
+}
+
+.cardWrapper {
+  position: relative;
+
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+
+  border-radius: 1.5rem;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.swiper {
+  width: 100% !important;
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.sideBanner {
+  background-color: rgba(10, 30, 60, 0.97);
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 2rem;
+
+  color: white;
+  text-align: center;
+
+  pointer-events: auto;
+}
+
+.dynamicTitle {
+  color: #27e7ec;
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bannerText {
+  flex: 1;
+  font-size: var(--font-size-xs);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  white-space: pre-line;
+  overflow-y: auto;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.button {
+  background-color: var(--color-blue-500);
+  color: #0a1e2f;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.3s;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(39, 231, 236, 0.4);
+}
+
+.cardFooter {
+  height: 3rem;
+  background: linear-gradient(
+    to right,
+    rgba(10, 30, 60, 0.98),
+    rgba(15, 45, 85, 0.98)
+  );
+
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+
+  flex-direction: row;
+
+  color: white;
+  z-index: 15;
+}
+
+.cardFooterText {
+  display: flex;
+  align-items: center;
+
+  font-weight: 600;
+  gap: 1rem;
+}
+
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 8px;
+  height: 8px;
+  background-color: #27e7ec;
+  border-radius: 50%;
+}
+
+.techItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.techText {
+  white-space: nowrap;
+}
+
+@media (min-width: 320px) and (max-width: 405px) {
+  .sliderContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .arrowBtnRight {
+    margin-left: -0rem;
+  }
+
+  .arrowBtnleft {
+    margin-right: -0rem;
+  }
+
+  .arrowBtn {
+    flex: 0;
+
+    width: 1.4rem;
+    height: 1.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.3s;
+  }
+
+  .sideBanner {
+    background-color: rgba(10, 30, 60, 0.97);
+    backdrop-filter: blur(8px);
+
+    display: flex;
+    flex-direction: column;
+    height: 14rem;
+
+    color: white;
+    text-align: center;
+
+    pointer-events: auto;
+  }
+
+  .cardFooter {
+    height: 2rem;
+    background: linear-gradient(
+      to right,
+      rgba(10, 30, 60, 0.98),
+      rgba(15, 45, 85, 0.98)
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--color-white);
+    z-index: 15;
+  }
+
+  .cardFooterText {
+    font-size: 4px;
+
+    width: 100vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    gap: 0.1rem;
+    font-size: var(--font-size-lgs);
+  }
+
+  .techItem {
+    gap: 0.4rem;
+  }
+
+  .overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .dynamicTitle {
+    font-size: var(--font-size-mdd);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    margin-top: 3rem;
+  }
+
+  .sideBanner {
+    width: 100vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cardFooterDot {
+    width: 4px;
+    height: 4px;
+  }
+
+  .containerBannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 11rem;
+
+    margin-top: -1rem;
+    margin-left: 0rem;
+  }
+
+  .bannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    font-size: var(--font-size-mdd);
+  }
+
+  .button {
+    width: 6.3rem;
+    height: 1.4rem;
+    font-size: 9px;
+    white-space: nowrap;
+    padding: 0;
+  }
+
+  .circle {
+    width: 3px;
+    height: 3px;
+    margin: 0 0.2rem 0 0.2rem;
+  }
+}
+
+@media (min-width: 405px) and (max-width: 460px) {
+  .sideBanner {
+    background-color: rgba(10, 30, 60, 0.97);
+    backdrop-filter: blur(8px);
+
+    display: flex;
+    flex-direction: column;
+    height: 18rem;
+
+    padding: 3rem 2rem;
+
+    text-align: center;
+
+    pointer-events: auto;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arrowBtn {
+    flex: 0;
+
+    width: 1.4rem;
+    height: 1.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dynamicTitle {
+    font-size: var(--font-size-ssm);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    margin-top: 4rem;
+  }
+
+  .cardFooter {
+    height: 2rem;
+    background: linear-gradient(
+      to right,
+      rgba(10, 30, 60, 0.98),
+      rgba(15, 45, 85, 0.98)
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 15;
+  }
+
+  .cardFooterText {
+    gap: 0.5rem;
+    font-size: var(--font-size-lgs);
+  }
+
+  .cardFooterDot {
+    width: 4px;
+    height: 4px;
+
+    background-color: #27e7ec;
+  }
+
+  .containerBannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 12rem;
+  }
+
+  .bannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    font-size: var(--font-size-ssm);
+  }
+
+  .button {
+    width: 9rem;
+    height: 1.6rem;
+    font-size: var(--font-size-mddd);
+    white-space: nowrap;
+    padding: 0;
+  }
+
+  .circle {
+    width: 5px;
+    height: 5px;
+
+    margin: 0 -0.4rem 0 0rem;
+  }
+}
+
+@media (min-width: 460px) and (max-width: 650px) {
+  .arrowBtn {
+    flex: 0;
+
+    width: 1.4rem;
+    height: 1.4rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.3s;
+  }
+
+  .sideBanner {
+    height: 18rem;
+
+    padding: 3rem 2rem;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dynamicTitle {
+    font-size: var(--font-size-xxxs);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    margin-top: 4rem;
+  }
+
+  .cardFooterText {
+    gap: 0.5rem;
+    font-size: var(--font-size-mdd);
+  }
+
+  .containerBannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 15.3rem;
+  }
+
+  .bannerText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    font-size: var(--font-size-ssm);
+  }
+
+  .button {
+    width: 9rem;
+    height: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-mdd);
+    white-space: nowrap;
+  }
+
+  .circle {
+    width: 6px;
+    height: 6px;
+
+    margin: 0 -0.3rem 0 0rem;
+  }
+}
+
+@media (min-width: 650px) and (max-width: 900px) {
+  .cardFooterText {
+    gap: 0.5rem;
+    font-size: var(--font-size-ssm);
+  }
+}
+
+@media (max-width: 899px) {
+  .sliderContainer {
+    justify-content: space-between;
+    padding: 3rem 1rem;
+  }
+
+  .cardWrapper {
+    max-width: calc(100% - 7rem);
+  }
+
+  .containerTitle {
+    font-size: var(--font-size-xss);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1770px) {
+  .sliderContainer {
+    justify-content: space-between;
+  }
+
+  .cardWrapper {
+    margin: 0 auto;
+  }
+
+  .containerTitle {
+    font-size: var(--font-size-xs);
+  }
+
+  .dynamicTitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .button {
+    width: 9rem;
+    height: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-mdd);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1200px) {
+  .cardFooterText {
+    gap: 1rem;
+    font-size: var(--font-size-mddd);
+  }
+
+  .arrowBtn {
+    flex: 0;
+
+    width: 1.6rem;
+    height: 1.6rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.3s;
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1770px) {
+  .cardFooterText {
+    font-size: var(--font-size-xxs);
+  }
+}
+
+@media (max-width: 1770px) {
+  .overlay {
+    position: static;
+    pointer-events: auto;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1771px) {
+  .cardWrapper {
+    height: 45rem;
+  }
+
+  .overlay {
+    position: absolute;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .sideBanner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 22rem;
+  }
+
+  .cardFooter {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+}

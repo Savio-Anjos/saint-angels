@@ -1,29 +1,71 @@
 .header {
   display: flex;
   justify-content: center;
+  padding-top: 1rem;
 }
 
 .content {
+  color: var(--color-white);
+
   display: flex;
   flex-direction: row;
   align-items: flex-start;
   justify-content: space-between;
+
   flex-wrap: nowrap;
+
   font-size: var(--font-size-xs);
+
+  font-size: 1.4rem;
   background: none;
   color: var(--color-white);
+
   width: 100%;
-  max-width: 75rem;
+  max-width: 90rem;
   min-width: 50rem;
+  height: 5rem;
+
   padding-inline: 2rem;
+
   margin: 2.5rem auto 0;
+  margin-bottom: 3rem;
+
   box-sizing: border-box;
 }
 
+.containerLogo {
+  transition: color 0.2s ease;
+}
+
+.containerLogo:hover {
+  color: var(--color-blue-500);
+}
+
+.navItem {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.navItem p {
+  margin: 0;
+  color: var(--color-white);
+  transition: color 0.3s ease;
+}
+
+.navItem:hover p {
+  color: var(--color-blue-600);
+}
+
 .logo {
-  height: 8.125rem;
-  width: 8.125rem;
+  min-height: 8.125rem;
+  min-width: 8.125rem;
   transform: translate(0rem, -2.5rem);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: translate(0rem, -2.5rem) scale(1.1);
 }
 
 .bluePoint {
@@ -31,7 +73,7 @@
   width: 0.4375rem;
   border-radius: 100px;
   background-color: var(--color-blue-500);
-  transform: translate(0rem, 0.5625rem);
+  transform: translate(-3rem, -1rem);
 }
 
 .containerLogo {
@@ -39,6 +81,27 @@
 }
 
 .saintAngels {
-  transform: translate(-0.625rem, -4.375rem);
+  font-size: 1.5rem;
+  transform: translate(-0rem, -4.375rem);
   font-family: var(--font-montserrat);
+}
+
+@media (min-width: 1050px) and (max-width: 1100px) {
+  .bluePoint {
+    height: 0.4375rem;
+    width: 0.4375rem;
+    border-radius: 100px;
+    background-color: var(--color-blue-500);
+    transform: translate(-1.4rem, -1rem);
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1269px) {
+  .bluePoint {
+    height: 0.4375rem;
+    width: 0.4375rem;
+    border-radius: 100px;
+    background-color: var(--color-blue-500);
+    transform: translate(-2rem, -1rem);
+  }
 }
