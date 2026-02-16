@@ -184,17 +184,17 @@
   resize: vertical;
 }
 
-select.list {
+.list {
   color: white;
 }
 
-select.list:invalid,
-select.list option[value=""] {
+.list:invalid,
+.list option[value=""] {
   color: #aaaaaa;
   opacity: 0.8;
 }
 
-select.list option:disabled {
+.list option:disabled {
   color: #aaaaaa;
   opacity: 0.7;
 }
@@ -205,7 +205,7 @@ select.list option:disabled {
   outline: 2px solid var(--color-blue-500);
 }
 
-input::placeholder {
+.list::placeholder {
   color: var(--color-white);
 }
 

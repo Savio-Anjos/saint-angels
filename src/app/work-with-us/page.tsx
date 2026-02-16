@@ -7,7 +7,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Image from "next/image";
 import Link from "next/link";
-import logoSaintAngels from "@/../public/logo-saintangels.svg";
 import { useScreenWidth } from "@/Hook/hook";
 
 const stacksData = [
@@ -151,9 +150,10 @@ export default function WorkWithUs() {
 
         <Link href="/" className={styles.containerLogo}>
           <Image
-            className={styles.logo}
-            src={logoSaintAngels}
+            src="/logo-saintangels.svg"
             alt="logo-saint-angels"
+            width={200}
+            height={60}
             priority
           />
         </Link>
@@ -185,9 +185,7 @@ export default function WorkWithUs() {
                     <span className={styles.fieldError}>{errors.name}</span>
                   )}
                   <input
-                    className={`${styles.list} ${
-                      errors.name ? styles.inputError : ""
-                    }`}
+                    className={`${styles.list} ${errors.name ? styles.inputError : ""}`}
                     placeholder="Nome"
                     value={name}
                     onChange={(e) => {
@@ -201,9 +199,7 @@ export default function WorkWithUs() {
                   )}
                   <input
                     type="email"
-                    className={`${styles.list} ${
-                      errors.email ? styles.inputError : ""
-                    }`}
+                    className={`${styles.list} ${errors.email ? styles.inputError : ""}`}
                     placeholder="Email"
                     value={email}
                     onChange={(e) => {
@@ -216,9 +212,7 @@ export default function WorkWithUs() {
                     <span className={styles.fieldError}>{errors.role}</span>
                   )}
                   <select
-                    className={`${styles.list} ${
-                      errors.role ? styles.inputError : ""
-                    }`}
+                    className={`${styles.list} ${errors.role ? styles.inputError : ""}`}
                     value={role}
                     onChange={(e) => handleRoleChange(e.target.value)}
                   >
@@ -290,7 +284,7 @@ export default function WorkWithUs() {
                   {errors.summary && (
                     <span className={styles.fieldError}>{errors.summary}</span>
                   )}
-                  <input
+                  <textarea
                     className={`${styles.list} ${styles.inputText} ${
                       errors.summary ? styles.inputError : ""
                     }`}
