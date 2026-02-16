@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 
-import { Header } from "../header";
 import { useScreenWidth } from "@/Hook/hook";
 
 import logoSaintAngels from "@/../public/logo-saintangels.svg";
 import styles from "./styles.module.css";
 import Head from "next/head";
+import { Header } from "../Header";
 
 export function Hero() {
   const [showLogo, setShowLogo] = useState(false);
